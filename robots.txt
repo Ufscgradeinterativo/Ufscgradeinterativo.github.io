@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ufscgradeinterativo.github.io/sitemap.xml
