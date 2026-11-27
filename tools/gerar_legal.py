@@ -67,14 +67,13 @@ def page(fn, title, desc, eyebrow, h1, lead, summary, sections):
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="{SITE}{fn}">
 <meta name="theme-color" content="#000000">
-<link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>{CSS}</style>
 </head>
 <body>
 <div class="bar" aria-hidden="true"></div>
-<header class="top"><div class="in"><a class="brand" href="./"><img src="logo.svg" alt="" width="34" height="34"><span>Grade <em>UFSC</em></span></a><a class="back" href="./">← Voltar ao mapa</a></div></header>
+<header class="top"><div class="in"><a class="brand" href="./"><span>Grade <em>UFSC</em></span></a><a class="back" href="./">← Voltar ao mapa</a></div></header>
 <main class="in">
 <div class="hero"><p class="eyebrow">{eyebrow}</p><h1>{h1}</h1><p class="lead">{lead}</p>
 <ul class="meta"><li>Vigente desde <b>{VIG}</b></li><li>Última atualização <b>{VIG}</b></li></ul>
