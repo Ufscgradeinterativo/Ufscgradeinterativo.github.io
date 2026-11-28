@@ -79,7 +79,7 @@ def page(fn, title, desc, eyebrow, h1, lead, summary, sections):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>{CSS}
-{rodape.CSS}</style>
+{rodape.css()}</style>
 </head>
 <body>
 <div class="bar" aria-hidden="true"></div>
@@ -164,7 +164,7 @@ page("termos.html", "Termos de Uso – Grade UFSC",
   ("propriedade","Propriedade intelectual",
    "<p>O código, o design, a marca “Grade UFSC” e sua logo, as páginas e os textos pertencem aos responsáveis pelo projeto. A marca e a logo <b>Uni-lux</b> pertencem à Uni-lux. As informações curriculares são de natureza pública e foram organizadas pelo projeto.</p>"),
   ("parceria","Parceria e participação",
-   "<p>O projeto é desenvolvido em parceria com a <span class=\"ulx\">Uni<em>-lux</em></span>. Estudantes podem colaborar enviando currículos de novos cursos ou relatando erros. Ao enviar material, você declara que pode compartilhá-lo e autoriza seu uso, sem remuneração, para manter e melhorar o site.</p>"),
+   "<p>O projeto é desenvolvido em parceria com a <span class=\"ulx\">Uni<em>-lux</em></span>, responsável pelo código, pelo design e pela parte técnica do site. Propostas de parceria com a Uni-lux podem ser enviadas pelo Instagram <a href=\"https://ig.me/m/d.joseph_07\" target=\"_blank\" rel=\"noopener\">@d.joseph_07</a> ou pelo WhatsApp <a href=\"https://wa.me/5587981352848\" target=\"_blank\" rel=\"noopener\">(87) 98135-2848</a>. Estudantes podem colaborar enviando currículos de novos cursos ou relatando erros. Ao enviar material, você declara que pode compartilhá-lo e autoriza seu uso, sem remuneração, para manter e melhorar o site.</p>"),
   ("privacidade","Privacidade",
    "<p>O tratamento de informações está descrito na <a href=\"privacidade.html\">Política de Privacidade</a>, que faz parte destes termos.</p>"),
   ("alteracoes","Alterações",
