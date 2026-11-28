@@ -57,8 +57,15 @@ ul.opts{columns:2;gap:24px;padding-left:18px;font-size:14px}@media(max-width:640
 .cl .go{flex:none;color:var(--mute)}
 .empty{padding:30px 10px;text-align:center;color:var(--mute)}
 .more{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:99px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);font-weight:700;text-decoration:none}
-.ulx{display:inline-flex;align-items:center;gap:7px;margin-top:8px;white-space:nowrap}.ulx b{display:inline-flex;align-items:center;gap:6px;color:var(--ink)}.ulx img{border-radius:7px}.ulx em{font-style:normal;color:#ff8a1c}
-footer{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 40px;font-size:13px;color:var(--mute)}</style>
+footer.sf{margin-top:40px;border-top:1px solid var(--line);background:var(--panel)}
+footer.sf .in{display:grid;gap:18px;padding-top:28px;padding-bottom:40px;font-size:12.5px;line-height:1.6;color:var(--mute)}
+.sf-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.sf-b b{display:block;font-size:16px;font-weight:800;letter-spacing:-.03em;line-height:1.15;color:var(--ink)}.sf-b b em{font-style:normal;color:var(--ufsc)}.sf-b small{display:block;font-size:12px;color:var(--mute)}
+.sf-u{display:flex;align-items:center;gap:12px}.sf-u>small{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.sf-u>span{display:inline-flex;align-items:center;gap:10px;font-size:18px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--ink);white-space:nowrap}
+.sf-u img{display:block;flex:none;border-radius:10px}.sf-u em{font-style:normal;background:linear-gradient(135deg,#ffb020,#ff5e3a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sf nav{display:flex;flex-wrap:wrap;gap:8px 24px}.sf nav a{color:var(--ink);font-weight:600;font-size:13px;text-decoration:none}.sf nav a:hover{text-decoration:underline}
+.sf p{margin:0;max-width:760px;text-align:left}.sf .cp{font-size:12px}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Course", "name": "Museologia – UFSC", "description": "Grade curricular de Museologia da UFSC (Currículo 20161): 33 disciplinas em 8 fases, 3060 horas-aula, com pré-requisitos de cada disciplina e mapa interativo para marcar seu progresso.", "url": "https://ufscgradeinterativo.github.io/cursos/museologia.html", "inLanguage": "pt-BR", "educationalCredentialAwarded": "Graduação", "numberOfCredits": 3060, "provider": {"@type": "CollegeOrUniversity", "name": "Universidade Federal de Santa Catarina", "alternateName": "UFSC", "sameAs": "https://ufsc.br"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Presencial", "courseWorkload": "3060 horas-aula"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Grade UFSC", "item": "https://ufscgradeinterativo.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Cursos", "item": "https://ufscgradeinterativo.github.io/cursos/"}, {"@type": "ListItem", "position": 3, "name": "Museologia", "item": "https://ufscgradeinterativo.github.io/cursos/museologia.html"}]}]}</script>
 </head>
 <body>
@@ -76,6 +83,12 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 40px;font
 <h2>Outros cursos da UFSC</h2>
 <a class="more" href="./">Ver as grades de todos os 88 cursos →</a>
 </main>
-<footer><div class="in">Dados extraídos dos currículos oficiais publicados no CAGR/UFSC. Atualizado em 2026-11-28. Projeto independente, sem vínculo oficial com a UFSC. <a href="../privacidade.html">Privacidade</a> · <a href="../termos.html">Termos de uso</a>.<br><span class="ulx">Projeto em parceria com <b><img src="../unilux.svg" alt="" width="22" height="22"><span>Uni<em>-lux</em></span></b></span></div></footer>
+<footer class="sf"><div class="in">
+  <div class="sf-top"><span class="sf-b"><b>Grade <em>UFSC</em></b><small>Mapa de pré-requisitos da graduação</small></span>
+    <span class="sf-u"><small>Em parceria com</small><span><img src="../unilux.svg" alt="" width="34" height="34"><span>Uni<em>-lux</em></span></span></span></div>
+  <nav aria-label="Links do rodapé"><a href=".././">Mapa interativo</a><a href="../cursos/">Grades de todos os cursos</a><a href="../privacidade.html">Política de Privacidade</a><a href="../termos.html">Termos de Uso</a></nav>
+  <p>Dados extraídos dos currículos oficiais publicados no CAGR/UFSC (consulta em novembro de 2026). Projeto independente, sem vínculo oficial com a UFSC. Confira sempre com a coordenação do seu curso antes de planejar a matrícula. Atualizado em 28/11/2026.</p>
+  <p class="cp">© 2026 Grade UFSC · Uni-lux</p>
+</div></footer>
 </body>
 </html>

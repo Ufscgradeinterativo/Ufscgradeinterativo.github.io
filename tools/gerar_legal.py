@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Gera privacidade.html e termos.html. Uso: python3 tools/gerar_legal.py"""
 import os
+import rodape
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://ufscgradeinterativo.github.io/"
 VIG = "27 de novembro de 2026"
@@ -46,10 +47,8 @@ article p,article li,.lead{text-align:justify;hyphens:auto;-webkit-hyphens:auto;
 table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:block;overflow-x:auto}
 th,td{text-align:left;padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}th{background:var(--soft);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);border-top:0}
 td{color:var(--txt)}td b{color:var(--ink)}
-footer{margin-top:30px;border-top:1px solid var(--line);background:var(--panel)}footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;padding:22px max(4vw,16px) 36px;font-size:13px;color:var(--mute)}
 footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}footer nav a{color:var(--ink);text-decoration:none;font-weight:600}
 .ulx{font-weight:800;color:var(--ink);white-space:nowrap}.ulx em{font-style:normal;color:#ff8a1c}
-footer .fu{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}footer .fu img{display:block;flex:none;border-radius:6px}
 .ctc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 6px}@media(max-width:560px){.ctc{grid-template-columns:1fr}}
 .ctc a{display:flex;align-items:center;gap:14px;min-height:72px;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;transition:border-color .2s}.ctc a:hover{border-color:var(--line2)}
 .ctc i{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:13px;color:#fff}.ctc .wa i{background:#25d366}.ctc .ig i{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}
@@ -79,7 +78,8 @@ def page(fn, title, desc, eyebrow, h1, lead, summary, sections):
 <meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<style>{CSS}</style>
+<style>{CSS}
+{rodape.CSS}</style>
 </head>
 <body>
 <div class="bar" aria-hidden="true"></div>
@@ -93,7 +93,7 @@ def page(fn, title, desc, eyebrow, h1, lead, summary, sections):
 <div><div class="summary"><h2>Em resumo</h2><ul>{summ}</ul></div><article>{body}</article></div>
 </div>
 </main>
-<footer><div class="in"><span>© 2026 Grade UFSC · Em parceria com <span class="fu"><img src="unilux.svg" alt="" width="18" height="18"><span class="ulx">Uni<em>-lux</em></span></span></span><nav aria-label="Links"><a href="./">Mapa</a><a href="cursos/">Cursos</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos de uso</a></nav></div></footer>
+{rodape.html()}
 </body>
 </html>
 """
