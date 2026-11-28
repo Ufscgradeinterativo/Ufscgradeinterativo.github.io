@@ -76,7 +76,7 @@ def head(title, desc, url, extra=""):
 <meta name="description" content="{e(desc)}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="{url}">
-<link rel="icon" href="../icon.svg" type="image/svg+xml"><link rel="icon" href="../icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" href="../logo.svg" type="image/svg+xml"><link rel="icon" href="../logo-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="../logo-apple.png">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
