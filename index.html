@@ -299,7 +299,7 @@ body.painting .hero,body.painting footer{visibility:hidden}
 .sh h2{font-size:23px;letter-spacing:-.03em}
 .shb{display:flex;gap:6px;flex:none}
 .mini-st{display:none;margin:2px 0 0;font-size:13px;color:var(--mute)}
-.sheet.min{padding-bottom:14px}
+.sheet.min{padding-bottom:14px;touch-action:none}
 .sheet.min>*:not(.sh):not(.btns){display:none}
 .sheet.min>.btns button[data-s=""]{grid-column:auto}
 .sheet.min>.btns{grid-template-columns:repeat(5,minmax(0,1fr));margin:12px 0 0}
@@ -718,7 +718,7 @@ function panel(){
   ${d.size?`<div class="box">Trava <b>${d.size}</b> disciplinas no total. Mesmo sem reprovar mais nada, a partir dela ainda há uma cadeia de <b>${getH(sel)} semestres</b> até a última dependente.</div>`:""}`;
   sheet.classList.add("on");sheet.classList.toggle("min",mini);
 }
-const pick=c=>{sel=sel===c&&sheet.classList.contains("on")?sel:c;render();const el=document.getElementById("n-"+c);el&&el.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"})};
+const pick=c=>{if(!sheet.classList.contains("on"))mini=true;sel=c;render();const el=document.getElementById("n-"+c);el&&el.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"})};
 document.addEventListener("click",e=>{
   const o=e.target.closest("[data-o]");if(o&&sel&&isPool(sel)){const a=S.p[sel]||(S.p[sel]=[]),i=a.indexOf(o.dataset.o);if(i<0)a.push(o.dataset.o);else a.splice(i,1);save();render();return}
   const t=e.target.closest("[data-c]");if(t){pick(t.dataset.c);return}
@@ -849,6 +849,12 @@ new MutationObserver(()=>{paintPh();syncSparks()}).observe(board,{childList:true
 new MutationObserver(syncSparks).observe(board,{attributes:true,attributeFilter:["class"]});
 loadPh();paintPh();
 
+// Gaveta: arrastar para cima expande; para baixo minimiza (e, já minimizada, fecha)
+{let y0=null,top0=0;
+sheet.addEventListener("touchstart",e=>{if(e.touches.length!==1){y0=null;return}y0=e.touches[0].clientY;top0=sheet.scrollTop},{passive:true});
+sheet.addEventListener("touchend",e=>{if(y0===null||!sel)return;const dy=e.changedTouches[0].clientY-y0;y0=null;
+  if(dy<-40&&mini){mini=false;panel()}
+  else if(dy>40&&top0<=0&&sheet.scrollTop<=0){if(!mini){mini=true;panel()}else{sel=null;sheet.classList.remove("on");render()}}},{passive:true});}
 // Espaço no fim da página do tamanho do painel inferior, para nada ficar escondido atrás dele
 {const fit=()=>{document.body.style.paddingBottom=sheet.classList.contains("on")?sheet.offsetHeight+16+"px":""};new ResizeObserver(fit).observe(sheet);new MutationObserver(fit).observe(sheet,{attributes:true,attributeFilter:["class"]})}
 // Voltar inteligente: o botão voltar fecha o que estiver aberto (painel, seletor, modo de marcação)
