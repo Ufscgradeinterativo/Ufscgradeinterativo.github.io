@@ -2,6 +2,7 @@
 """Gera as páginas de SEO (uma por curso), o sitemap.xml e o robots.txt a partir dos dados do index.html.
 Uso: python3 tools/gerar_paginas.py   (precisa do Node.js instalado)
 """
+import rodape
 import json, os, re, subprocess, unicodedata, html, datetime
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://ufscgradeinterativo.github.io/"
@@ -51,14 +52,16 @@ ul.opts{columns:2;gap:24px;padding-left:18px;font-size:14px}@media(max-width:640
 .cl .t{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}.cl .t b{font-weight:700}.cl .t small{font-size:12.5px;color:var(--mute)}
 .cl .go{flex:none;color:var(--mute)}
 .empty{padding:30px 10px;text-align:center;color:var(--mute)}
-.more{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:99px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);font-weight:700;text-decoration:none}
-.ulx{display:inline-flex;align-items:center;gap:7px;margin-top:8px;white-space:nowrap}.ulx b{display:inline-flex;align-items:center;gap:6px;color:var(--ink)}.ulx img{border-radius:7px}.ulx em{font-style:normal;color:#ff8a1c}
-footer{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 40px;font-size:13px;color:var(--mute)}"""
+.more{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:99px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);font-weight:700;text-decoration:none}"""
 
 BUSCA = r"""<script>(function(){var q=document.getElementById("q"),n=function(t){return t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()};
 q.addEventListener("input",function(){var v=n(q.value.trim()),tot=0;document.querySelectorAll(".grp").forEach(function(g){var c=0;g.querySelectorAll("li").forEach(function(li){var ok=!v||n(li.dataset.n).indexOf(v)>=0;li.hidden=!ok;if(ok)c++});g.hidden=!c;tot+=c});document.getElementById("vazio").hidden=!!tot;document.querySelector(".az").hidden=!!v})})();</script>"""
 
 GUARD = """<script>(function(){var ok=["ufscgradeinterativo.github.io","localhost","127.0.0.1",""];if(ok.indexOf(location.hostname)<0){location.replace("%s"+location.pathname.replace(/^.*\\/cursos\\//,"cursos/"));return}if(window.top!==window.self){try{window.top.location.replace(location.href)}catch(e){document.documentElement.style.display="none"}}})();</script>""" % SITE
+
+STATS = r"""<script>(function(){if(location.hostname!=="ufscgradeinterativo.github.io"||navigator.webdriver)return;var f=function(){var l=location,p=l.pathname;if(/\/(index\.html)?$/.test(p)&&l.hash)p+=l.hash;new Image().src="https://gradeufsc.goatcounter.com/count?p="+encodeURIComponent(p)+"&t="+encodeURIComponent(document.title)+"&r="+encodeURIComponent(document.referrer)+"&s="+screen.width+","+screen.height+","+(window.devicePixelRatio||1)+"&rnd="+Math.random().toString(36).slice(2)};document.readyState==="complete"?setTimeout(f,800):addEventListener("load",function(){setTimeout(f,800)})})();</script>"""
+
+RODAPE = rodape.html("../", "Atualizado em " + datetime.date.today().strftime("%d/%m/%Y") + ".")
 
 def head(title, desc, url, extra=""):
     return f"""<!DOCTYPE html>
@@ -66,8 +69,9 @@ def head(title, desc, url, extra=""):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://gradeufsc.goatcounter.com; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 {GUARD}
+{STATS}
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -87,7 +91,8 @@ def head(title, desc, url, extra=""):
 <meta name="twitter:image" content="{SITE}og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-<style>{CSS}</style>
+<style>{CSS}
+{rodape.CSS}</style>
 {extra}
 </head>"""
 
@@ -148,7 +153,7 @@ def main():
 <h2>Outros cursos da UFSC</h2>
 <a class="more" href="./">Ver as grades de todos os {len(keys)} cursos →</a>
 </main>
-<footer><div class="in">Dados extraídos dos currículos oficiais publicados no CAGR/UFSC. Atualizado em {HOJE}. Projeto independente, sem vínculo oficial com a UFSC. <a href="../privacidade.html">Privacidade</a> · <a href="../termos.html">Termos de uso</a>.<br><span class="ulx">Projeto em parceria com <b><img src="../unilux.svg" alt="" width="22" height="22"><span>Uni<em>-lux</em></span></b></span></div></footer>
+{RODAPE}
 </body>
 </html>
 """
@@ -179,7 +184,7 @@ def main():
 <div id="lst">{grupos}</div><p class="empty" id="vazio" hidden>Nenhum curso encontrado.</p>
 {BUSCA}
 </main>
-<footer><div class="in">Projeto independente, sem vínculo oficial com a UFSC. <a href="../privacidade.html">Privacidade</a> · <a href="../termos.html">Termos de uso</a>.<br><span class="ulx">Projeto em parceria com <b><img src="../unilux.svg" alt="" width="22" height="22"><span>Uni<em>-lux</em></span></b></span> Atualizado em {HOJE}.</div></footer>
+{RODAPE}
 </body></html>
 """
     open(os.path.join(RAIZ, "cursos", "index.html"), "w", encoding="utf-8").write(out)
