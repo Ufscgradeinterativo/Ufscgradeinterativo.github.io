@@ -293,8 +293,8 @@ body.painting .hero,body.painting footer{visibility:hidden}
 .sheet.on{display:block;animation:shin .28s cubic-bezier(.2,.8,.2,1)}
 @keyframes shin{from{opacity:0;transform:translateY(24px)}}
 /* Telas largas: o painel também abre embaixo, centralizado e mais baixo, para não cobrir o mapa */
-/* Telas largas: a gaveta fica logo abaixo da grade, com a mesma largura dela */
-@media(min-width:700px){.sheet{bottom:12px;margin:0 var(--edge);max-height:52vh;border-bottom:1px solid var(--line2);border-radius:20px}.sheet:not(.min)>.btns{grid-template-columns:repeat(5,minmax(0,1fr))}.sheet:not(.min)>.btns button[data-s=""]{grid-column:auto}}
+/* Telas largas: a gaveta ocupa toda a largura logo abaixo da grade; o conteúdo alinha com as colunas */
+@media(min-width:700px){.sheet{max-height:52vh;padding-left:var(--edge);padding-right:var(--edge);border-left:0;border-right:0;border-radius:20px 20px 0 0}.sheet:not(.min)>.btns{grid-template-columns:repeat(5,minmax(0,1fr))}.sheet:not(.min)>.btns button[data-s=""]{grid-column:auto}}
 /* Desktop: com o painel aberto, o mapa ganha espaço à direita para a última fase não ficar escondida atrás dele */
 .sh{display:flex;justify-content:space-between;gap:12px;align-items:start;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .sh .sub:first-child{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
