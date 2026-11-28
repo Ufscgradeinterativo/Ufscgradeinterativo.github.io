@@ -40,7 +40,8 @@ article{counter-reset:s}
 article h2{display:flex;gap:12px;align-items:baseline;font-size:21px;letter-spacing:-.02em;margin:0 0 10px}
 article h2::before{content:counter(s);flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--soft);border:1px solid var(--line2);font-size:14px;color:var(--ink)}
 article h3{font-size:16px;margin:16px 0 4px}
-article p,article li{color:var(--txt)}article ul{padding-left:20px}article li{margin:5px 0}
+article p,article li{color:var(--txt)}
+article p,article li,.lead{text-align:justify;hyphens:auto;-webkit-hyphens:auto;text-wrap:pretty}article ul{padding-left:20px}article li{margin:5px 0}
 .note{margin:14px 0;padding:12px 14px;border-radius:14px;border:1px solid color-mix(in srgb,#ca8a04 40%,transparent);background:color-mix(in srgb,#ca8a04 9%,transparent);font-size:14.5px;color:var(--txt)}
 table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:block;overflow-x:auto}
 th,td{text-align:left;padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}th{background:var(--soft);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);border-top:0}
