@@ -38,8 +38,7 @@ DEV = (
     f'<a class="dv wa" href="https://wa.me/5587981352848?text={_q(MSG)}" target="_blank" rel="noopener" aria-label="WhatsApp para parcerias: (87) 98135-2848">{_WA}<span>(87) 98135-2848</span></a>'
     '</div></div>'
     '<script>document.querySelectorAll(".dv[data-msg]").forEach(function(a){a.addEventListener("click",function(){try{navigator.clipboard.writeText(a.dataset.msg)}catch(e){}})})</script>')
-DEV_CSS = """.dev{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;padding:14px 16px;border-radius:16px;border:1px solid color-mix(in srgb,#ff8a1c 35%,var(--line));background:color-mix(in srgb,#ff8a1c 7%,transparent)}
-.dev p{margin:0;font-size:13px;line-height:1.5;color:var(--ink);max-width:none;text-align:left}.dev .ux em{font-style:normal;color:#ff8a1c}
-.dev-c{display:flex;align-items:center;gap:8px}.dev-c>span{margin-right:4px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
-.dv{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:38px;padding:0 14px;border-radius:99px;color:#fff;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;transition:transform .15s,filter .2s}.dv:hover{filter:brightness(1.08)}.dv:active{transform:scale(.97)}
-.dv.ig{width:38px;padding:0;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}.dv.wa{background:#25d366;color:#05250f}"""
+DEV_CSS = """.dev{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.dev p{margin:0;flex-basis:100%;color:var(--txt,var(--ink))}.dev .ux{font-weight:inherit}.dev .ux em{font-style:normal}
+.dev-c{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}.dev-c>span{color:var(--mute)}.dev-c>span::after{content:":"}
+.dv{display:inline-flex;align-items:center;gap:6px;color:var(--av,var(--ink));text-decoration:underline;text-underline-offset:3px}.dv svg{flex:none}"""
