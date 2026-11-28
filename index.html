@@ -725,7 +725,7 @@ document.addEventListener("click",e=>{
   const o=e.target.closest("[data-o]");if(o&&sel&&isPool(sel)){const a=S.p[sel]||(S.p[sel]=[]),i=a.indexOf(o.dataset.o);if(i<0)a.push(o.dataset.o);else a.splice(i,1);save();render();return}
   const t=e.target.closest("[data-c]");if(t){if(t.closest("#board")&&t.dataset.c===sel&&sheet.classList.contains("on")){sel=null;sheet.classList.remove("on");render();return}pick(t.dataset.c);return}
   if(sel&&!multi&&e.target.closest("#wrap")&&!e.target.closest(".col h3")){sel=null;sheet.classList.remove("on");render();return}
-  const b=e.target.closest("[data-s]");if(b&&sel){const v=b.dataset.s;if(v)S.s[sel]=v;else delete S.s[sel];save();render();return}
+  const b=e.target.closest("[data-s]");if(b&&sel){const v=b.dataset.s;if(v&&S.s[sel]!==v)S.s[sel]=v;else delete S.s[sel];save();render();return}
   if(e.target.closest("#mini")||(mini&&e.target.closest(".sh")&&!e.target.closest("#close"))){mini=!mini;panel();return}
   if(e.target.closest("#close")){sel=null;sheet.classList.remove("on");render()}
 });
