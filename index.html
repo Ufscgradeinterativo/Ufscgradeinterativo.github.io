@@ -288,11 +288,13 @@ body.painting .hero,body.painting footer{visibility:hidden}
 .rmore[hidden]{display:none}
 
 /* ---------- Painel da disciplina ---------- */
-.sheet{position:fixed;z-index:9;left:0;right:0;bottom:0;max-height:78vh;overflow:auto;background:var(--panel);border:1px solid var(--line2);border-bottom:0;border-radius:24px 24px 0 0;box-shadow:0 -20px 50px -12px #000c;padding:24px var(--gut) 26px;transform:translateY(105%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s}
+.sheet{position:sticky;z-index:9;bottom:0;display:none;max-height:70vh;overflow:auto;background:var(--panel);border:1px solid var(--line2);border-bottom:0;border-radius:24px 24px 0 0;box-shadow:0 -20px 50px -12px #000c;padding:24px var(--gut) 26px;overscroll-behavior:contain}
 .sheet::before{content:"";position:absolute;top:9px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:99px;background:var(--line2)}
-.sheet.on{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.sheet.on{display:block;animation:shin .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes shin{from{opacity:0;transform:translateY(24px)}}
 /* Telas largas: o painel também abre embaixo, centralizado e mais baixo, para não cobrir o mapa */
-@media(min-width:700px){.sheet{left:50%;right:auto;bottom:12px;width:min(760px,calc(100% - 24px));max-height:52vh;border:1px solid var(--line2);border-radius:24px;transform:translate(-50%,115%)}.sheet.on{transform:translateX(-50%)}.sheet:not(.min)>.btns{grid-template-columns:repeat(5,minmax(0,1fr))}.sheet:not(.min)>.btns button[data-s=""]{grid-column:auto}}
+/* Telas largas: a gaveta fica logo abaixo da grade, com a mesma largura dela */
+@media(min-width:700px){.sheet{bottom:12px;margin:0 var(--edge);max-height:52vh;border-bottom:1px solid var(--line2);border-radius:20px}.sheet:not(.min)>.btns{grid-template-columns:repeat(5,minmax(0,1fr))}.sheet:not(.min)>.btns button[data-s=""]{grid-column:auto}}
 /* Desktop: com o painel aberto, o mapa ganha espaço à direita para a última fase não ficar escondida atrás dele */
 .sh{display:flex;justify-content:space-between;gap:12px;align-items:start;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .sh .sub:first-child{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
@@ -538,6 +540,7 @@ img{-webkit-user-drag:none}
     <div class="in sec-hd"><span class="ico sm" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5 11 16M16 7.5 13 16"/></svg></span><div><p class="eyebrow">Mapa</p><h2>Fases e pré-requisitos</h2></div><button class="mbtn" id="mbtn" type="button" aria-pressed="false" title="Marcar várias de uma vez"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="m8 12 3 3 5-6"/></svg><span>Marcar várias de uma vez</span></button></div>
     <div class="in"><nav class="phnav" id="phnav" aria-label="Ir para a fase"></nav></div>
     <div class="wrap" id="wrap"><div class="board" id="board"></div></div>
+    <aside class="sheet" id="sheet" aria-live="polite"></aside>
     <p class="in hint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v5M12 7.5v.01"/></svg><span>Toque no título de uma fase para marcar em qual você está. Ao selecionar uma disciplina, a energia corre pelos cabos: em azul o caminho de pré-requisitos e em roxo o que ela libera.</span></p>
   </section>
   <section class="sec"><div class="in">
@@ -575,7 +578,6 @@ img{-webkit-user-drag:none}
   <p>Dados extraídos dos currículos oficiais publicados no CAGR/UFSC (consulta em novembro de 2026). Projeto independente, sem vínculo oficial com a UFSC. Confira sempre com a coordenação do seu curso antes de planejar a matrícula.</p>
   <p class="fcopy">© 2026 Grade UFSC · Uni-lux</p>
 </div></footer>
-<aside class="sheet" id="sheet" aria-live="polite"></aside>
 <div class="cdlg" id="cdlg" role="dialog" aria-modal="true" aria-labelledby="cdlg-t">
   <div class="cbox">
     <div class="chd"><div><h2 id="cdlg-t">Escolher curso</h2><p id="ccount"></p></div><button class="x" id="cclose" type="button" aria-label="Fechar">×</button></div>
@@ -855,8 +857,6 @@ sheet.addEventListener("touchstart",e=>{if(e.touches.length!==1){y0=null;return}
 sheet.addEventListener("touchend",e=>{if(y0===null||!sel)return;const dy=e.changedTouches[0].clientY-y0;y0=null;
   if(dy<-40&&mini){mini=false;panel()}
   else if(dy>40&&top0<=0&&sheet.scrollTop<=0){if(!mini){mini=true;panel()}else{sel=null;sheet.classList.remove("on");render()}}},{passive:true});}
-// Espaço no fim da página do tamanho do painel inferior, para nada ficar escondido atrás dele
-{const fit=()=>{document.body.style.paddingBottom=sheet.classList.contains("on")?sheet.offsetHeight+16+"px":""};new ResizeObserver(fit).observe(sheet);new MutationObserver(fit).observe(sheet,{attributes:true,attributeFilter:["class"]})}
 // Voltar inteligente: o botão voltar fecha o que estiver aberto (painel, seletor, modo de marcação)
 const LAY=[];let skipPop=0;
 const pushL=n=>{LAY.push(n);history.pushState({ui:n,d:LAY.length},"")};
