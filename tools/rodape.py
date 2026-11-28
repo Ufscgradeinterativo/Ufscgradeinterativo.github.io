@@ -20,7 +20,6 @@ def html(base="", extra=""):
     return f"""<footer class="sf"><div class="in">
   <div class="sf-top"><span class="sf-b"><b>Grade <em>UFSC</em></b><small>Mapa de pré-requisitos da graduação</small></span>
     <span class="sf-u"><small>Em parceria com</small><span><img src="{base}unilux.svg" alt="" width="34" height="34"><span>Uni<em>-lux</em></span></span></span></div>
-  {DEV}
   <nav aria-label="Links do rodapé"><a href="{base}./">Mapa interativo</a><a href="{base}cursos/">Grades de todos os cursos</a><a href="{base}privacidade.html">Política de Privacidade</a><a href="{base}termos.html">Termos de Uso</a></nav>
   <p>Dados extraídos dos currículos oficiais publicados no CAGR/UFSC (consulta em novembro de 2026). Projeto independente, sem vínculo oficial com a UFSC. Confira sempre com a coordenação do seu curso antes de planejar a matrícula.{(" " + extra) if extra else ""}</p>
   <p class="cp">© 2026 Grade UFSC · Uni-lux</p>
