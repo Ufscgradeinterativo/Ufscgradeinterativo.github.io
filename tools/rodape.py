@@ -29,15 +29,14 @@ def html(base="", extra=""):
 # Crédito da Uni-lux e contato para parcerias (usado também no index.html)
 from urllib.parse import quote as _q
 MSG = "Olá! Vim pelo site Grade UFSC (ufscgradeinterativo.github.io) e quero falar sobre uma parceria com a Uni-lux."
-_IG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>'
+_EM = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>'
 _WA = '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.5-.3z"/></svg>'
 DEV = (
     '<div class="dev"><p>A <b class="ux">Uni<em>-lux</em></b> colaborou no desenvolvimento do código, do design e da parte técnica.</p>'
     '<div class="dev-c"><span>Parcerias</span>'
-    f'<a class="dv ig" href="https://ig.me/m/d.joseph_07" target="_blank" rel="noopener" data-msg="{MSG}" aria-label="Instagram para parcerias: @d.joseph_07" title="Instagram @d.joseph_07 (a mensagem é copiada; cole no direct)">{_IG}</a>'
+    f'<a class="dv em" href="mailto:douglasjose807gg@gmail.com?subject={_q("Parceria Uni-lux (via Grade UFSC)")}&body={_q(MSG)}" aria-label="E-mail para parcerias: douglasjose807gg@gmail.com" title="douglasjose807gg@gmail.com">{_EM}</a>'
     f'<a class="dv wa" href="https://wa.me/5587981352848?text={_q(MSG)}" target="_blank" rel="noopener" aria-label="WhatsApp para parcerias: (87) 98135-2848">{_WA}<span>(87) 98135-2848</span></a>'
-    '</div></div>'
-    '<script>document.querySelectorAll(".dv[data-msg]").forEach(function(a){a.addEventListener("click",function(){try{navigator.clipboard.writeText(a.dataset.msg)}catch(e){}})})</script>')
+    '</div></div>')
 DEV_CSS = """.dev{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
 .dev p{margin:0;flex-basis:100%;color:var(--txt,var(--ink))}.dev .ux{font-weight:inherit}.dev .ux em{font-style:normal}
 .dev-c{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}.dev-c>span{color:var(--mute)}.dev-c>span::after{content:":"}
