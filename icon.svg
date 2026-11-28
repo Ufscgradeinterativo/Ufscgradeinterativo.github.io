@@ -1,5 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <rect width="512" height="512" fill="#000"/>
+  <!-- faixas nos cantos -->
+  <g stroke-linecap="square"><line x1="0" y1="84" x2="84" y2="0" stroke="#f5c542" stroke-width="10"/><line x1="512" y1="428" x2="428" y2="512" stroke="#f5c542" stroke-width="10"/><line x1="0" y1="106" x2="106" y2="0" stroke="#1fa855" stroke-width="10"/><line x1="512" y1="406" x2="406" y2="512" stroke="#1fa855" stroke-width="10"/><line x1="0" y1="128" x2="128" y2="0" stroke="#2f6fe0" stroke-width="10"/><line x1="512" y1="384" x2="384" y2="512" stroke="#2f6fe0" stroke-width="10"/></g>
   <!-- desenho em 1000x342, centralizado no ícone -->
   <g transform="translate(256 256) scale(.5) translate(-495 -190)">
     <!-- faixa azul -->
