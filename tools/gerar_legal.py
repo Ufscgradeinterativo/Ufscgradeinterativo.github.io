@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Gera privacidade.html e termos.html. Uso: python3 tools/gerar_legal.py"""
-import os
+import os, re
 import rodape
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://ufscgradeinterativo.github.io/"
@@ -80,7 +80,7 @@ def page(fn, title, desc, eyebrow, h1, lead, summary, sections):
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>{CSS}
 {rodape.css()}
-article .dev{{margin:14px 0 6px}}</style>
+article .dev{{margin:10px 0 4px}}</style>
 </head>
 <body>
 <div class="bar" aria-hidden="true"></div>
@@ -165,7 +165,7 @@ page("termos.html", "Termos de Uso – Grade UFSC",
   ("propriedade","Propriedade intelectual",
    "<p>O código, o design, a marca “Grade UFSC” e sua logo, as páginas e os textos pertencem aos responsáveis pelo projeto. A marca e a logo <b>Uni-lux</b> pertencem à Uni-lux. As informações curriculares são de natureza pública e foram organizadas pelo projeto.</p>"),
   ("parceria","Parceria e participação",
-   "<p>O projeto é desenvolvido em parceria com a <span class=\"ulx\">Uni<em>-lux</em></span>, que participou do desenvolvimento do código, do design e da parte técnica do site. Estudantes podem colaborar enviando currículos de novos cursos ou relatando erros. Ao enviar material, você declara que pode compartilhá-lo e autoriza seu uso, sem remuneração, para manter e melhorar o site.</p>" + rodape.DEV),
+   "<p>O projeto é desenvolvido em parceria com a <span class=\"ulx\">Uni<em>-lux</em></span>, que participou do desenvolvimento do código, do design e da parte técnica do site. Estudantes podem colaborar enviando currículos de novos cursos ou relatando erros. Ao enviar material, você declara que pode compartilhá-lo e autoriza seu uso, sem remuneração, para manter e melhorar o site.</p>" + re.sub(r"<p>.*?</p>", "", rodape.DEV, count=1)),
   ("privacidade","Privacidade",
    "<p>O tratamento de informações está descrito na <a href=\"privacidade.html\">Política de Privacidade</a>, que faz parte destes termos.</p>"),
   ("alteracoes","Alterações",
