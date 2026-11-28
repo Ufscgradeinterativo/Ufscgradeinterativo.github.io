@@ -3,7 +3,7 @@
   <!-- desenho em 1000x342, centralizado no ícone -->
   <g transform="translate(256 256) scale(.5) translate(-495 -190)">
     <!-- faixa azul -->
-    <path d="M438 178 C 520 106, 650 58, 802 80 C 652 90, 540 138, 456 198 Z" fill="#1f5fe0"/>
+    <path d="M438 178 C 530 82, 712 34, 828 122 C 700 64, 544 124, 456 198 Z" fill="#1f5fe0"/>
     <!-- faixa amarela -->
     <path d="M388 312 C 520 168, 760 64, 958 224 C 764 118, 540 202, 414 318 Z" fill="#ffcb05"/>
     <!-- chapéu -->
