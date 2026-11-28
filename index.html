@@ -291,15 +291,15 @@ body.painting .hero,body.painting footer{visibility:hidden}
 .sheet{position:fixed;z-index:9;left:0;right:0;bottom:0;max-height:78vh;overflow:auto;background:var(--panel);border:1px solid var(--line2);border-bottom:0;border-radius:24px 24px 0 0;box-shadow:0 -20px 50px -12px #000c;padding:24px var(--gut) 26px;transform:translateY(105%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s}
 .sheet::before{content:"";position:absolute;top:9px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:99px;background:var(--line2)}
 .sheet.on{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-@media(min-width:900px){.sheet{left:auto;top:12px;bottom:12px;right:12px;width:420px;max-height:none;border:1px solid var(--line2);border-radius:24px;box-shadow:0 20px 60px -12px #000c;transform:translateX(110%)}.sheet::before{display:none}}
+/* Telas largas: o painel também abre embaixo, centralizado e mais baixo, para não cobrir o mapa */
+@media(min-width:700px){.sheet{left:50%;right:auto;bottom:12px;width:min(760px,calc(100% - 24px));max-height:52vh;border:1px solid var(--line2);border-radius:24px;transform:translate(-50%,115%)}.sheet.on{transform:translateX(-50%)}.sheet:not(.min)>.btns{grid-template-columns:repeat(5,minmax(0,1fr))}.sheet:not(.min)>.btns button[data-s=""]{grid-column:auto}}
 /* Desktop: com o painel aberto, o mapa ganha espaço à direita para a última fase não ficar escondida atrás dele */
-@media(min-width:900px){body:has(.sheet.on) .board{padding-right:calc(var(--edge) + 444px)}body:has(.sheet.on) .wrap{scroll-padding-right:444px}}
 .sh{display:flex;justify-content:space-between;gap:12px;align-items:start;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .sh .sub:first-child{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
 .sh h2{font-size:23px;letter-spacing:-.03em}
 .shb{display:flex;gap:6px;flex:none}
 .mini-st{display:none;margin:2px 0 0;font-size:13px;color:var(--mute)}
-.sheet.min{padding-bottom:14px}
+.sheet.min{padding-bottom:14px;touch-action:none}
 .sheet.min>*:not(.sh):not(.btns){display:none}
 .sheet.min>.btns button[data-s=""]{grid-column:auto}
 .sheet.min>.btns{grid-template-columns:repeat(5,minmax(0,1fr));margin:12px 0 0}
@@ -462,6 +462,7 @@ img{-webkit-user-drag:none}
 .sheet.min>.btns{grid-template-columns:repeat(6,minmax(0,1fr))}
 .sheet.min>.btns button{grid-column:span 2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sheet.min>.btns button:nth-child(n+4){grid-column:span 3}
+@media(min-width:700px){.sheet.min>.btns{grid-template-columns:repeat(5,minmax(0,1fr))}.sheet.min>.btns button,.sheet.min>.btns button:nth-child(n+4){grid-column:auto}}
 .sh>div:first-child{min-width:0}
 
 @media(prefers-reduced-motion:reduce){.board.focus .c.sel,.myph .dot{animation:none}}
@@ -717,7 +718,7 @@ function panel(){
   ${d.size?`<div class="box">Trava <b>${d.size}</b> disciplinas no total. Mesmo sem reprovar mais nada, a partir dela ainda há uma cadeia de <b>${getH(sel)} semestres</b> até a última dependente.</div>`:""}`;
   sheet.classList.add("on");sheet.classList.toggle("min",mini);
 }
-const pick=c=>{sel=sel===c&&sheet.classList.contains("on")?sel:c;render();const el=document.getElementById("n-"+c);el&&el.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"})};
+const pick=c=>{if(!sheet.classList.contains("on"))mini=true;sel=c;render();const el=document.getElementById("n-"+c);el&&el.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"})};
 document.addEventListener("click",e=>{
   const o=e.target.closest("[data-o]");if(o&&sel&&isPool(sel)){const a=S.p[sel]||(S.p[sel]=[]),i=a.indexOf(o.dataset.o);if(i<0)a.push(o.dataset.o);else a.splice(i,1);save();render();return}
   const t=e.target.closest("[data-c]");if(t){pick(t.dataset.c);return}
@@ -796,7 +797,7 @@ board.addEventListener("click",e=>{if(!multi)return;
 mbar.addEventListener("click",e=>{const b=e.target.closest("[data-b]");if(!b)return;brush=b.dataset.b;paint()});
 let stTap=false;document.addEventListener("click",e=>{stTap=!!e.target.closest("#sheet [data-s]")},true);
 document.addEventListener("click",e=>{if(!stTap||!sel)return;stTap=false;board.classList.add("surge");clearTimeout(fpT);fpT=setTimeout(()=>board.classList.remove("surge"),1600);
-  const c=sel;mini=true;panel();requestAnimationFrame(()=>{const el=$("n-"+c);if(!el)return;const r=el.getBoundingClientRect(),hs=sheet.getBoundingClientRect(),vis=innerHeight-(matchMedia("(min-width:900px)").matches?0:hs.height);
+  const c=sel;mini=true;panel();requestAnimationFrame(()=>{const el=$("n-"+c);if(!el)return;const r=el.getBoundingClientRect(),hs=sheet.getBoundingClientRect(),vis=innerHeight-hs.height;
     scrollBy({top:r.top+r.height/2-vis/2,behavior:"smooth"});el.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"})})});
 $("mundo").onclick=()=>{const last=undo.pop();if(!last)return;last.forEach(([c,v])=>{v?S.s[c]=v:delete S.s[c]});changes=Math.max(0,changes-last.length);save();render();paint();
   last.forEach(([c])=>{const el=$("n-"+c);if(el){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}})};
@@ -848,6 +849,14 @@ new MutationObserver(()=>{paintPh();syncSparks()}).observe(board,{childList:true
 new MutationObserver(syncSparks).observe(board,{attributes:true,attributeFilter:["class"]});
 loadPh();paintPh();
 
+// Gaveta: arrastar para cima expande; para baixo minimiza (e, já minimizada, fecha)
+{let y0=null,top0=0;
+sheet.addEventListener("touchstart",e=>{if(e.touches.length!==1){y0=null;return}y0=e.touches[0].clientY;top0=sheet.scrollTop},{passive:true});
+sheet.addEventListener("touchend",e=>{if(y0===null||!sel)return;const dy=e.changedTouches[0].clientY-y0;y0=null;
+  if(dy<-40&&mini){mini=false;panel()}
+  else if(dy>40&&top0<=0&&sheet.scrollTop<=0){if(!mini){mini=true;panel()}else{sel=null;sheet.classList.remove("on");render()}}},{passive:true});}
+// Espaço no fim da página do tamanho do painel inferior, para nada ficar escondido atrás dele
+{const fit=()=>{document.body.style.paddingBottom=sheet.classList.contains("on")?sheet.offsetHeight+16+"px":""};new ResizeObserver(fit).observe(sheet);new MutationObserver(fit).observe(sheet,{attributes:true,attributeFilter:["class"]})}
 // Voltar inteligente: o botão voltar fecha o que estiver aberto (painel, seletor, modo de marcação)
 const LAY=[];let skipPop=0;
 const pushL=n=>{LAY.push(n);history.pushState({ui:n,d:LAY.length},"")};
