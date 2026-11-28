@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://gradeufsc.goatcounter.com; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
@@ -290,6 +290,8 @@ body.painting .hero,body.painting footer{visibility:hidden}
 .sheet::before{content:"";position:absolute;top:9px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:99px;background:var(--line2)}
 .sheet.on{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 @media(min-width:900px){.sheet{left:auto;top:12px;bottom:12px;right:12px;width:420px;max-height:none;border:1px solid var(--line2);border-radius:24px;box-shadow:0 20px 60px -12px #000c;transform:translateX(110%)}.sheet::before{display:none}}
+/* Desktop: com o painel aberto, o mapa ganha espaço à direita para a última fase não ficar escondida atrás dele */
+@media(min-width:900px){body:has(.sheet.on) .board{padding-right:calc(var(--edge) + 444px)}body:has(.sheet.on) .wrap{scroll-padding-right:444px}}
 .sh{display:flex;justify-content:space-between;gap:12px;align-items:start;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .sh .sub:first-child{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
 .sh h2{font-size:23px;letter-spacing:-.03em}
@@ -372,7 +374,8 @@ footer .fb small{display:block;font-size:12px;color:var(--mute)}
 footer .ulx{display:flex;align-items:center;gap:12px}
 footer .ulx>small{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 footer .ulx-b{display:inline-flex;align-items:center;gap:10px;font-size:18px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
-footer .ulx-b img{border-radius:10px}
+footer .ulx-b img{display:block;flex:none;border-radius:10px}
+footer .ulx-b>span{line-height:1}
 footer .ulx-b em{font-style:normal;background:linear-gradient(135deg,#ffb020,#ff5e3a);-webkit-background-clip:text;background-clip:text;color:transparent}
 .flinks{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:8px 24px}
 @media(max-width:560px){.flinks{grid-template-columns:1fr;gap:4px}.flinks a{padding:6px 0}}
@@ -394,7 +397,7 @@ footer::after{right:0;transform:scaleX(-1)}
 .tbtn{grid-column:3;grid-row:1;justify-self:end}
 .cbtn{grid-column:1/-1;grid-row:2;justify-self:center;width:min(560px,100%);min-width:0!important;max-width:none!important}
 @media(max-width:640px){.stripes::before,.stripes::after{width:54px;height:54px}.tbtn{width:42px;height:42px}}
-@media(max-width:640px){footer::before,footer::after{width:84px;height:84px}footer .in{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-start;justify-content:space-between;padding-top:24px;padding-bottom:110px;font-size:12.5px;color:var(--mute)}
+@media(max-width:640px){footer::before,footer::after{width:84px;height:84px}footer .in{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-start;justify-content:space-between;padding-top:24px;padding-bottom:110px;font-size:12.5px;color:var(--mute)}}
 
 /* ---------- Proteção: sem seleção de texto ---------- */
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -460,17 +463,6 @@ img{-webkit-user-drag:none}
 .sheet.min>.btns button:nth-child(n+4){grid-column:span 3}
 .sh>div:first-child{min-width:0}
 
-/* ---------- Confirmação de saída ---------- */
-.xdlg{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:20px;background:#000a;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
-.xdlg.on{opacity:1;visibility:visible;transition:opacity .2s}
-.xbox{width:min(400px,100%);padding:24px;border-radius:24px;background:var(--panel);border:1px solid var(--line2);box-shadow:0 30px 70px -20px #000;text-align:center;transform:scale(.96);transition:transform .2s}
-.xdlg.on .xbox{transform:none}
-.xbox .ico{margin:0 auto 14px;width:52px;height:52px;border-radius:16px}
-.xbox h2{font-size:21px}
-.xbox .sub{margin:6px 0 20px}
-.xact{display:grid;gap:8px}
-.xact button{min-height:48px;border-radius:14px;font:700 15px Inter,Roboto,sans-serif;cursor:pointer;border:1px solid var(--line2);background:var(--card);color:var(--ink)}
-.xact .pri{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 @media(prefers-reduced-motion:reduce){.board.focus .c.sel,.myph .dot{animation:none}}
 /* ---------- Tema claro: cores mais vivas e contraste ---------- */
 @media(prefers-color-scheme:light){
@@ -596,10 +588,6 @@ img{-webkit-user-drag:none}
   <div class="mact" role="radiogroup" aria-label="Status para aplicar"><button data-b="ap" type="button" role="radio"><i></i>Aprovada</button><button data-b="va" type="button" role="radio"><i></i>Validada</button><button data-b="cu" type="button" role="radio"><i></i>Cursando</button><button data-b="rp" type="button" role="radio"><i></i>Reprovada</button><button data-b="" type="button" role="radio"><i></i>Limpar</button></div>
 </div>
 <div class="pfocus" id="pfocus" aria-hidden="true"></div>
-<div class="xdlg" id="xdlg" role="alertdialog" aria-modal="true" aria-labelledby="xdlg-t" aria-describedby="xdlg-d">
-  <div class="xbox"><span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg></span><h2 id="xdlg-t">Sair da Grade UFSC?</h2><p class="sub" id="xdlg-d">Seu progresso continua salvo neste navegador.</p>
-  <div class="xact"><button class="pri" id="xstay" type="button">Continuar aqui</button><button id="xgo" type="button">Sair</button></div></div>
-</div>
 <div class="toast" id="toast" role="status" aria-live="polite"><span class="ico" id="tico" aria-hidden="true"></span><div><b id="tt"></b><p id="tp"></p></div><button type="button" id="tx" aria-label="Fechar aviso">×</button></div>
 <script>
 {
@@ -859,32 +847,21 @@ new MutationObserver(()=>{paintPh();syncSparks()}).observe(board,{childList:true
 new MutationObserver(syncSparks).observe(board,{attributes:true,attributeFilter:["class"]});
 loadPh();paintPh();
 
-// Voltar inteligente: fecha o que estiver aberto antes de sair da página
-const LAY=[];let skipPop=0,hArmed=false;
+// Voltar inteligente: o botão voltar fecha o que estiver aberto (painel, seletor, modo de marcação)
+const LAY=[];let skipPop=0;
 const pushL=n=>{LAY.push(n);history.pushState({ui:n,d:LAY.length},"")};
-const arm=()=>{if(hArmed)return;hArmed=true;pushL("guard")};
 const dropL=n=>{const i=LAY.lastIndexOf(n);if(i<0)return;if(i===LAY.length-1){LAY.pop();skipPop++;history.back()}else LAY[i]=null};
-addEventListener("click",arm,{capture:true,once:true});addEventListener("keydown",arm,{capture:true,once:true});
-const watchL=(el,n,isOn)=>new MutationObserver(()=>{const on=isOn(),has=LAY.includes(n);if(on&&!has){arm();pushL(n)}else if(!on&&has)dropL(n)}).observe(el,{attributes:true,attributeFilter:["class"]});
+const watchL=(el,n,isOn)=>new MutationObserver(()=>{const on=isOn(),has=LAY.includes(n);if(on&&!has)pushL(n);else if(!on&&has)dropL(n)}).observe(el,{attributes:true,attributeFilter:["class"]});
 watchL(sheet,"sheet",()=>sheet.classList.contains("on"));
 watchL(cdlg,"cdlg",()=>cdlg.classList.contains("on"));
 watchL(mbar,"multi",()=>mbar.classList.contains("on"));
-const xdlg=$("xdlg");
-const askExit=()=>{xdlg.classList.add("on");setTimeout(()=>$("xstay").focus(),50)};
-const stay=()=>{xdlg.classList.remove("on");pushL("guard")};
-$("xstay").onclick=stay;
-xdlg.addEventListener("click",e=>{if(e.target===xdlg)stay()});
-$("xgo").onclick=()=>{xdlg.classList.remove("on");LAY.length=0;skipPop=0;history.back();setTimeout(()=>{if(!document.hidden)toast("warn","Este é o começo do histórico","Para sair, feche a aba do navegador.")},700)};
-addEventListener("keydown",e=>{if(e.key==="Escape"&&xdlg.classList.contains("on"))stay()});
 window.__gfix=()=>history.replaceState(history.state,"","#"+C[K].slug);
 addEventListener("popstate",()=>{window.__gpop=true;setTimeout(()=>{window.__gpop=false},500);
   if(skipPop){skipPop--;return}
-  if(xdlg.classList.contains("on")){xdlg.classList.remove("on");return}
   const n=LAY.pop();
   if(n==="sheet"){sel=null;sheet.classList.remove("on");render()}
   else if(n==="cdlg")closeC();
-  else if(n==="multi")setMulti(false);
-  else if(n==="guard")askExit()});
+  else if(n==="multi")setMulti(false)});
 }
 </script>
 <script>
@@ -901,5 +878,6 @@ paint();
 }
 </script>
 <script>if("serviceWorker"in navigator&&isSecureContext)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+<script>(function(){if(location.hostname!=="ufscgradeinterativo.github.io"||navigator.webdriver)return;var f=function(){var l=location,p=l.pathname;if(/\/(index\.html)?$/.test(p)&&l.hash)p+=l.hash;new Image().src="https://gradeufsc.goatcounter.com/count?p="+encodeURIComponent(p)+"&t="+encodeURIComponent(document.title)+"&r="+encodeURIComponent(document.referrer)+"&s="+screen.width+","+screen.height+","+(window.devicePixelRatio||1)+"&rnd="+Math.random().toString(36).slice(2)};document.readyState==="complete"?setTimeout(f,800):addEventListener("load",function(){setTimeout(f,800)})})();</script>
 </body>
 </html>
