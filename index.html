@@ -219,6 +219,22 @@ p,.box,.sub{text-wrap:pretty}
 .c.bl strong{color:color-mix(in srgb,var(--lil) 25%,var(--ink))}
 .c.hr{--st:var(--cur);border-style:dashed}
 .c.opt{border-style:dashed}
+.c.pe{--st:var(--gold);border-style:dotted}
+.fin{font:16px Inter,Roboto,sans-serif;width:100%;padding:11px 14px;border-radius:14px;border:1px solid var(--line2);background:var(--card);color:var(--ink);margin-top:8px}
+.fin:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.apq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 0}
+.apq .act{min-height:44px;font-size:13px;padding:0 6px}
+.apq .act.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.apq .act.sim.on{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.apq .act.pend.on{background:var(--curbg);border-color:var(--cur);color:var(--cur)}
+.apq .act.nao.on{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.xnote{font-size:13px;color:var(--mute);margin:8px 0 0}
+.xitem{border:1px solid var(--line2);border-radius:16px;padding:12px;margin-top:8px}
+.xitem .xh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.xitem b{display:block;font-size:14px}.xitem small{color:var(--mute);font-size:12px}
+.xitem .x{width:34px;height:34px;font-size:17px}
+.xq{font-size:12.5px;color:var(--mute);margin:10px 0 0}
+.xadd{display:grid;gap:0;margin-top:10px}.xadd select{margin-top:0}.xadd .act{margin-top:8px}
 .c.sel{outline:2px solid var(--ink);outline-offset:2px}
 .board.focus .c:not(.hl){opacity:.2}
 .k{font-weight:800;color:var(--ink)}
@@ -652,7 +668,7 @@ function load(k){
   K=k;const c=C[k];D=c.D;OPTS=c.opts;TOTAL=c.total;KEY=c.key;M={};DEP={};desc={};hgt={};sel=null;
   D.forEach(([c,n,h,f,p,ch])=>{M[c]={c,n,h,f,p,ch:ch||0};DEP[c]=[]});
   D.forEach(([c,,,,p])=>new Set(p.flat()).forEach(x=>DEP[x].push(c)));
-  S={s:{},o:{},p:{}};try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.s)S={s:v.s,o:v.o||{},p:v.p||{}}}catch(e){}
+  S={s:{},o:{},p:{},e:{}};try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.s)S={s:v.s,o:v.o||{},p:v.p||{},e:v.e||{}}}catch(e){}
   try{localStorage.setItem("grade-curso",k)}catch(e){}
   try{history.replaceState(null,"","#"+c.slug)}catch(e){}
   document.getElementById("ttl").textContent=c.nome;
@@ -662,20 +678,28 @@ function load(k){
 }
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const isPool=c=>c.startsWith("POOL");
-const poolSum=c=>(S.p[c]||[]).reduce((a,x)=>a+((OPTS.find(o=>o[0]===x)||[])[2]||0),0);
-const st=c=>isPool(c)?(poolSum(c)>=M[c].h?"ap":poolSum(c)>0?"cu":""):S.s[c]==="va"?"ap":S.s[c]||"";
+/* Optativas de fora do curso (outro curso da UFSC ou pós): só contam se o curso aprovou (a:"sim") */
+const EXT="LIVRE",ORIG={out:"Outro curso da UFSC",pos:"Pós-graduação"};
+const escH=t=>String(t??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[ch]);
+const extOk=x=>!!x&&x.a==="sim"&&+x.h>0;
+const extList=c=>Array.isArray(S.e[c])?S.e[c]:[];
+const canExt=c=>c.startsWith("OPT")&&slotList(c).some(o=>o[0]===EXT);
+const extSlot=c=>canExt(c)&&S.o[c]===EXT&&S.e[c]&&!Array.isArray(S.e[c])?S.e[c]:null;
+const slotH=c=>{const x=extSlot(c);return x&&+x.h>0?+x.h:M[c].h};
+const poolSum=c=>(S.p[c]||[]).reduce((a,x)=>a+((OPTS.find(o=>o[0]===x)||[])[2]||0),0)+extList(c).filter(extOk).reduce((a,x)=>a+(+x.h),0);
+const st=c=>{if(isPool(c))return poolSum(c)>=M[c].h?"ap":poolSum(c)>0?"cu":"";const v=S.s[c]==="va"?"ap":S.s[c]||"";const x=extSlot(c);return v==="ap"&&x&&!extOk(x)?"pe":v};
 const isSlot=c=>/^(OPT|PROJ|ESC)/.test(c);
 const slotLbl=c=>c.startsWith("PROJ")?"Projeto":c.startsWith("ESC")?"Escolha":"Optativa";
 const slotList=c=>(C[K].slotOpts||{})[c]||OPTS;
-const hours=()=>D.reduce((a,[c,,h])=>a+(isPool(c)?Math.min(h,poolSum(c)):st(c)==="ap"?h:0),0);
+const hours=()=>D.reduce((a,[c,,h])=>a+(isPool(c)?Math.min(h,poolSum(c)):st(c)==="ap"?slotH(c):0),0);
 const missing=c=>M[c].p.filter(g=>![].concat(g).some(x=>st(x)==="ap")).map(g=>[].concat(g).map(optName).join(" ou "));
 const chOk=c=>M[c].ch<=hours();
 const avail=c=>st(c)!=="ap"&&!missing(c).length&&chOk(c);
-const optName=c=>{if(!isSlot(c))return M[c].n;const f=slotList(c).find(x=>x[0]===S.o[c]);return f?f[1]:M[c].n};
+const optName=c=>{if(!isSlot(c))return M[c].n;const x=extSlot(c);if(x)return x.n?.trim()||(ORIG[x.o]?`Optativa (${ORIG[x.o]})`:M[c].n);const f=slotList(c).find(x=>x[0]===S.o[c]);return f?f[1]:M[c].n};
 const board=document.getElementById("board"),sheet=document.getElementById("sheet");
-function cls(c){const s=S.s[c]==="va"?"va":st(c);return["c",s||(avail(c)?"av":missing(c).length?"bl":"hr"),isSlot(c)?"opt":""].join(" ")}
+function cls(c){const s=st(c)==="pe"?"pe":S.s[c]==="va"?"va":st(c);return["c",s||(avail(c)?"av":missing(c).length?"bl":"hr"),isSlot(c)?"opt":""].join(" ")}
 let mini=false;
-function render(){
+function render(np){
   const h=hours(),ap=D.filter(([c])=>st(c)==="ap").length,av=D.filter(([c])=>avail(c)).length,rp=D.filter(([c])=>st(c)==="rp").length;
   document.getElementById("stats").innerHTML=[[`${h} / ${TOTAL}`,"horas-aula aprovadas"],[`${ap} / ${D.length}`,"disciplinas aprovadas"],[av,"disponíveis para cursar"],[rp,"marcadas como reprovadas"]].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
   document.getElementById("pbar").style.width=Math.min(100,h/TOTAL*100)+"%";
@@ -685,12 +709,12 @@ function render(){
   for(let f=1;f<=NF;f++){
     html+=`<div class="col"><h3>${f}ª fase<span>${D.filter(d=>d[3]===f).reduce((a,d)=>a+d[2],0)} h/a</span></h3>`+D.filter(d=>d[3]===f).map(([c])=>{
       const n=getDesc(c).size,hl=sel&&(c===sel||anc.has(c)||des.has(c));
-      return`<button class="${cls(c)}${hl?" hl":""}${c===sel?" sel":""}" data-c="${c}" id="n-${c}"><small><span>${isPool(c)?"Optativas":isSlot(c)?slotLbl(c):c}</span><span>${n?`<span class="k">→${n}</span> · `:""}${M[c].h}h</span></small><strong>${optName(c)}</strong></button>`}).join("")+"</div>";
+      return`<button class="${cls(c)}${hl?" hl":""}${c===sel?" sel":""}" data-c="${c}" id="n-${c}"><small><span>${isPool(c)?"Optativas":isSlot(c)?slotLbl(c):c}</span><span>${n?`<span class="k">→${n}</span> · `:""}${slotH(c)}h</span></small><strong>${escH(optName(c))}</strong></button>`}).join("")+"</div>";
   }
   board.innerHTML=html;board.classList.toggle("focus",!!sel);
   requestAnimationFrame(lines);
   rank();
-  if(sel)panel();
+  if(sel&&!np)panel();
 }
 function lines(){
   const svg=document.getElementById("lines");if(!svg)return;
@@ -710,16 +734,46 @@ function rank(){
   document.getElementById("rank").innerHTML=L.length?L.map(([c,n,,f])=>`<button class="rk" data-c="${c}"><em>${getDesc(c).size}</em><div><strong>${n}</strong><p>${c} · fase ${f} · cadeia de ${getH(c)} semestres até o fim</p></div>${tag(c)}</button>`).join(""):'<p class="sub">Nenhuma disciplina pendente trava outras. Falta pouco!</p>';
 }
 function preChips(p){return p.length?`<div class="chips">${p.map(g=>Array.isArray(g)?`<span class="or">${g.map(x=>chips1(x)).join('<i>ou</i>')}</span>`:chips1(g)).join("")}</div>`:'<div class="sub">Nenhum</div>'}
-function chips1(x){return`<button class="chip ${st(x)==="ap"?"ap":""}" data-c="${x}">${st(x)==="ap"?"✓ ":""}${optName(x)}</button>`}
-function chips(list){return list.length?`<div class="chips">${list.map(x=>`<button class="chip ${st(x)==="ap"?"ap":""}" data-c="${x}">${st(x)==="ap"?"✓ ":""}${optName(x)}</button>`).join("")}</div>`:'<div class="sub">Nenhuma</div>'}
+function chips1(x){return`<button class="chip ${st(x)==="ap"?"ap":""}" data-c="${x}">${st(x)==="ap"?"✓ ":""}${escH(optName(x))}</button>`}
+function chips(list){return list.length?`<div class="chips">${list.map(x=>`<button class="chip ${st(x)==="ap"?"ap":""}" data-c="${x}">${st(x)==="ap"?"✓ ":""}${escH(optName(x))}</button>`).join("")}</div>`:'<div class="sub">Nenhuma</div>'}
+const APQ="O seu curso já aprovou essa disciplina como optativa?";
+const apBtns=(a,attr)=>`<div class="apq">${[["sim","Sim"],["pend","Ainda não sei"],["nao","Não"]].map(([k,t])=>`<button type="button" class="act ${k}${a===k?" on":""}" ${attr}="${k}">${t}</button>`).join("")}</div>`;
+const apNote=a=>a==="sim"?"Aprovada pelo curso: as horas contam.":a==="nao"?"O curso não aprovou: as horas não contam.":"Responda à pergunta acima. As horas só contam quando o curso tiver aprovado.";
+function sitOf(c){
+  const m=M[c],s=st(c),miss=missing(c),P=isPool(c),x=extSlot(c);
+  if(P){const sum=poolSum(c),pend=extList(c).filter(e=>!extOk(e)).length;return(sum>=m.h?"Carga de optativas completa.":`Faltam ${m.h-sum} h/a de optativas.`)+(pend?` ${pend} disciplina${pend>1?"s":""} de fora do curso ainda não conta${pend>1?"m":""}.`:"")}
+  if(s==="pe")return!(+x.h>0)?"Informe a carga horária da disciplina para contar as horas.":x.a==="nao"?"O seu curso não aprovou esta disciplina como optativa, então as horas não contam.":"Falta confirmar se o seu curso aprovou esta disciplina como optativa. As horas só contam quando a resposta for Sim.";
+  if(s==="ap")return(S.s[c]==="va"?"Validada: conta como aprovada.":"Aprovada.")+(x?` Conta ${slotH(c)} h/a.`:"");
+  const hrs=hours();
+  if(miss.length)return`Falta pré-requisito: ${miss.join(", ")}. Se você validou ou tem quebra de pré-requisito, pode marcar mesmo assim.`;
+  if(m.ch>hrs)return`Pré-requisitos cumpridos. Para se matricular, o currículo também exige ${m.ch} h/a cursadas (você marcou ${hrs}).`;
+  return"Disponível para cursar.";
+}
+function extSlotForm(c){
+  const x=extSlot(c),org=S.o[c]===EXT?(x&&x.o)||"out":"meu";
+  const head=`<p class="lbl">De onde é a disciplina?</p><div class="apq">${[["meu","Do meu curso"],["out","Outro curso"],["pos","Pós-graduação"]].map(([k,t])=>`<button type="button" class="act${org===k?" on":""}" data-org="${k}">${t}</button>`).join("")}</div>`;
+  if(org==="meu")return head+`<p class="lbl">Qual disciplina?</p><select id="osel"><option value="">Escolher…</option>${slotList(c).filter(o=>o[0]!==EXT).map(([k,n])=>`<option value="${k}"${S.o[c]===k?" selected":""}>${n}</option>`).join("")}</select>`;
+  const v=x||{};
+  return head+`<p class="lbl">Nome da disciplina</p><input class="fin" id="xn" type="text" maxlength="120" autocomplete="off" placeholder="${org==="pos"?"Ex.: disciplina do programa de pós":"Ex.: disciplina de outro curso"}" value="${escH(v.n)}">
+  <p class="lbl">Carga horária (h/a)</p><input class="fin" id="xh" type="number" inputmode="numeric" min="1" max="999" step="1" placeholder="Ex.: 72" value="${+v.h>0?+v.h:""}">
+  <p class="lbl">${APQ}</p>${apBtns(v.a,"data-ap")}<p class="xnote">${apNote(v.a)}</p>`;
+}
+function extPoolForm(c){
+  const L=extList(c);
+  return`<p class="lbl">De outro curso ou da pós-graduação</p>${L.map((x,i)=>`<div class="xitem"><div class="xh"><div><b>${escH(x.n)}</b><small>${ORIG[x.o]||""} · ${+x.h} h/a${extOk(x)?" · conta":" · não conta"}</small></div><button type="button" class="x" data-xdel="${i}" aria-label="Remover ${escH(x.n)}">×</button></div><p class="xq">${APQ}</p>${apBtns(x.a,`data-xap="${i}" data-v`)}</div>`).join("")}
+  <div class="xadd"><select id="xo"><option value="out">Outro curso da UFSC</option><option value="pos">Pós-graduação</option></select>
+  <input class="fin" id="xn2" type="text" maxlength="120" autocomplete="off" placeholder="Nome da disciplina">
+  <input class="fin" id="xh2" type="number" inputmode="numeric" min="1" max="999" step="1" placeholder="Carga horária (h/a)">
+  <button type="button" class="act" id="xadd">Adicionar disciplina</button></div>`;
+}
 function panel(){
   const m=M[sel],s=st(sel),miss=missing(sel),d=getDesc(sel),isOpt=isSlot(sel);
-  const P=isPool(sel),sum=P?poolSum(sel):0,pool=P?`<p class="lbl">Marque as optativas aprovadas (${sum} / ${m.h} h/a)</p><div class="chips">${OPTS.filter(o=>o[2]).map(([c,n,h])=>`<button class="chip${(S.p[sel]||[]).includes(c)?" on":""}" data-o="${c}">${(S.p[sel]||[]).includes(c)?"✓ ":""}${n}<small>${h}h</small></button>`).join("")}</div>`:"";
-  const lock=!!miss.length,hrs=hours(),chm=!P&&s!=="ap"&&m.ch>hrs;const sit=P?(sum>=m.h?"Carga de optativas completa.":`Faltam ${m.h-sum} h/a de optativas.`):s==="ap"?(S.s[sel]==="va"?"Validada: conta como aprovada.":"Aprovada."):lock?`Falta pré-requisito: ${miss.join(", ")}. Se você validou ou tem quebra de pré-requisito, pode marcar mesmo assim.`:chm?`Pré-requisitos cumpridos. Para se matricular, o currículo também exige ${m.ch} h/a cursadas (você marcou ${hrs}).`:"Disponível para cursar.";
-  sheet.innerHTML=`<div class="sh"><div><p class="sub" style="margin:0 0 4px">${P?"Optativas":isOpt?slotLbl(sel):sel} · fase ${m.f} · ${m.h} h/a</p><h2>${optName(sel)}</h2><p class="mini-st">${sit}</p></div><div class="shb"><button class="x" id="mini" aria-label="${mini?"Expandir":"Minimizar"}" aria-expanded="${!mini}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="${mini?"M3 10l5-5 5 5":"M3 6l5 5 5-5"}" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><button class="x" id="close" aria-label="Fechar">×</button></div></div>
+  const P=isPool(sel),sum=P?poolSum(sel):0,pool=P?`<p class="lbl">Marque as optativas aprovadas (${sum} / ${m.h} h/a)</p><div class="chips">${OPTS.filter(o=>o[2]).map(([c,n,h])=>`<button class="chip${(S.p[sel]||[]).includes(c)?" on":""}" data-o="${c}">${(S.p[sel]||[]).includes(c)?"✓ ":""}${n}<small>${h}h</small></button>`).join("")}</div>${extPoolForm(sel)}`:"";
+  const lock=!!miss.length,hrs=hours(),chm=!P&&s!=="ap"&&s!=="pe"&&m.ch>hrs;const sit=sitOf(sel);
+  sheet.innerHTML=`<div class="sh"><div><p class="sub" style="margin:0 0 4px">${P?"Optativas":isOpt?slotLbl(sel):sel} · fase ${m.f} · ${slotH(sel)} h/a</p><h2 id="shn">${escH(optName(sel))}</h2><p class="mini-st">${sit}</p></div><div class="shb"><button class="x" id="mini" aria-label="${mini?"Expandir":"Minimizar"}" aria-expanded="${!mini}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="${mini?"M3 10l5-5 5 5":"M3 6l5 5 5-5"}" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><button class="x" id="close" aria-label="Fechar">×</button></div></div>
   ${P?"":`<div class="btns">`}${P?"":[["ap","Aprovada"],["va","Validada"],["cu","Cursando"],["rp","Reprovada"],["","Não cursada"]].map(([k,t])=>`<button class="${k}${(S.s[sel]||"")===k?" on":""}" data-s="${k}">${t}</button>`).join("")+"</div>"}
-  ${isOpt?`<p class="lbl">Qual disciplina?</p><select id="osel"><option value="">Escolher…</option>${slotList(sel).map(([c,n])=>`<option value="${c}"${S.o[sel]===c?" selected":""}>${n}</option>`).join("")}</select>`:""}
-  <div class="box${lock&&s!=="ap"?" lk":""}">${sit}</div>
+  ${isOpt&&canExt(sel)?extSlotForm(sel):isOpt?`<p class="lbl">Qual disciplina?</p><select id="osel"><option value="">Escolher…</option>${slotList(sel).map(([c,n])=>`<option value="${c}"${S.o[sel]===c?" selected":""}>${n}</option>`).join("")}</select>`:""}
+  <div class="box${lock&&s!=="ap"||s==="pe"?" lk":""}" id="sitbox">${sit}</div>
   ${m.ch&&!chm?`<div class="box">Exige ${m.ch} h/a cursadas para matrícula.</div>`:""}${(C[K].notes||{})[sel]?`<div class="box">${C[K].notes[sel]}</div>`:""}
   ${pool}<p class="lbl">Pré-requisitos</p>${preChips(m.p)}
   <p class="lbl">Libera diretamente</p>${chips(DEP[sel].filter(x=>hard(sel,x)))}${DEP[sel].some(x=>!hard(sel,x))?`<p class="lbl">Também serve de alternativa ("ou") para</p>${chips(DEP[sel].filter(x=>!hard(sel,x)))}`:""}
@@ -729,6 +783,11 @@ function panel(){
 const pick=c=>{if(!sheet.classList.contains("on"))mini=true;sel=c;render();const el=document.getElementById("n-"+c);el&&el.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"})};
 document.addEventListener("click",e=>{
   const o=e.target.closest("[data-o]");if(o&&sel&&isPool(sel)){const a=S.p[sel]||(S.p[sel]=[]),i=a.indexOf(o.dataset.o);if(i<0)a.push(o.dataset.o);else a.splice(i,1);save();render();return}
+  const og=e.target.closest("[data-org]");if(og&&sel){const v=og.dataset.org;if(v==="meu"){if(S.o[sel]===EXT)delete S.o[sel];delete S.e[sel]}else{S.o[sel]=EXT;const x=extSlot(sel);S.e[sel]={n:"",h:"",a:"",...(x||{}),o:v}}save();render();return}
+  const ap=e.target.closest("[data-ap]");if(ap&&sel){const x=extSlot(sel);if(x){x.a=ap.dataset.ap;save();render()}return}
+  const xa=e.target.closest("[data-xap]");if(xa&&sel){const x=extList(sel)[+xa.dataset.xap];if(x){x.a=xa.dataset.v;save();render()}return}
+  const xd=e.target.closest("[data-xdel]");if(xd&&sel){extList(sel).splice(+xd.dataset.xdel,1);save();render();return}
+  if(e.target.closest("#xadd")&&sel&&isPool(sel)){const n=$("xn2").value.trim(),h=Math.round(+$("xh2").value);if(!n||!(h>0)){toast("warn","Preencha o nome e a carga horária","A carga horária é em horas-aula (h/a).");return}(Array.isArray(S.e[sel])?S.e[sel]:(S.e[sel]=[])).push({n,h,o:$("xo").value,a:""});save();render();toast("ok","Disciplina adicionada","Agora responda se o seu curso já aprovou como optativa.");return}
   const t=e.target.closest("[data-c]");if(t){if(t.closest("#board")&&t.dataset.c===sel&&sheet.classList.contains("on")){sel=null;sheet.classList.remove("on");render();return}pick(t.dataset.c);return}
   if(sel&&!multi&&e.target.closest("#wrap")&&!e.target.closest(".col h3")){sel=null;sheet.classList.remove("on");render();return}
   const b=e.target.closest("[data-s]");if(b&&sel){const v=b.dataset.s;if(v&&S.s[sel]!==v)S.s[sel]=v;else delete S.s[sel];save();render();return}
@@ -736,12 +795,17 @@ document.addEventListener("click",e=>{
   if(e.target.closest("#close")){sel=null;sheet.classList.remove("on");render()}
 });
 sheet.addEventListener("change",e=>{if(e.target.id==="osel"){S.o[sel]=e.target.value;save();render()}});
+/* Digitação nos campos da disciplina externa: atualiza sem redesenhar o painel (não perde o foco) */
+sheet.addEventListener("input",e=>{const id=e.target.id;if(id!=="xn"&&id!=="xh")return;const x=sel&&extSlot(sel);if(!x)return;
+  if(id==="xn")x.n=e.target.value;else{const h=Math.round(+e.target.value);x.h=h>0?h:""}
+  save();render(true);const t=sitOf(sel);$("sitbox").textContent=t;$("sitbox").classList.toggle("lk",st(sel)==="pe");sheet.querySelector(".mini-st").textContent=t;$("shn").textContent=optName(sel);
+  const sub=sheet.querySelector(".sh .sub");if(sub)sub.textContent=`${slotLbl(sel)} · fase ${M[sel].f} · ${slotH(sel)} h/a`});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&sel){sel=null;sheet.classList.remove("on");render()}});
 const msg=document.getElementById("msg");
 document.getElementById("cp").onclick=async()=>{const t=JSON.stringify(S);try{await navigator.clipboard.writeText(t);msg.textContent="Copiado."}catch(e){document.getElementById("imp").value=t;msg.textContent="Copie o texto acima."}};
-document.getElementById("im").onclick=()=>{try{const v=JSON.parse(document.getElementById("imp").value);if(!v.s)throw 0;S={s:v.s,o:v.o||{},p:v.p||{}};save();render();msg.textContent="Importado."}catch(e){msg.textContent="Código inválido."}};
+document.getElementById("im").onclick=()=>{try{const v=JSON.parse(document.getElementById("imp").value);if(!v.s)throw 0;S={s:v.s,o:v.o||{},p:v.p||{},e:v.e||{}};save();render();msg.textContent="Importado."}catch(e){msg.textContent="Código inválido."}};
 let armed=false;const rs=document.getElementById("rs");
-rs.onclick=()=>{if(!armed){armed=true;rs.textContent="Toque de novo para confirmar";setTimeout(()=>{armed=false;rs.textContent="Apagar progresso deste curso"},4000);return}S={s:{},o:{},p:{}};save();sel=null;sheet.classList.remove("on");armed=false;rs.textContent="Apagar progresso deste curso";render()};
+rs.onclick=()=>{if(!armed){armed=true;rs.textContent="Toque de novo para confirmar";setTimeout(()=>{armed=false;rs.textContent="Apagar progresso deste curso"},4000);return}S={s:{},o:{},p:{},e:{}};save();sel=null;sheet.classList.remove("on");armed=false;rs.textContent="Apagar progresso deste curso";render()};
 const ro=new ResizeObserver(()=>requestAnimationFrame(lines));ro.observe(board);
 document.fonts&&document.fonts.ready.then(lines);
 csel.addEventListener("change",()=>{load(csel.value);render()});
@@ -806,7 +870,7 @@ board.addEventListener("click",e=>{if(!multi)return;
 mbar.addEventListener("click",e=>{const b=e.target.closest("[data-b]");if(!b)return;brush=b.dataset.b;paint()});
 let stTap=false;document.addEventListener("click",e=>{stTap=!!e.target.closest("#sheet [data-s]")},true);
 document.addEventListener("click",e=>{if(!stTap||!sel)return;stTap=false;board.classList.add("surge");clearTimeout(fpT);fpT=setTimeout(()=>board.classList.remove("surge"),1600);
-  const c=sel;mini=true;panel();requestAnimationFrame(()=>{const el=$("n-"+c);if(!el)return;const r=el.getBoundingClientRect(),hs=sheet.getBoundingClientRect(),vis=innerHeight-hs.height;
+  const c=sel;mini=st(c)!=="pe";panel();/* pendente de aprovação do curso: mantém aberto para responder */requestAnimationFrame(()=>{const el=$("n-"+c);if(!el)return;const r=el.getBoundingClientRect(),hs=sheet.getBoundingClientRect(),vis=innerHeight-hs.height;
     scrollBy({top:r.top+r.height/2-vis/2,behavior:"smooth"});el.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"})})});
 $("mundo").onclick=()=>{const last=undo.pop();if(!last)return;last.forEach(([c,v])=>{v?S.s[c]=v:delete S.s[c]});changes=Math.max(0,changes-last.length);save();render();paint();
   last.forEach(([c])=>{const el=$("n-"+c);if(el){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}})};
