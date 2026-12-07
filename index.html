@@ -736,13 +736,13 @@ function rank(){
 function preChips(p){return p.length?`<div class="chips">${p.map(g=>Array.isArray(g)?`<span class="or">${g.map(x=>chips1(x)).join('<i>ou</i>')}</span>`:chips1(g)).join("")}</div>`:'<div class="sub">Nenhum</div>'}
 function chips1(x){return`<button class="chip ${st(x)==="ap"?"ap":""}" data-c="${x}">${st(x)==="ap"?"✓ ":""}${escH(optName(x))}</button>`}
 function chips(list){return list.length?`<div class="chips">${list.map(x=>`<button class="chip ${st(x)==="ap"?"ap":""}" data-c="${x}">${st(x)==="ap"?"✓ ":""}${escH(optName(x))}</button>`).join("")}</div>`:'<div class="sub">Nenhuma</div>'}
-const APQ="O seu curso já aprovou essa disciplina como optativa?";
+const APQ="O seu departamento já aprovou essa disciplina como optativa?";
 const apBtns=(a,attr)=>`<div class="apq">${[["sim","Sim"],["pend","Ainda não sei"],["nao","Não"]].map(([k,t])=>`<button type="button" class="act ${k}${a===k?" on":""}" ${attr}="${k}">${t}</button>`).join("")}</div>`;
-const apNote=a=>a==="sim"?"Aprovada pelo curso: as horas contam.":a==="nao"?"O curso não aprovou: as horas não contam.":"Responda à pergunta acima. As horas só contam quando o curso tiver aprovado.";
+const apNote=a=>a==="sim"?"Aprovada pelo departamento: as horas contam.":a==="nao"?"O departamento não aprovou: as horas não contam.":"Responda à pergunta acima. As horas só contam quando o departamento tiver aprovado.";
 function sitOf(c){
   const m=M[c],s=st(c),miss=missing(c),P=isPool(c),x=extSlot(c);
   if(P){const sum=poolSum(c),pend=extList(c).filter(e=>!extOk(e)).length;return(sum>=m.h?"Carga de optativas completa.":`Faltam ${m.h-sum} h/a de optativas.`)+(pend?` ${pend} disciplina${pend>1?"s":""} de fora do curso ainda não conta${pend>1?"m":""}.`:"")}
-  if(s==="pe")return!(+x.h>0)?"Informe a carga horária da disciplina para contar as horas.":x.a==="nao"?"O seu curso não aprovou esta disciplina como optativa, então as horas não contam.":"Falta confirmar se o seu curso aprovou esta disciplina como optativa. As horas só contam quando a resposta for Sim.";
+  if(s==="pe")return!(+x.h>0)?"Informe a carga horária da disciplina para contar as horas.":x.a==="nao"?"O seu departamento não aprovou esta disciplina como optativa, então as horas não contam.":"Falta confirmar se o seu departamento aprovou esta disciplina como optativa. As horas só contam quando a resposta for Sim.";
   if(s==="ap")return(S.s[c]==="va"?"Validada: conta como aprovada.":"Aprovada.")+(x?` Conta ${slotH(c)} h/a.`:"");
   const hrs=hours();
   if(miss.length)return`Falta pré-requisito: ${miss.join(", ")}. Se você validou ou tem quebra de pré-requisito, pode marcar mesmo assim.`;
@@ -758,24 +758,30 @@ function extSlotForm(c){
   <p class="lbl">Carga horária (h/a)</p><input class="fin" id="xh" type="number" inputmode="numeric" min="1" max="999" step="1" placeholder="Ex.: 72" value="${+v.h>0?+v.h:""}">
   <p class="lbl">${APQ}</p>${apBtns(v.a,"data-ap")}<p class="xnote">${apNote(v.a)}</p>`;
 }
+/* Cursos com pool: escolha da origem no topo, igual às vagas de optativa */
+const porg={};let pd={n:"",h:"",a:""};
 function extPoolForm(c){
-  const L=extList(c);
-  return`<p class="lbl">De outro curso ou da pós-graduação</p>${L.map((x,i)=>`<div class="xitem"><div class="xh"><div><b>${escH(x.n)}</b><small>${ORIG[x.o]||""} · ${+x.h} h/a${extOk(x)?" · conta":" · não conta"}</small></div><button type="button" class="x" data-xdel="${i}" aria-label="Remover ${escH(x.n)}">×</button></div><p class="xq">${APQ}</p>${apBtns(x.a,`data-xap="${i}" data-v`)}</div>`).join("")}
-  <div class="xadd"><select id="xo"><option value="out">Outro curso da UFSC</option><option value="pos">Pós-graduação</option></select>
-  <input class="fin" id="xn2" type="text" maxlength="120" autocomplete="off" placeholder="Nome da disciplina">
-  <input class="fin" id="xh2" type="number" inputmode="numeric" min="1" max="999" step="1" placeholder="Carga horária (h/a)">
-  <button type="button" class="act" id="xadd">Adicionar disciplina</button></div>`;
+  const org=porg[c]||"meu",L=extList(c),sum=poolSum(c);
+  const head=`<p class="lbl">De onde é a disciplina?</p><div class="apq">${[["meu","Do meu curso"],["out","Outro curso"],["pos","Pós-graduação"]].map(([k,t])=>`<button type="button" class="act${org===k?" on":""}" data-porg="${k}">${t}</button>`).join("")}</div>`;
+  const body=org==="meu"
+    ?`<p class="lbl">Marque as optativas aprovadas (${sum} / ${M[c].h} h/a)</p><div class="chips">${OPTS.filter(o=>o[2]).map(([k,n,h])=>`<button class="chip${(S.p[c]||[]).includes(k)?" on":""}" data-o="${k}">${(S.p[c]||[]).includes(k)?"✓ ":""}${n}<small>${h}h</small></button>`).join("")}</div>`
+    :`<p class="lbl">Nome da disciplina</p><input class="fin" id="xn2" type="text" maxlength="120" autocomplete="off" placeholder="${org==="pos"?"Ex.: disciplina do programa de pós":"Ex.: disciplina de outro curso"}" value="${escH(pd.n)}">
+  <p class="lbl">Carga horária (h/a)</p><input class="fin" id="xh2" type="number" inputmode="numeric" min="1" max="999" step="1" placeholder="Ex.: 72" value="${+pd.h>0?+pd.h:""}">
+  <p class="lbl">${APQ}</p>${apBtns(pd.a,"data-pap")}<p class="xnote">${apNote(pd.a)}</p>
+  <div class="xadd"><button type="button" class="act" id="xadd">Adicionar disciplina</button></div>`;
+  const list=L.length?`<p class="lbl">Disciplinas de fora do curso (${L.length})</p>${L.map((x,i)=>`<div class="xitem"><div class="xh"><div><b>${escH(x.n)}</b><small>${ORIG[x.o]||""} · ${+x.h} h/a${extOk(x)?" · conta":" · não conta"}</small></div><button type="button" class="x" data-xdel="${i}" aria-label="Remover ${escH(x.n)}">×</button></div><p class="xq">${APQ}</p>${apBtns(x.a,`data-xap="${i}" data-v`)}</div>`).join("")}`:"";
+  return head+body+list;
 }
 function panel(){
   const m=M[sel],s=st(sel),miss=missing(sel),d=getDesc(sel),isOpt=isSlot(sel);
-  const P=isPool(sel),sum=P?poolSum(sel):0,pool=P?`<p class="lbl">Marque as optativas aprovadas (${sum} / ${m.h} h/a)</p><div class="chips">${OPTS.filter(o=>o[2]).map(([c,n,h])=>`<button class="chip${(S.p[sel]||[]).includes(c)?" on":""}" data-o="${c}">${(S.p[sel]||[]).includes(c)?"✓ ":""}${n}<small>${h}h</small></button>`).join("")}</div>${extPoolForm(sel)}`:"";
+  const P=isPool(sel),sum=P?poolSum(sel):0,pool=P?extPoolForm(sel):"";
   const lock=!!miss.length,hrs=hours(),chm=!P&&s!=="ap"&&s!=="pe"&&m.ch>hrs;const sit=sitOf(sel);
   sheet.innerHTML=`<div class="sh"><div><p class="sub" style="margin:0 0 4px">${P?"Optativas":isOpt?slotLbl(sel):sel} · fase ${m.f} · ${slotH(sel)} h/a</p><h2 id="shn">${escH(optName(sel))}</h2><p class="mini-st">${sit}</p></div><div class="shb"><button class="x" id="mini" aria-label="${mini?"Expandir":"Minimizar"}" aria-expanded="${!mini}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="${mini?"M3 10l5-5 5 5":"M3 6l5 5 5-5"}" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><button class="x" id="close" aria-label="Fechar">×</button></div></div>
   ${P?"":`<div class="btns">`}${P?"":[["ap","Aprovada"],["va","Validada"],["cu","Cursando"],["rp","Reprovada"],["","Não cursada"]].map(([k,t])=>`<button class="${k}${(S.s[sel]||"")===k?" on":""}" data-s="${k}">${t}</button>`).join("")+"</div>"}
-  ${isOpt&&canExt(sel)?extSlotForm(sel):isOpt?`<p class="lbl">Qual disciplina?</p><select id="osel"><option value="">Escolher…</option>${slotList(sel).map(([c,n])=>`<option value="${c}"${S.o[sel]===c?" selected":""}>${n}</option>`).join("")}</select>`:""}
+  ${pool}${isOpt&&canExt(sel)?extSlotForm(sel):isOpt?`<p class="lbl">Qual disciplina?</p><select id="osel"><option value="">Escolher…</option>${slotList(sel).map(([c,n])=>`<option value="${c}"${S.o[sel]===c?" selected":""}>${n}</option>`).join("")}</select>`:""}
   <div class="box${lock&&s!=="ap"||s==="pe"?" lk":""}" id="sitbox">${sit}</div>
   ${m.ch&&!chm?`<div class="box">Exige ${m.ch} h/a cursadas para matrícula.</div>`:""}${(C[K].notes||{})[sel]?`<div class="box">${C[K].notes[sel]}</div>`:""}
-  ${pool}<p class="lbl">Pré-requisitos</p>${preChips(m.p)}
+  <p class="lbl">Pré-requisitos</p>${preChips(m.p)}
   <p class="lbl">Libera diretamente</p>${chips(DEP[sel].filter(x=>hard(sel,x)))}${DEP[sel].some(x=>!hard(sel,x))?`<p class="lbl">Também serve de alternativa ("ou") para</p>${chips(DEP[sel].filter(x=>!hard(sel,x)))}`:""}
   ${d.size?`<div class="box">Trava <b>${d.size}</b> disciplinas no total. Mesmo sem reprovar mais nada, a partir dela ainda há uma cadeia de <b>${getH(sel)} semestres</b> até a última dependente.</div>`:""}`;
   sheet.classList.add("on");sheet.classList.toggle("min",mini);
@@ -787,7 +793,9 @@ document.addEventListener("click",e=>{
   const ap=e.target.closest("[data-ap]");if(ap&&sel){const x=extSlot(sel);if(x){x.a=ap.dataset.ap;save();render()}return}
   const xa=e.target.closest("[data-xap]");if(xa&&sel){const x=extList(sel)[+xa.dataset.xap];if(x){x.a=xa.dataset.v;save();render()}return}
   const xd=e.target.closest("[data-xdel]");if(xd&&sel){extList(sel).splice(+xd.dataset.xdel,1);save();render();return}
-  if(e.target.closest("#xadd")&&sel&&isPool(sel)){const n=$("xn2").value.trim(),h=Math.round(+$("xh2").value);if(!n||!(h>0)){toast("warn","Preencha o nome e a carga horária","A carga horária é em horas-aula (h/a).");return}(Array.isArray(S.e[sel])?S.e[sel]:(S.e[sel]=[])).push({n,h,o:$("xo").value,a:""});save();render();toast("ok","Disciplina adicionada","Agora responda se o seu curso já aprovou como optativa.");return}
+  const po=e.target.closest("[data-porg]");if(po&&sel&&isPool(sel)){porg[sel]=po.dataset.porg;panel();return}
+  const pa=e.target.closest("[data-pap]");if(pa&&sel&&isPool(sel)){pd.a=pa.dataset.pap;panel();return}
+  if(e.target.closest("#xadd")&&sel&&isPool(sel)){const n=pd.n.trim(),h=Math.round(+pd.h);if(!n||!(h>0)){toast("warn","Preencha o nome e a carga horária","A carga horária é em horas-aula (h/a).");return}if(!pd.a){toast("warn","Responda à pergunta","Diga se o seu departamento já aprovou essa disciplina como optativa.");return}(Array.isArray(S.e[sel])?S.e[sel]:(S.e[sel]=[])).push({n,h,o:porg[sel]||"out",a:pd.a});pd={n:"",h:"",a:""};save();render();toast("ok","Disciplina adicionada",extOk(extList(sel).at(-1))?"As horas já contam.":"As horas só contam quando o departamento aprovar.");return}
   const t=e.target.closest("[data-c]");if(t){if(t.closest("#board")&&t.dataset.c===sel&&sheet.classList.contains("on")){sel=null;sheet.classList.remove("on");render();return}pick(t.dataset.c);return}
   if(sel&&!multi&&e.target.closest("#wrap")&&!e.target.closest(".col h3")){sel=null;sheet.classList.remove("on");render();return}
   const b=e.target.closest("[data-s]");if(b&&sel){const v=b.dataset.s;if(v&&S.s[sel]!==v)S.s[sel]=v;else delete S.s[sel];save();render();return}
@@ -796,7 +804,7 @@ document.addEventListener("click",e=>{
 });
 sheet.addEventListener("change",e=>{if(e.target.id==="osel"){S.o[sel]=e.target.value;save();render()}});
 /* Digitação nos campos da disciplina externa: atualiza sem redesenhar o painel (não perde o foco) */
-sheet.addEventListener("input",e=>{const id=e.target.id;if(id!=="xn"&&id!=="xh")return;const x=sel&&extSlot(sel);if(!x)return;
+sheet.addEventListener("input",e=>{const id=e.target.id;if(id==="xn2"){pd.n=e.target.value;return}if(id==="xh2"){pd.h=e.target.value;return}if(id!=="xn"&&id!=="xh")return;const x=sel&&extSlot(sel);if(!x)return;
   if(id==="xn")x.n=e.target.value;else{const h=Math.round(+e.target.value);x.h=h>0?h:""}
   save();render(true);const t=sitOf(sel);$("sitbox").textContent=t;$("sitbox").classList.toggle("lk",st(sel)==="pe");sheet.querySelector(".mini-st").textContent=t;$("shn").textContent=optName(sel);
   const sub=sheet.querySelector(".sh .sub");if(sub)sub.textContent=`${slotLbl(sel)} · fase ${M[sel].f} · ${slotH(sel)} h/a`});
