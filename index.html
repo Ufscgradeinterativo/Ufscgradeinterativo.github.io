@@ -736,13 +736,13 @@ function rank(){
 function preChips(p){return p.length?`<div class="chips">${p.map(g=>Array.isArray(g)?`<span class="or">${g.map(x=>chips1(x)).join('<i>ou</i>')}</span>`:chips1(g)).join("")}</div>`:'<div class="sub">Nenhum</div>'}
 function chips1(x){return`<button class="chip ${st(x)==="ap"?"ap":""}" data-c="${x}">${st(x)==="ap"?"✓ ":""}${escH(optName(x))}</button>`}
 function chips(list){return list.length?`<div class="chips">${list.map(x=>`<button class="chip ${st(x)==="ap"?"ap":""}" data-c="${x}">${st(x)==="ap"?"✓ ":""}${escH(optName(x))}</button>`).join("")}</div>`:'<div class="sub">Nenhuma</div>'}
-const APQ="O seu curso já aprovou essa disciplina como optativa?";
+const APQ="O seu departamento já aprovou essa disciplina como optativa?";
 const apBtns=(a,attr)=>`<div class="apq">${[["sim","Sim"],["pend","Ainda não sei"],["nao","Não"]].map(([k,t])=>`<button type="button" class="act ${k}${a===k?" on":""}" ${attr}="${k}">${t}</button>`).join("")}</div>`;
-const apNote=a=>a==="sim"?"Aprovada pelo curso: as horas contam.":a==="nao"?"O curso não aprovou: as horas não contam.":"Responda à pergunta acima. As horas só contam quando o curso tiver aprovado.";
+const apNote=a=>a==="sim"?"Aprovada pelo departamento: as horas contam.":a==="nao"?"O departamento não aprovou: as horas não contam.":"Responda à pergunta acima. As horas só contam quando o departamento tiver aprovado.";
 function sitOf(c){
   const m=M[c],s=st(c),miss=missing(c),P=isPool(c),x=extSlot(c);
   if(P){const sum=poolSum(c),pend=extList(c).filter(e=>!extOk(e)).length;return(sum>=m.h?"Carga de optativas completa.":`Faltam ${m.h-sum} h/a de optativas.`)+(pend?` ${pend} disciplina${pend>1?"s":""} de fora do curso ainda não conta${pend>1?"m":""}.`:"")}
-  if(s==="pe")return!(+x.h>0)?"Informe a carga horária da disciplina para contar as horas.":x.a==="nao"?"O seu curso não aprovou esta disciplina como optativa, então as horas não contam.":"Falta confirmar se o seu curso aprovou esta disciplina como optativa. As horas só contam quando a resposta for Sim.";
+  if(s==="pe")return!(+x.h>0)?"Informe a carga horária da disciplina para contar as horas.":x.a==="nao"?"O seu departamento não aprovou esta disciplina como optativa, então as horas não contam.":"Falta confirmar se o seu departamento aprovou esta disciplina como optativa. As horas só contam quando a resposta for Sim.";
   if(s==="ap")return(S.s[c]==="va"?"Validada: conta como aprovada.":"Aprovada.")+(x?` Conta ${slotH(c)} h/a.`:"");
   const hrs=hours();
   if(miss.length)return`Falta pré-requisito: ${miss.join(", ")}. Se você validou ou tem quebra de pré-requisito, pode marcar mesmo assim.`;
@@ -795,7 +795,7 @@ document.addEventListener("click",e=>{
   const xd=e.target.closest("[data-xdel]");if(xd&&sel){extList(sel).splice(+xd.dataset.xdel,1);save();render();return}
   const po=e.target.closest("[data-porg]");if(po&&sel&&isPool(sel)){porg[sel]=po.dataset.porg;panel();return}
   const pa=e.target.closest("[data-pap]");if(pa&&sel&&isPool(sel)){pd.a=pa.dataset.pap;panel();return}
-  if(e.target.closest("#xadd")&&sel&&isPool(sel)){const n=pd.n.trim(),h=Math.round(+pd.h);if(!n||!(h>0)){toast("warn","Preencha o nome e a carga horária","A carga horária é em horas-aula (h/a).");return}if(!pd.a){toast("warn","Responda à pergunta","Diga se o seu curso já aprovou essa disciplina como optativa.");return}(Array.isArray(S.e[sel])?S.e[sel]:(S.e[sel]=[])).push({n,h,o:porg[sel]||"out",a:pd.a});pd={n:"",h:"",a:""};save();render();toast("ok","Disciplina adicionada",extOk(extList(sel).at(-1))?"As horas já contam.":"As horas só contam quando o curso aprovar.");return}
+  if(e.target.closest("#xadd")&&sel&&isPool(sel)){const n=pd.n.trim(),h=Math.round(+pd.h);if(!n||!(h>0)){toast("warn","Preencha o nome e a carga horária","A carga horária é em horas-aula (h/a).");return}if(!pd.a){toast("warn","Responda à pergunta","Diga se o seu departamento já aprovou essa disciplina como optativa.");return}(Array.isArray(S.e[sel])?S.e[sel]:(S.e[sel]=[])).push({n,h,o:porg[sel]||"out",a:pd.a});pd={n:"",h:"",a:""};save();render();toast("ok","Disciplina adicionada",extOk(extList(sel).at(-1))?"As horas já contam.":"As horas só contam quando o departamento aprovar.");return}
   const t=e.target.closest("[data-c]");if(t){if(t.closest("#board")&&t.dataset.c===sel&&sheet.classList.contains("on")){sel=null;sheet.classList.remove("on");render();return}pick(t.dataset.c);return}
   if(sel&&!multi&&e.target.closest("#wrap")&&!e.target.closest(".col h3")){sel=null;sheet.classList.remove("on");render();return}
   const b=e.target.closest("[data-s]");if(b&&sel){const v=b.dataset.s;if(v&&S.s[sel]!==v)S.s[sel]=v;else delete S.s[sel];save();render();return}
