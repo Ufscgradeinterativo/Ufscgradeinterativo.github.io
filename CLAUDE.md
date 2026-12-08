@@ -126,7 +126,7 @@ Para testes manuais:
 
 - **No ar:** sugestão de grade com a oferta real de 2027/1 (PRs #21 e #22) e as correções da bateria de testes (PR #23, mergeado):
   Geologia sem a DGL7180 duplicada, curso salvo inválido, progresso salvo adulterado (self-XSS), escolhas da sugestão, app offline.
-- **PR novo (aberto, não mergeado):** licença "todos os direitos reservados" (`LICENSE`), Termos e Privacidade atualizados
+- **PR #24 (mergeado em 08/12/2026, deploy ok):** licença "todos os direitos reservados" (`LICENSE`), Termos e Privacidade atualizados
   (sugestão de grade, oferta de turmas com crédito ao MatrUFSC, preferências da sugestão no localStorage, data 08/12/2026),
   proteção contra iframe que funciona até com sandbox e CSP sem `'unsafe-inline'` (hashes por `tools/csp.py`).
   Testes: 61 ok, 0 falhas, 2 avisos. Cache do app offline subiu para `grade-ufsc-v16`.
@@ -136,7 +136,7 @@ Para testes manuais:
 
 ## Para resolver no próximo dia (em ordem)
 
-1. **Merge do PR da licença e da segurança** (depois do ok do dono). Depois do merge, conferir o site no ar.
+1. **Conferir o site no ar** depois do PR #24 (a sessão na nuvem não acessa o site publicado): mapa, páginas de curso, Termos e Privacidade abrindo normalmente.
 2. **Decidir: trocar o curso pelo `#` com o site aberto.** Hoje não troca (proteção do botão voltar).
    Proposta: deixar trocar quando a pessoa digita/clica um link `#curso`, e continuar bloqueando só o botão voltar.
 3. **Conferir dados no PDF do currículo (CAGR):**
