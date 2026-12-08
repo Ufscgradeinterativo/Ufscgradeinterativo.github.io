@@ -126,7 +126,23 @@ Para testes manuais:
   pré-requisitos na mesma fase em fono (FON7307), geologia (MTM3101, DGL7519) e quimica-bac (QMC5511), conferir com o PDF;
   total de horas declarado diferente da soma em alguns cursos (eletronica, artes-cenicas, cta, direito, geologia, ri), não verificado.
   Em Geologia, conferir no PDF se existe um segundo estágio (DGL7181 "Estágio Supervisionado" aparece na oferta).
-- **Pendências e ideias:**
-  - Rodar `tools/baixar_oferta.py` de novo perto da matrícula de 2027/1, para atualizar vagas e salas.
-  - Optativas na sugestão (precisaria dos pré-requisitos das optativas).
-  - Testar `--fonte cagr` num computador com acesso ao CAGR.
+- **PR #23 aberto, ainda não mergeado:** bateria de testes, correções dos bugs acima e este arquivo de notas.
+
+## Para resolver no próximo dia (em ordem)
+
+1. **Merge do PR #23.** Publica as correções (Geologia, app offline, validação do progresso) e as notas.
+   Antes, rodar `node tools/testar_site.js` de novo; depois do merge, conferir o site no ar.
+2. **Decidir: trocar o curso pelo `#` com o site aberto.** Hoje não troca (proteção do botão voltar).
+   Proposta: deixar trocar quando a pessoa digita/clica um link `#curso`, e continuar bloqueando só o botão voltar.
+3. **Licença do projeto.** O repositório é público e não tem arquivo LICENSE nem licença no GitHub; os Termos de Uso
+   dizem que código, design e marca pertencem aos responsáveis (Grade UFSC e Uni-lux), ou seja, "todos os direitos reservados".
+   Decidir: manter assim e criar um LICENSE explícito dizendo isso, ou abrir o código com uma licença livre.
+   Conferir também se o MatrUFSC (de onde baixamos o JSON da oferta) pede crédito, e citar a fonte nos Termos se for o caso.
+4. **Conferir dados no PDF do currículo (CAGR):**
+   - Geologia: existe um segundo estágio? (DGL7181 "Estágio Supervisionado" aparece na oferta de 2027/1.)
+   - Pré-requisitos na mesma fase: fono FON7307 → FON7808; geologia MTM3101 → MTM3100 e DGL7519 → DGL7518; quimica-bac QMC5511 → QMC5239.
+   - Total de horas declarado diferente da soma das disciplinas: eletronica, artes-cenicas, cta, direito/direito-noturno, geologia, ri.
+5. **Atualizar a oferta perto da matrícula de 2027/1:** `python3 tools/baixar_oferta.py`, rodar os testes e abrir PR.
+6. **Artes de divulgação:** estão só na pasta temporária da sessão; se forem úteis de novo, refazer ou guardar fora do site.
+7. **Ideias para depois:** optativas na sugestão (precisa dos pré-requisitos delas); testar `--fonte cagr` num computador
+   com acesso ao CAGR.
