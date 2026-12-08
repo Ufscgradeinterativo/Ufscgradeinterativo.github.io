@@ -327,19 +327,54 @@ async function testarSeguranca(b) {
     h[1] === C.civil.nome ? "Troca normalmente." : `Não troca: o endereço volta para ${h[0]} e continua em "${h[1]}". É efeito da proteção "Voltar não deve trocar o curso" (início do index.html), que bloqueia toda mudança de # feita com a página aberta. Links de fora e das páginas cursos/ funcionam, porque abrem a página do zero.`);
   await p.context().close();
   p = await novaPagina(b);
-  // 4) proteção contra outro site embutir a página (iframe)
-  let fr;
-  try {
+  // 4) proteção contra outro site embutir a página (iframe / clickjacking)
+  // A página começa oculta (<style id="acj">) e só aparece quando está fora de iframe.
+  const visivel = [];
+  for (const u of ["?n=vis#computacao", "termos.html", "cursos/index.html", "cursos/geologia.html"]) {
     const q = await novaPagina(b);
-    await q.goto(BASE + "robots.txt");
-    await q.evaluate(base => { const f = document.createElement("iframe"); f.src = base + "#computacao"; document.body.appendChild(f) }, BASE);
-    await sleep(2500);
-    fr = q.url();
+    try { await q.goto(BASE + u); await sleep(300); visivel.push([u, await q.evaluate(() => getComputedStyle(document.documentElement).display !== "none" && !document.getElementById("acj"))]) }
+    catch (e) { visivel.push([u, false]) }
     await q.context().close();
-  } catch (e) { fr = "erro: " + e.message }
-  aviso(G, "Proteção contra a página ser embutida em outro site (clickjacking)",
-    `Teste: página aberta dentro de um iframe; a janela de cima foi para ${fr}. ` +
-    "No GitHub Pages não dá para enviar os cabeçalhos X-Frame-Options/frame-ancestors; o site usa uma proteção em JavaScript, que funciona nos navegadores comuns mas pode ser contornada com iframe sandbox. Risco baixo: não há login, senha nem pagamento.");
+  }
+  add(G, "Páginas aparecem normalmente quando abertas direto (fora de iframe)", visivel.every(v => v[1]), visivel.filter(v => !v[1]).map(v => v[0]).join(", "));
+  const emIframe = async (sandbox, alvo) => {
+    const q = await novaPagina(b);
+    try {
+      await q.goto(BASE + "robots.txt");
+      await q.evaluate(([u, sb]) => { const f = document.createElement("iframe"); if (sb !== null) f.setAttribute("sandbox", sb); f.src = u; f.style.cssText = "width:600px;height:600px"; document.body.appendChild(f) }, [BASE + alvo, sandbox]);
+      await sleep(2000);
+      const topo = q.url(), fr = q.frames().find(f => f !== q.mainFrame());
+      let disp = "sem frame";
+      if (fr) disp = await fr.evaluate(() => getComputedStyle(document.documentElement).display).catch(e => "erro: " + e.message.slice(0, 80));
+      return { topo, disp };
+    } finally { await q.context().close() }
+  };
+  const ifs = [];
+  for (const alvo of ["?n=if#computacao", "termos.html", "cursos/geologia.html"]) {
+    const r0 = await emIframe(null, alvo);
+    ifs.push([`${alvo} em iframe comum`, r0.topo.startsWith(BASE + alvo.split("#")[0]) || r0.disp === "none", `janela de cima: ${r0.topo}; página: ${r0.disp}`]);
+    for (const sb of ["", "allow-scripts", "allow-scripts allow-forms"]) {
+      const r = await emIframe(sb, alvo);
+      ifs.push([`${alvo} em iframe sandbox="${sb}"`, r.disp === "none" && r.topo.endsWith("robots.txt"), `janela de cima: ${r.topo}; página: ${r.disp}`]);
+    }
+  }
+  add(G, "Outro site não consegue exibir a página num iframe (comum ou sandbox)", ifs.every(x => x[1]),
+    ifs.filter(x => !x[1]).map(x => `${x[0]}: ${x[2]}`).join("; "));
+  // 4b) script injetado na página não roda (CSP sem 'unsafe-inline')
+  {
+    const q = await novaPagina(b);
+    await q.goto(BASE + "?n=inj#computacao"); await sleep(400);
+    const r = await q.evaluate(async () => {
+      window.__inj = 0;
+      document.body.insertAdjacentHTML("beforeend", '<img src="data:," onload="window.__inj++"><img src="x:" onerror="window.__inj++"><a id="__l" href="javascript:window.__inj++">x</a>');
+      const s = document.createElement("script"); s.textContent = "window.__inj++"; document.body.appendChild(s);
+      document.getElementById("__l").click();
+      await new Promise(r => setTimeout(r, 500));
+      return window.__inj;
+    });
+    add(G, "Script ou atributo on...= injetado na página é bloqueado pela CSP", r === 0, `${r} trecho(s) injetado(s) rodaram`);
+    await q.context().close();
+  }
   await p.context().close();
 
   // 5) varredura estática
@@ -359,8 +394,20 @@ async function testarSeguranca(b) {
   add(G, "Nenhum script carregado de outro site", !ext.length, ext.join("; "));
   add(G, "Nenhuma senha, token ou chave no repositório", !segredo.length, segredo.join(", "));
   const csp = (SRC.match(/Content-Security-Policy" content="([^"]+)"/) || [])[1] || "";
-  add(G, "CSP bloqueia conexões e scripts de fora", /connect-src 'self'/.test(csp) && /script-src 'self' 'unsafe-inline'/.test(csp) && /object-src 'none'/.test(csp) && /base-uri 'none'/.test(csp), csp);
-  aviso(G, "CSP permite scripts inline ('unsafe-inline')", "Necessário porque todo o JavaScript fica dentro do index.html. Com isso, a CSP não barra uma eventual injeção de HTML; por isso é importante que todo texto vindo de dados use escH() antes de ir para innerHTML.");
+  add(G, "CSP bloqueia conexões e scripts de fora", /connect-src 'self'/.test(csp) && /script-src 'self' /.test(csp) && /object-src 'none'/.test(csp) && /base-uri 'none'/.test(csp) && /frame-src 'none'/.test(csp), csp);
+  // cada página: sem 'unsafe-inline' em script-src e com o hash de todo <script> embutido (tools/csp.py)
+  const cspRuim = [];
+  for (const f of html) {
+    const h = fs.readFileSync(path.join(RAIZ, f), "utf8");
+    const src = ((h.match(/Content-Security-Policy" content="[^"]*?script-src ([^;"]*)/) || [])[1] || "").split(/\s+/);
+    if (!src.length || src.includes("'unsafe-inline'") || src.includes("'unsafe-eval'")) { cspRuim.push(`${f}: script-src ${src.join(" ")}`); continue }
+    for (const m of h.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/gi)) {
+      if (/src=|application\/ld\+json/.test(m[1])) continue;
+      const hs = "'sha256-" + require("crypto").createHash("sha256").update(m[2], "utf8").digest("base64") + "'";
+      if (!src.includes(hs)) { cspRuim.push(`${f}: script sem hash na CSP (rode python3 tools/csp.py)`); break }
+    }
+  }
+  add(G, "CSP sem 'unsafe-inline' para scripts; todos os scripts embutidos têm hash", !cspRuim.length, cspRuim.slice(0, 6).join("; "));
 
   // 6) service worker
   const sw = fs.readFileSync(path.join(RAIZ, "sw.js"), "utf8");

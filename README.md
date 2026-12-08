@@ -108,3 +108,9 @@ As equivalências com códigos de currículos antigos não são consideradas. Os
 ## Testes
 
 `node tools/testar_site.js` testa dados dos currículos, oferta de turmas, os 88 cursos no navegador, as regras da sugestão de grade (sem choque de horário, pré-requisitos, turno, turmas do curso), interações, celular, segurança e o app offline. Precisa do Node.js e do Playwright, com o site servido em `http://127.0.0.1:8765/` (`python3 -m http.server 8765 --bind 127.0.0.1`). Gera `relatorio-testes.html` com o resultado.
+
+Depois de editar qualquer `<script>` embutido numa página, rode `python3 tools/csp.py`: a política de segurança (CSP) só deixa rodar scripts cujo hash está listado.
+
+## Licença
+
+Todos os direitos reservados. Veja o arquivo [LICENSE](LICENSE) e os [Termos de Uso](https://ufscgradeinterativo.github.io/termos.html).

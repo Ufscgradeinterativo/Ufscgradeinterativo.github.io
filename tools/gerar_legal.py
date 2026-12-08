@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Gera privacidade.html e termos.html. Uso: python3 tools/gerar_legal.py"""
 import os, re
-import rodape
+import rodape, csp
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://ufscgradeinterativo.github.io/"
 VIG = "27 de novembro de 2026"
-ATU = "28 de novembro de 2026"
+ATU = "8 de dezembro de 2026"
 
 CSS = """:root{color-scheme:light dark;--bg:light-dark(#f6f7f9,#000);--panel:light-dark(#fff,#0c0d10);--soft:light-dark(#eceef2,#16171c);--ink:light-dark(#0d0e12,#f4f5f7);--txt:light-dark(#2b2f38,#c9ced8);--mute:light-dark(#5f6470,#8b8f99);--line:light-dark(#e1e4e9,#1d1f24);--line2:light-dark(#c4c9d2,#2f3138);--ufsc:light-dark(#0855a1,#3d8fe0);--av:light-dark(#2563eb,#4d8dff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -56,7 +56,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}footer nav a{color:var(--ink
 .ctc svg.go{flex:none;color:var(--mute)}"""
 STATS = r"""<script>(function(){if(location.hostname!=="ufscgradeinterativo.github.io"||navigator.webdriver)return;var f=function(){var l=location,p=l.pathname;if(/\/(index\.html)?$/.test(p)&&l.hash)p+=l.hash;new Image().src="https://gradeufsc.goatcounter.com/count?p="+encodeURIComponent(p)+"&t="+encodeURIComponent(document.title)+"&r="+encodeURIComponent(document.referrer)+"&s="+screen.width+","+screen.height+","+(window.devicePixelRatio||1)+"&rnd="+Math.random().toString(36).slice(2)};document.readyState==="complete"?setTimeout(f,800):addEventListener("load",function(){setTimeout(f,800)})})();</script>"""
 
-GUARD = """<script>try{var t=localStorage.getItem("grade-tema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}(function(){var ok=["ufscgradeinterativo.github.io","localhost","127.0.0.1",""];if(ok.indexOf(location.hostname)<0){location.replace("%s"+location.pathname.split("/").pop());return}if(window.top!==window.self){try{window.top.location.replace(location.href)}catch(e){document.documentElement.style.display="none"}}})();</script>""" % SITE
+GUARD = """<script>try{var t=localStorage.getItem("grade-tema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}(function(){var ok=["ufscgradeinterativo.github.io","localhost","127.0.0.1",""];if(ok.indexOf(location.hostname)<0){location.replace("%s"+location.pathname.split("/").pop());return}if(window.top===window.self){var a=document.getElementById("acj");a&&a.parentNode.removeChild(a)}else{try{window.top.location.replace(location.href)}catch(e){}}})();</script>""" % SITE
 
 def page(fn, title, desc, eyebrow, h1, lead, summary, sections):
     toc = "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t, _ in sections)
@@ -68,7 +68,8 @@ def page(fn, title, desc, eyebrow, h1, lead, summary, sections):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://gradeufsc.goatcounter.com; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://gradeufsc.goatcounter.com; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<style id="acj">html{{display:none!important}}</style>
 {GUARD}
 {STATS}
 <title>{title}</title>
@@ -99,7 +100,7 @@ article .dev{{margin:10px 0 4px}}</style>
 </body>
 </html>
 """
-    open(os.path.join(R, fn), "w", encoding="utf-8").write(html)
+    open(os.path.join(R, fn), "w", encoding="utf-8").write(csp.atualizar(html))
 
 CONTATO = ('<div class="ctc">'
  '<a class="wa" href="https://wa.me/5511982664943" target="_blank" rel="noopener" aria-label="WhatsApp: (11) 98266-4943"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.5-.3z"/></svg></i><span><small>WhatsApp</small><b>(11) 98266-4943</b></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>'
@@ -121,6 +122,7 @@ page("privacidade.html", "Política de Privacidade – Grade UFSC",
    "<tr><td><b>Situação das disciplinas</b> (aprovada, validada, cursando, reprovada) e optativas escolhidas</td><td>Mostrar seu progresso e o que você pode cursar</td><td>Seu navegador, separado por curso</td></tr>"
    "<tr><td><b>Último curso aberto</b></td><td>Reabrir o mesmo curso</td><td>Seu navegador</td></tr>"
    "<tr><td><b>Fase atual</b> indicada por você</td><td>Destacar “Você está aqui” no mapa</td><td>Seu navegador</td></tr>"
+   "<tr><td><b>Preferências da sugestão de grade</b> (quantidade de disciplinas, turno e opções escolhidas)</td><td>Manter a mesma configuração na próxima visita</td><td>Seu navegador</td></tr>"
    "<tr><td><b>Tema</b> (claro ou escuro)</td><td>Manter a aparência escolhida</td><td>Seu navegador</td></tr>"
    "<tr><td><b>Cópia das páginas e imagens</b> (app instalado)</td><td>Abrir sem internet</td><td>Cache do aparelho, sem dados pessoais</td></tr>"
    "</tbody></table><p>Se você limpar os dados do navegador, desinstalar o app ou trocar de aparelho, essas informações são perdidas e não podem ser recuperadas por nós.</p>"),
@@ -154,17 +156,17 @@ page("termos.html", "Termos de Uso – Grade UFSC",
   "É proibido copiar, clonar ou republicar o site em outro endereço.",
   "Projeto independente, desenvolvido em parceria com a Uni-lux."],
  [("servico","O serviço",
-   "<p>A Grade UFSC é uma ferramenta gratuita para visualizar as disciplinas de cada fase dos cursos de graduação da UFSC, seus pré-requisitos e o seu progresso. Inclui mapa interativo, marcação individual e em lote, indicação da fase atual, ranking das disciplinas que mais travam o curso e páginas de consulta por curso.</p>"),
+   "<p>A Grade UFSC é uma ferramenta gratuita para visualizar as disciplinas de cada fase dos cursos de graduação da UFSC, seus pré-requisitos e o seu progresso. Inclui mapa interativo, marcação individual e em lote, indicação da fase atual, ranking das disciplinas que mais travam o curso, sugestão de grade de horários para o próximo semestre e páginas de consulta por curso.</p>"),
   ("vinculo","Sem vínculo oficial",
    "<p>A Grade UFSC é um projeto independente e <b>não é mantida, endossada nem representa</b> a Universidade Federal de Santa Catarina. Os nomes “UFSC”, “Universidade Federal de Santa Catarina” e “CAGR” pertencem aos seus titulares e são citados apenas para identificar a instituição e os cursos. Ferramentas externas eventualmente indicadas no site também não têm vínculo nem parceria com o projeto.</p>"),
   ("precisao","Precisão das informações",
-   "<p>Os dados foram extraídos dos currículos publicados no CAGR (consulta em novembro de 2026) e podem conter erros, estar desatualizados ou não refletir regras específicas, como quebras de pré-requisito, equivalências, validações e mudanças de currículo.</p><p class=\"note\"><b>Importante:</b> o site é uma ferramenta de apoio. A responsabilidade pela matrícula e pela conferência com o currículo oficial e a coordenação do curso é do estudante.</p>"),
+   "<p>Os dados foram extraídos dos currículos publicados no CAGR (consulta em novembro de 2026) e podem conter erros, estar desatualizados ou não refletir regras específicas, como quebras de pré-requisito, equivalências, validações e mudanças de currículo.</p><p>A sugestão de grade usa uma cópia da oferta de turmas publicada pela UFSC no Cadastro de Turmas (CAGR), obtida por meio do projeto independente MatrUFSC. Horários, vagas, salas e professores podem mudar até a matrícula, e a sugestão não garante vaga nem matrícula.</p><p class=\"note\"><b>Importante:</b> o site é uma ferramenta de apoio. A responsabilidade pela matrícula e pela conferência com o currículo oficial e a coordenação do curso é do estudante.</p>"),
   ("responsabilidade","Limitação de responsabilidade",
    "<p>O serviço é oferecido “no estado em que se encontra”, sem garantia de disponibilidade contínua ou de ausência de erros. Na máxima extensão permitida pela lei, os responsáveis pelo projeto não respondem por prejuízos acadêmicos ou de qualquer natureza decorrentes do uso das informações, como problemas de matrícula, perda de prazos ou atraso na formatura, nem pela perda das marcações salvas no navegador.</p>"),
   ("uso","Uso permitido e proibido",
    "<h3>Você pode</h3><ul><li>usar o site e o aplicativo para fins pessoais e acadêmicos;</li><li>compartilhar o link oficial com colegas.</li></ul><h3>Não é permitido</h3><ul><li>copiar, clonar ou republicar o site, seu código, layout ou identidade visual em outro endereço, ou exibi-lo dentro de outros sites;</li><li>injetar código, explorar falhas, sobrecarregar o serviço ou burlar as proteções;</li><li>apresentar o conteúdo como oficial da UFSC ou usá-lo de forma enganosa.</li></ul><p>Se encontrar uma falha de segurança, avise pelos canais de contato.</p>"),
   ("propriedade","Propriedade intelectual",
-   "<p>O código, o design, a marca “Grade UFSC” e sua logo, as páginas e os textos pertencem aos responsáveis pelo projeto. A marca e a logo <b>Uni-lux</b> pertencem à Uni-lux. As informações curriculares são de natureza pública e foram organizadas pelo projeto.</p>"),
+   "<p>O código, o design, a marca “Grade UFSC” e sua logo, as páginas e os textos pertencem aos responsáveis pelo projeto. A marca e a logo <b>Uni-lux</b> pertencem à Uni-lux. As informações curriculares e a oferta de turmas são de natureza pública e foram organizadas pelo projeto.</p><p><b>Todos os direitos reservados.</b> Nenhuma licença de uso do código ou do design é concedida, além do uso pessoal do site descrito em “Uso permitido e proibido”. O fato de o código-fonte estar visível publicamente no GitHub não autoriza copiá-lo, modificá-lo, redistribuí-lo ou usá-lo em outro projeto sem autorização por escrito. O arquivo LICENSE do repositório repete estas regras.</p>"),
   ("parceria","Parceria e participação",
    "<p>O projeto é desenvolvido em parceria com a <span class=\"ulx\">Uni<em>-lux</em></span>, que participou do desenvolvimento do código, do design e da parte técnica do site. Estudantes podem colaborar enviando currículos de novos cursos ou relatando erros. Ao enviar material, você declara que pode compartilhá-lo e autoriza seu uso, sem remuneração, para manter e melhorar o site.</p>" + re.sub(r"<p>.*?</p>", "", rodape.DEV, count=1)),
   ("privacidade","Privacidade",
