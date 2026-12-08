@@ -132,21 +132,23 @@ Para testes manuais:
   (sugestão de grade, oferta de turmas com crédito ao MatrUFSC, preferências da sugestão no localStorage, data 08/12/2026),
   proteção contra iframe que funciona até com sandbox e CSP sem `'unsafe-inline'` (hashes por `tools/csp.py`).
   Testes: 61 ok, 0 falhas, 2 avisos. Cache do app offline subiu para `grade-ufsc-v16`.
-- **PR #25 (aberto):** bloqueio de cópia/seleção também nas páginas de curso, Termos e Privacidade (o mapa já tinha). Cache v17. Testes: 62 ok.
+- **PR #25 (mergeado em 08/12/2026, deploy ok):** bloqueio de cópia/seleção também nas páginas de curso, Termos e Privacidade (o mapa já tinha). Cache v17. Testes: 62 ok.
 - **Divulgação:** duas artes (feed e story) feitas numa sessão anterior; ficaram só na pasta temporária, não no repositório.
 - **Avisos que ficaram (decisão do dono):** trocar o `#curso` com o site aberto não troca o curso (efeito da proteção do botão voltar);
   pré-requisitos na mesma fase em fono (FON7307), geologia (MTM3101, DGL7519) e quimica-bac (QMC5511), conferir com o PDF.
 
 ## Para resolver no próximo dia (em ordem)
 
-1. **Conferir o site no ar** depois do PR #24 (a sessão na nuvem não acessa o site publicado): mapa, páginas de curso, Termos e Privacidade abrindo normalmente.
-2. **Decidir: trocar o curso pelo `#` com o site aberto.** Hoje não troca (proteção do botão voltar).
+1. **Conferir o site no ar** depois dos PRs #24 e #25 (a sessão na nuvem não acessa o site publicado): mapa, páginas de curso, Termos e Privacidade abrindo normalmente.
+2. **Perguntar ao dono:** a última mensagem chegou cortada ("Todas as vezes que terminar…"). Provavelmente quer
+   merge automático ao terminar cada tarefa com os testes passando. Confirmar antes de fazer merge sem perguntar.
+3. **Decidir: trocar o curso pelo `#` com o site aberto.** Hoje não troca (proteção do botão voltar).
    Proposta: deixar trocar quando a pessoa digita/clica um link `#curso`, e continuar bloqueando só o botão voltar.
-3. **Conferir dados no PDF do currículo (CAGR):**
+4. **Conferir dados no PDF do currículo (CAGR):**
    - Geologia: existe um segundo estágio? (DGL7181 "Estágio Supervisionado" aparece na oferta de 2027/1.)
    - Pré-requisitos na mesma fase: fono FON7307 → FON7808; geologia MTM3101 → MTM3100 e DGL7519 → DGL7518; quimica-bac QMC5511 → QMC5239.
    - Total de horas declarado diferente da soma das disciplinas: eletronica, artes-cenicas, cta, direito/direito-noturno, geologia, ri.
-4. **Atualizar a oferta perto da matrícula de 2027/1:** `python3 tools/baixar_oferta.py`, rodar os testes e abrir PR.
-5. **Artes de divulgação:** estão só na pasta temporária da sessão; se forem úteis de novo, refazer ou guardar fora do site.
-6. **Ideias para depois:** optativas na sugestão (precisa dos pré-requisitos delas); testar `--fonte cagr` num computador
+5. **Atualizar a oferta perto da matrícula de 2027/1:** `python3 tools/baixar_oferta.py`, rodar os testes e abrir PR.
+6. **Artes de divulgação:** estão só na pasta temporária da sessão; se forem úteis de novo, refazer ou guardar fora do site.
+7. **Ideias para depois:** optativas na sugestão (precisa dos pré-requisitos delas); testar `--fonte cagr` num computador
    com acesso ao CAGR.
