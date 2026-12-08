@@ -343,6 +343,24 @@ async function testarSeguranca(b) {
     await cx.close();
   }
   add(G, "Páginas aparecem normalmente quando abertas direto (fora de iframe)", visivel.every(v => v[1]), visivel.filter(v => !v[1]).map(v => v[0]).join(", "));
+  // 4a) sem copiar, selecionar ou menu de toque longo em todas as páginas (campos de texto continuam livres)
+  const copia = [];
+  for (const u of ["?n=cp#computacao", "termos.html", "privacidade.html", "cursos/index.html", "cursos/geologia.html"]) {
+    const q = await novaPagina(b);
+    try {
+      await q.goto(BASE + u); await sleep(300);
+      const r = await q.evaluate(() => {
+        const ev = (t, el) => { const e = new Event(t, { bubbles: true, cancelable: true }); el.dispatchEvent(e); return e.defaultPrevented };
+        const txt = document.querySelector("h1,h2,p") || document.body, bt = document.querySelector("a,button") || document.body;
+        const inp = document.querySelector("input"), us = getComputedStyle(document.body).userSelect;
+        return { us, copy: ev("copy", txt), menu: ev("contextmenu", txt), sel: ev("selectstart", txt), btn: ev("contextmenu", bt), inp: inp ? !ev("selectstart", inp) && getComputedStyle(inp).userSelect !== "none" : true };
+      });
+      const ok = r.us === "none" && r.copy && r.menu && r.sel && r.btn && r.inp;
+      if (!ok) copia.push(`${u}: ${JSON.stringify(r)}`);
+    } catch (e) { copia.push(`${u}: ${e.message}`) }
+    await q.context().close();
+  }
+  add(G, "Sem copiar, selecionar texto ou menu de toque longo (textos e botões), em todas as páginas", !copia.length, copia.join("; "));
   const emIframe = async (sandbox, alvo) => {
     const q = await novaPagina(b);
     try {

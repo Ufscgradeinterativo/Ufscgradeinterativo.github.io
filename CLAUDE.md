@@ -51,6 +51,8 @@ Os scripts de `tools/` que leem o `index.html` precisam do Node.js (executam o t
   **Depois de editar qualquer `<script>` embutido, rode `python3 tools/csp.py`** (os geradores já chamam sozinhos).
   `python3 tools/csp.py --checar` confere. Atributos `onclick="..."` e links `javascript:` não funcionam: use `addEventListener`.
 - **Proteções:** o site só roda no endereço oficial e em `localhost`/`127.0.0.1` (para testes).
+  Sem copiar/selecionar/menu de toque longo em todas as páginas (CSS `user-select:none` + bloqueio de copy/contextmenu/selectstart;
+  campos de texto ficam livres). O botão "Copiar" do backup do progresso continua funcionando de propósito.
   Contra iframe: toda página começa oculta (`<style id="acj">html{display:none}`) e o primeiro script remove esse estilo
   só se `window.top===window.self`. Funciona até com `iframe sandbox`. Um `<noscript>` mostra a página para quem está
   sem JavaScript (num iframe sandbox sem scripts ela aparece, mas fica inerte: nada de clique pode ser sequestrado).
@@ -130,6 +132,7 @@ Para testes manuais:
   (sugestão de grade, oferta de turmas com crédito ao MatrUFSC, preferências da sugestão no localStorage, data 08/12/2026),
   proteção contra iframe que funciona até com sandbox e CSP sem `'unsafe-inline'` (hashes por `tools/csp.py`).
   Testes: 61 ok, 0 falhas, 2 avisos. Cache do app offline subiu para `grade-ufsc-v16`.
+- **PR #25 (aberto):** bloqueio de cópia/seleção também nas páginas de curso, Termos e Privacidade (o mapa já tinha). Cache v17. Testes: 62 ok.
 - **Divulgação:** duas artes (feed e story) feitas numa sessão anterior; ficaram só na pasta temporária, não no repositório.
 - **Avisos que ficaram (decisão do dono):** trocar o `#curso` com o site aberto não troca o curso (efeito da proteção do botão voltar);
   pré-requisitos na mesma fase em fono (FON7307), geologia (MTM3101, DGL7519) e quimica-bac (QMC5511), conferir com o PDF.
