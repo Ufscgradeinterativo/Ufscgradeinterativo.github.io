@@ -542,6 +542,7 @@ img{-webkit-user-drag:none}
 .sgn button{font:700 15px Inter,Roboto,sans-serif;min-width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--card);color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums}
 .sgn button:hover{border-color:var(--mute)}
 .sgn button[aria-pressed=true]{background:var(--av);border-color:var(--av);color:#fff}
+.sgl2{margin-top:16px!important}.sgt button{min-width:0;padding:0 16px;font-size:14px}
 .sgo{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 .sgo button{font:600 13px Inter,Roboto,sans-serif;display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:6px 13px;border-radius:99px;border:1px solid var(--line2);background:var(--card);color:var(--ink);cursor:pointer;text-align:left}
 .sgo button::before{content:"";flex:none;width:16px;height:16px;border-radius:5px;border:1.5px solid var(--line2);background:var(--card)}
@@ -576,7 +577,7 @@ img{-webkit-user-drag:none}
 .sgfonte{font-size:12px!important;margin-top:12px!important}
 .sgalt{margin-top:22px}
 .sgalt .lead{margin:0 0 10px}
-@media(max-width:640px){.sgbox{padding:14px}.sgn{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}.sgn button{min-width:0;height:42px}.sgg{grid-template-columns:38px repeat(var(--dias),minmax(0,1fr));font-size:11px}.sgb{padding:4px 4px;border-radius:7px;margin:1px}.sgb b{font-size:10px;letter-spacing:-.03em}.sgb span{font-size:10px}.sgb span:last-child{display:none}.sgl li{grid-template-columns:auto minmax(0,1fr)}.sgl .tg{grid-column:2;justify-self:start;text-align:left}.sgl .tag{margin:0 4px 0 0}}
+@media(max-width:640px){.sgbox{padding:14px}.sgn{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}.sgn.sgt{grid-template-columns:repeat(4,minmax(0,1fr))}.sgt button{padding:0 4px;font-size:13px}.sgn button{min-width:0;height:42px}.sgg{grid-template-columns:38px repeat(var(--dias),minmax(0,1fr));font-size:11px}.sgb{padding:4px 4px;border-radius:7px;margin:1px}.sgb b{font-size:10px;letter-spacing:-.03em}.sgb span{font-size:10px}.sgb span:last-child{display:none}.sgl li{grid-template-columns:auto minmax(0,1fr)}.sgl .tg{grid-column:2;justify-self:start;text-align:left}.sgl .tag{margin:0 4px 0 0}}
 </style>
 </head>
 <body>
@@ -620,6 +621,8 @@ img{-webkit-user-drag:none}
       <div class="sgbox">
         <p class="lbl">Quantas disciplinas?</p>
         <div class="sgn" id="sgn" role="group" aria-label="Quantidade de disciplinas"></div>
+        <p class="lbl sgl2">Turno</p>
+        <div class="sgn sgt" id="sgt" role="group" aria-label="Turno das aulas"></div>
         <div class="sgo" id="sgo" role="group" aria-label="Opções da sugestão"></div>
       </div>
       <div class="sgbox" id="sgr" aria-live="polite"><p class="sgmsg">Carregando as turmas…</p></div>
@@ -1014,14 +1017,18 @@ const COR=["#2563eb","#c2410c","#15803d","#7c3aed","#be185d","#0e7490","#a16207"
 const hm=t=>t.slice(0,2)+":"+t.slice(2);
 const fimDe=(i,n)=>{const t=SLOT[Math.min(i+n-1,SLOT.length-1)];const m=+t.slice(0,2)*60+ +t.slice(2)+50;return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
 const semTxt=s=>s?`${s.slice(0,4)}/${s.slice(4)}`:"";
-const SG={n:5,cu:true,meu:true,noite:false,sab:false,op:0,O:null,err:false,res:null};
+const SG={n:5,cu:true,meu:true,turno:"int",op:0,O:null,err:false,res:null};
 try{Object.assign(SG,JSON.parse(localStorage.getItem("grade-sug"))||{})}catch(e){}
 SG.op=0;
-const saveSG=()=>{try{localStorage.setItem("grade-sug",JSON.stringify({n:SG.n,cu:SG.cu,meu:SG.meu,noite:SG.noite,sab:SG.sab}))}catch(e){}};
-const OPC=[["cu","Contar as que estou cursando como aprovadas"],["meu","Só turmas do meu curso"],["noite","Evitar aulas à noite"],["sab","Evitar sábado"]];
-const elN=$("sgn"),elO=$("sgo"),elR=$("sgr");
+const saveSG=()=>{try{localStorage.setItem("grade-sug",JSON.stringify({n:SG.n,cu:SG.cu,meu:SG.meu,turno:SG.turno}))}catch(e){}};
+const OPC=[["cu","Contar as que estou cursando como aprovadas"],["meu","Só turmas do meu curso"]];
+// Turnos pelos horários da UFSC: manhã 07:30–11:50, tarde 13:30–18:00, noite 18:30–22:00
+const TURNO=[["int","Integral",0,13],["man","Só manhã",0,4],["tar","Só tarde",5,9],["noi","Só noite",10,13]];
+if(!TURNO.some(t=>t[0]===SG.turno))SG.turno="int";
+const elN=$("sgn"),elT=$("sgt"),elO=$("sgo"),elR=$("sgr");
 const paintCtl=()=>{
   elN.innerHTML=[1,2,3,4,5,6,7,8].map(i=>`<button type="button" data-sgn="${i}" aria-pressed="${i===SG.n}">${i}</button>`).join("");
+  elT.innerHTML=TURNO.map(([k,t])=>`<button type="button" data-sgt="${k}" aria-pressed="${SG.turno===k}">${t}</button>`).join("");
   elO.innerHTML=OPC.map(([k,t])=>`<button type="button" data-sgo="${k}" aria-pressed="${!!SG[k]}">${t}</button>`).join("")};
 paintCtl();
 const aula=s=>{const m=/^([2-7])\.(\d{4})-(\d+) \/ (.*)$/.exec(s);if(!m)return null;const i=SLOT.indexOf(m[2]);return{d:+m[1],t:m[2],i,n:+m[3],sala:m[4]}};
@@ -1041,13 +1048,16 @@ function calc(){
     let ts=raw.map(turma).filter(t=>own.includes(t.cur)||t.stt!=="Reservada Curso");
     const mine=ts.filter(t=>own.includes(t.cur));
     if(SG.meu&&mine.length)ts=mine;
-    ts=ts.filter(t=>(!SG.noite||t.aulas.every(x=>x.i>=0&&x.i<10))&&(!SG.sab||t.aulas.every(x=>x.d!==7)));
+    const[,,ti,tf]=TURNO.find(t=>t[0]===SG.turno);
+    ts=ts.filter(t=>SG.turno==="int"||t.aulas.every(x=>x.i>=ti&&x.i+x.n-1<=tf));
     if(!ts.length){semTu.push(c);continue}
     ts.forEach(t=>t.out=own.length>0&&!own.includes(t.cur));
     ts.sort((a,b)=>a.out-b.out||(b.v-b.o)-(a.v-a.o));
     aptas.push({c,ts});
   }
-  aptas.sort((a,b)=>M[a.c].f-M[b.c].f||getDesc(b.c).size-getDesc(a.c).size||a.c.localeCompare(b.c));
+  // Para formar mais rápido: primeiro as que mais travam o curso (maior cadeia de pré-requisitos até o fim
+  // e mais disciplinas dependentes), depois as de fases anteriores
+  aptas.sort((a,b)=>getH(b.c)-getH(a.c)||getDesc(b.c).size-getDesc(a.c).size||M[a.c].f-M[b.c].f||a.c.localeCompare(b.c));
   const busca=n=>{const res=[],seen=new Set();let steps=0;
   (function go(i,esc,oc){
     if(res.length>=8||++steps>150000)return;
@@ -1077,15 +1087,16 @@ function draw(){
   if(r.optPend)avisos.push("Optativas e disciplinas de escolha ainda não entram na sugestão. Veja as turmas delas no MatrUFSC.");
   const avs=avisos.length?`<ul class="sgw">${avisos.map(a=>`<li>${a}</li>`).join("")}</ul>`:"";
   if(!r.aptas.length){elR.innerHTML=`<p class="sgmsg">${D.some(([c])=>st(c)==="ap")?"Nenhuma disciplina obrigatória liberada tem turma neste semestre.":"Nenhuma disciplina disponível. Confira as marcações no mapa."}</p>${avs}`;return}
-  if(!r.res.length){elR.innerHTML=`<p class="sgmsg">Não encontrei turmas sem choque de horário. Tente desmarcar alguma opção.</p>${avs}`;return}
+  if(!r.res.length){elR.innerHTML=`<p class="sgmsg">Não encontrei turmas nesse turno sem choque de horário. Tente outro turno ou desmarque alguma opção.</p>${avs}`;return}
   const op=r.res[SG.op],cor={};op.forEach((e,i)=>cor[e.c]=COR[i%COR.length]);
   const all=op.flatMap(e=>e.t.aulas.map(a=>({...a,c:e.c,t:e.t})));
   const dias=all.some(a=>a.d===7)?[2,3,4,5,6,7]:[2,3,4,5,6];
-  const temNoite=all.some(a=>a.i>=10),temTarde=all.some(a=>a.i>=5),ns=temNoite?14:temTarde?10:5;
-  const row=i=>i+2+(i>=5?1:0)+(i>=10?1:0);
+  const us=all.filter(a=>a.i>=0),mi=Math.min(...us.map(a=>a.i)),mx=Math.max(...us.map(a=>a.i+a.n-1));
+  const s0=!us.length?0:mi>=10?10:mi>=5?5:0,ns=!us.length?5:mx>=10?14:mx>=5?10:5;
+  const row=i=>i-s0+2+(i>=5&&s0<5?1:0)+(i>=10&&s0<10?1:0);
   let g=`<div class="sgg" style="--dias:${dias.length}" role="img" aria-label="Grade semanal da opção ${SG.op+1}"><div class="h"></div>${dias.map(d=>`<div class="h">${DIA[d]}</div>`).join("")}`;
-  for(let i=0;i<ns;i++){
-    if(i===5||i===10)g+=`<div class="gap" style="grid-row:${row(i)-1}"></div>`;
+  for(let i=s0;i<ns;i++){
+    if((i===5||i===10)&&i>s0)g+=`<div class="gap" style="grid-row:${row(i)-1}"></div>`;
     g+=`<div class="t" style="grid-row:${row(i)};grid-column:1">${hm(SLOT[i])}</div>`+dias.map((d,j)=>`<div class="c0" style="grid-row:${row(i)};grid-column:${j+2}"></div>`).join("");
   }
   for(const a of all){const j=dias.indexOf(a.d);if(a.i<0||j<0)continue;const e=Math.min(a.i+a.n-1,ns-1);
@@ -1094,15 +1105,16 @@ function draw(){
   g+=`</div>`;
   const li=op.map(e=>{const t=e.t,vg=t.v-t.o;
     const hs=t.aulas.length?t.aulas.map(a=>`${DIA[a.d]} ${hm(a.t)}–${a.i<0?"":fimDe(a.i,a.n)} <span>${escH(/ALOCAR/.test(a.sala)?"sala a definir":a.sala)}</span>`).join("<br>"):"<span>Sem horário fixo</span>";
-    return`<li style="--k:${cor[e.c]}"><span class="k"></span><div><b>${escH(M[e.c].n)}</b><span class="m">${e.c} · ${M[e.c].f}ª fase · turma ${t.id}${t.prof.length?" · "+escH(t.prof.join(", ")):""}</span><div class="hs">${hs}</div></div>
+    return`<li style="--k:${cor[e.c]}"><span class="k"></span><div><b>${escH(M[e.c].n)}</b><span class="m">${e.c} · ${M[e.c].f}ª fase${getDesc(e.c).size?` · trava ${getDesc(e.c).size} disciplina${getDesc(e.c).size>1?"s":""}`:""} · turma ${t.id}${t.prof.length?" · "+escH(t.prof.join(", ")):""}</span><div class="hs">${hs}</div></div>
       <div class="tg">${t.out?'<span class="tag out">Turma de outro curso</span>':""}${vg>0?`<span class="tag av">${vg} vaga${vg>1?"s":""}</span>`:'<span class="tag rp">Lotada</span>'}</div></li>`}).join("");
   const pedidas=SG.n>r.aptas.length&&r.n===r.aptas.length?`<p class="sub" style="margin:0 0 10px">Você pediu ${SG.n}, mas só ${r.aptas.length} disciplina${r.aptas.length>1?"s estão liberadas":" está liberada"} e com turma.</p>`:r.n<SG.n?`<p class="sub" style="margin:0 0 10px">Você pediu ${SG.n}, mas com essas opções só cabem ${r.n} disciplina${r.n>1?"s":""} sem choque de horário.</p>`:"";
-  elR.innerHTML=`<div class="sgtop"><div><h3>Opção ${SG.op+1} de ${r.res.length}</h3><p class="sub">Primeiro as disciplinas de fases anteriores e as que liberam mais coisas.</p></div>
+  elR.innerHTML=`<div class="sgtop"><div><h3>Opção ${SG.op+1} de ${r.res.length}</h3><p class="sub">Primeiro as disciplinas que mais travam o curso e as de fases anteriores, para você formar mais rápido.</p></div>
     <div class="sgnav"><button type="button" data-sgv="-1" ${SG.op?"":"disabled"} aria-label="Opção anterior">‹ Anterior</button><button type="button" data-sgv="1" ${SG.op<r.res.length-1?"":"disabled"} aria-label="Próxima opção">Próxima ›</button></div></div>
     ${pedidas}${g}<ul class="sgl">${li}</ul>${avs}`;
 }
 let tq=0;const redraw=()=>{cancelAnimationFrame(tq);tq=requestAnimationFrame(draw)};
 elN.addEventListener("click",e=>{const b=e.target.closest("[data-sgn]");if(!b)return;SG.n=+b.dataset.sgn;SG.op=0;saveSG();paintCtl();draw()});
+elT.addEventListener("click",e=>{const b=e.target.closest("[data-sgt]");if(!b)return;SG.turno=b.dataset.sgt;SG.op=0;saveSG();paintCtl();draw()});
 elO.addEventListener("click",e=>{const b=e.target.closest("[data-sgo]");if(!b)return;SG[b.dataset.sgo]=!SG[b.dataset.sgo];SG.op=0;saveSG();paintCtl();draw()});
 elR.addEventListener("click",e=>{const b=e.target.closest("[data-sgv]");if(!b)return;SG.op=Math.max(0,SG.op+ +b.dataset.sgv);draw()});
 let lastK=K;new MutationObserver(()=>{if(K!==lastK){lastK=K;SG.op=0}redraw()}).observe($("stats"),{childList:true});
