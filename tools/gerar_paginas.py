@@ -52,12 +52,14 @@ ul.opts{columns:2;gap:24px;padding-left:18px;font-size:14px}@media(max-width:640
 .cl .t{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}.cl .t b{font-weight:700}.cl .t small{font-size:12.5px;color:var(--mute)}
 .cl .go{flex:none;color:var(--mute)}
 .empty{padding:30px 10px;text-align:center;color:var(--mute)}
-.more{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:99px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);font-weight:700;text-decoration:none}"""
+.more{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:99px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);font-weight:700;text-decoration:none}
+/* Proteção: sem seleção, cópia e menu de toque longo (exceto em campos de texto) */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}img{-webkit-user-drag:none}"""
 
 BUSCA = r"""<script>(function(){var q=document.getElementById("q"),n=function(t){return t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()};
 q.addEventListener("input",function(){var v=n(q.value.trim()),tot=0;document.querySelectorAll(".grp").forEach(function(g){var c=0;g.querySelectorAll("li").forEach(function(li){var ok=!v||n(li.dataset.n).indexOf(v)>=0;li.hidden=!ok;if(ok)c++});g.hidden=!c;tot+=c});document.getElementById("vazio").hidden=!!tot;document.querySelector(".az").hidden=!!v})})();</script>"""
 
-GUARD = """<script>(function(){var ok=["ufscgradeinterativo.github.io","localhost","127.0.0.1",""];if(ok.indexOf(location.hostname)<0){location.replace("%s"+location.pathname.replace(/^.*\\/cursos\\//,"cursos/"));return}if(window.top===window.self){var a=document.getElementById("acj");a&&a.parentNode.removeChild(a)}else{try{window.top.location.replace(location.href)}catch(e){}}})();</script>""" % SITE
+GUARD = """<script>(function(){var ok=["ufscgradeinterativo.github.io","localhost","127.0.0.1",""];if(ok.indexOf(location.hostname)<0){location.replace("%s"+location.pathname.replace(/^.*\\/cursos\\//,"cursos/"));return}if(window.top===window.self){var a=document.getElementById("acj");a&&a.parentNode.removeChild(a)}else{try{window.top.location.replace(location.href)}catch(e){}}var livre=function(t){return t&&t.closest&&t.closest("input,textarea")};["copy","cut","contextmenu","dragstart","selectstart"].forEach(function(ev){document.addEventListener(ev,function(e){if(!livre(e.target))e.preventDefault()},true)});})();</script>""" % SITE
 
 STATS = r"""<script>(function(){if(location.hostname!=="ufscgradeinterativo.github.io"||navigator.webdriver)return;var f=function(){var l=location,p=l.pathname;if(/\/(index\.html)?$/.test(p)&&l.hash)p+=l.hash;new Image().src="https://gradeufsc.goatcounter.com/count?p="+encodeURIComponent(p)+"&t="+encodeURIComponent(document.title)+"&r="+encodeURIComponent(document.referrer)+"&s="+screen.width+","+screen.height+","+(window.devicePixelRatio||1)+"&rnd="+Math.random().toString(36).slice(2)};document.readyState==="complete"?setTimeout(f,800):addEventListener("load",function(){setTimeout(f,800)})})();</script>"""
 

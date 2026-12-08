@@ -51,6 +51,8 @@ Os scripts de `tools/` que leem o `index.html` precisam do Node.js (executam o t
   **Depois de editar qualquer `<script>` embutido, rode `python3 tools/csp.py`** (os geradores já chamam sozinhos).
   `python3 tools/csp.py --checar` confere. Atributos `onclick="..."` e links `javascript:` não funcionam: use `addEventListener`.
 - **Proteções:** o site só roda no endereço oficial e em `localhost`/`127.0.0.1` (para testes).
+  Sem copiar/selecionar/menu de toque longo em todas as páginas (CSS `user-select:none` + bloqueio de copy/contextmenu/selectstart;
+  campos de texto ficam livres). O botão "Copiar" do backup do progresso continua funcionando de propósito.
   Contra iframe: toda página começa oculta (`<style id="acj">html{display:none}`) e o primeiro script remove esse estilo
   só se `window.top===window.self`. Funciona até com `iframe sandbox`. Um `<noscript>` mostra a página para quem está
   sem JavaScript (num iframe sandbox sem scripts ela aparece, mas fica inerte: nada de clique pode ser sequestrado).
@@ -126,17 +128,18 @@ Para testes manuais:
 
 - **No ar:** sugestão de grade com a oferta real de 2027/1 (PRs #21 e #22) e as correções da bateria de testes (PR #23, mergeado):
   Geologia sem a DGL7180 duplicada, curso salvo inválido, progresso salvo adulterado (self-XSS), escolhas da sugestão, app offline.
-- **PR novo (aberto, não mergeado):** licença "todos os direitos reservados" (`LICENSE`), Termos e Privacidade atualizados
+- **PR #24 (mergeado em 08/12/2026, deploy ok):** licença "todos os direitos reservados" (`LICENSE`), Termos e Privacidade atualizados
   (sugestão de grade, oferta de turmas com crédito ao MatrUFSC, preferências da sugestão no localStorage, data 08/12/2026),
   proteção contra iframe que funciona até com sandbox e CSP sem `'unsafe-inline'` (hashes por `tools/csp.py`).
   Testes: 61 ok, 0 falhas, 2 avisos. Cache do app offline subiu para `grade-ufsc-v16`.
+- **PR #25 (aberto):** bloqueio de cópia/seleção também nas páginas de curso, Termos e Privacidade (o mapa já tinha). Cache v17. Testes: 62 ok.
 - **Divulgação:** duas artes (feed e story) feitas numa sessão anterior; ficaram só na pasta temporária, não no repositório.
 - **Avisos que ficaram (decisão do dono):** trocar o `#curso` com o site aberto não troca o curso (efeito da proteção do botão voltar);
   pré-requisitos na mesma fase em fono (FON7307), geologia (MTM3101, DGL7519) e quimica-bac (QMC5511), conferir com o PDF.
 
 ## Para resolver no próximo dia (em ordem)
 
-1. **Merge do PR da licença e da segurança** (depois do ok do dono). Depois do merge, conferir o site no ar.
+1. **Conferir o site no ar** depois do PR #24 (a sessão na nuvem não acessa o site publicado): mapa, páginas de curso, Termos e Privacidade abrindo normalmente.
 2. **Decidir: trocar o curso pelo `#` com o site aberto.** Hoje não troca (proteção do botão voltar).
    Proposta: deixar trocar quando a pessoa digita/clica um link `#curso`, e continuar bloqueando só o botão voltar.
 3. **Conferir dados no PDF do currículo (CAGR):**
