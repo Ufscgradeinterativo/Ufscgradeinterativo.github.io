@@ -25,6 +25,9 @@ Este arquivo, o README e tudo no repositório ficam públicos no site.
 | `tools/baixar_oferta.py` | Baixa a oferta de turmas e grava `oferta/turmas.json`. |
 | `tools/cagr_turmas.py` | Leitor do Cadastro de Turmas do CAGR (fonte reserva do script acima). |
 | `tools/rodape.py` | Rodapé comum das páginas geradas. |
+| `tools/csp.py` | Recalcula os hashes dos scripts na CSP de todas as páginas. |
+| `LICENSE` | Todos os direitos reservados (de acordo com os Termos de Uso). |
+| `tools/testar_site.js` | Bateria de testes (ver "Como testar"). |
 
 Os scripts de `tools/` que leem o `index.html` precisam do Node.js (executam o trecho de dados com `node`).
 
@@ -44,7 +47,13 @@ Os scripts de `tools/` que leem o `index.html` precisam do Node.js (executam o t
 - **Validação:** `limpaS()` filtra o progresso salvo e o backup colado (só status `ap/va/cu/rp`, códigos simples, textos limitados).
   Todo texto de dado que vai para `innerHTML` deve passar por `escH()`.
 - **CSP** no `<head>`: `connect-src 'self'` (só lê arquivos do próprio site). Não liberar sites de fora sem pedir.
+  `script-src` **não tem `'unsafe-inline'`**: cada `<script>` embutido roda só se o hash dele estiver na CSP.
+  **Depois de editar qualquer `<script>` embutido, rode `python3 tools/csp.py`** (os geradores já chamam sozinhos).
+  `python3 tools/csp.py --checar` confere. Atributos `onclick="..."` e links `javascript:` não funcionam: use `addEventListener`.
 - **Proteções:** o site só roda no endereço oficial e em `localhost`/`127.0.0.1` (para testes).
+  Contra iframe: toda página começa oculta (`<style id="acj">html{display:none}`) e o primeiro script remove esse estilo
+  só se `window.top===window.self`. Funciona até com `iframe sandbox`. Um `<noscript>` mostra a página para quem está
+  sem JavaScript (num iframe sandbox sem scripts ela aparece, mas fica inerte: nada de clique pode ser sequestrado).
 
 ## Sugestão de grade (seção "Próximo passo", `#sugestao`)
 
@@ -115,34 +124,26 @@ Para testes manuais:
 
 ## Onde paramos (08/12/2026)
 
-- **No ar:** sugestão de grade com a oferta real de 2027/1 (PR #21) e os ajustes de turno, prioridade e sem sábado (PR #22).
-- **Divulgação:** foram feitas duas artes para redes sociais (feed 1080×1350 e story 1080×1920) com prints reais da seção.
-  Ficaram só na pasta temporária da sessão, não no repositório.
-- **Testes (08/12/2026):** criada a bateria `tools/testar_site.js`. Resultado: 57 ok, 0 falhas, 4 avisos. Corrigido nessa rodada:
-  disciplina DGL7180 duplicada em Geologia; curso salvo inválido travava o site; progresso salvo adulterado podia injetar HTML
-  (self-XSS); escolhas salvas da sugestão sem validação; app offline guardava páginas de erro e guardava páginas `cursos/`
-  no lugar do mapa.
+- **No ar:** sugestão de grade com a oferta real de 2027/1 (PRs #21 e #22) e as correções da bateria de testes (PR #23, mergeado):
+  Geologia sem a DGL7180 duplicada, curso salvo inválido, progresso salvo adulterado (self-XSS), escolhas da sugestão, app offline.
+- **PR novo (aberto, não mergeado):** licença "todos os direitos reservados" (`LICENSE`), Termos e Privacidade atualizados
+  (sugestão de grade, oferta de turmas com crédito ao MatrUFSC, preferências da sugestão no localStorage, data 08/12/2026),
+  proteção contra iframe que funciona até com sandbox e CSP sem `'unsafe-inline'` (hashes por `tools/csp.py`).
+  Testes: 61 ok, 0 falhas, 2 avisos. Cache do app offline subiu para `grade-ufsc-v16`.
+- **Divulgação:** duas artes (feed e story) feitas numa sessão anterior; ficaram só na pasta temporária, não no repositório.
 - **Avisos que ficaram (decisão do dono):** trocar o `#curso` com o site aberto não troca o curso (efeito da proteção do botão voltar);
-  pré-requisitos na mesma fase em fono (FON7307), geologia (MTM3101, DGL7519) e quimica-bac (QMC5511), conferir com o PDF;
-  total de horas declarado diferente da soma em alguns cursos (eletronica, artes-cenicas, cta, direito, geologia, ri), não verificado.
-  Em Geologia, conferir no PDF se existe um segundo estágio (DGL7181 "Estágio Supervisionado" aparece na oferta).
-- **PR #23 aberto, ainda não mergeado:** bateria de testes, correções dos bugs acima e este arquivo de notas.
+  pré-requisitos na mesma fase em fono (FON7307), geologia (MTM3101, DGL7519) e quimica-bac (QMC5511), conferir com o PDF.
 
 ## Para resolver no próximo dia (em ordem)
 
-1. **Merge do PR #23.** Publica as correções (Geologia, app offline, validação do progresso) e as notas.
-   Antes, rodar `node tools/testar_site.js` de novo; depois do merge, conferir o site no ar.
+1. **Merge do PR da licença e da segurança** (depois do ok do dono). Depois do merge, conferir o site no ar.
 2. **Decidir: trocar o curso pelo `#` com o site aberto.** Hoje não troca (proteção do botão voltar).
    Proposta: deixar trocar quando a pessoa digita/clica um link `#curso`, e continuar bloqueando só o botão voltar.
-3. **Licença do projeto.** O repositório é público e não tem arquivo LICENSE nem licença no GitHub; os Termos de Uso
-   dizem que código, design e marca pertencem aos responsáveis (Grade UFSC e Uni-lux), ou seja, "todos os direitos reservados".
-   Decidir: manter assim e criar um LICENSE explícito dizendo isso, ou abrir o código com uma licença livre.
-   Conferir também se o MatrUFSC (de onde baixamos o JSON da oferta) pede crédito, e citar a fonte nos Termos se for o caso.
-4. **Conferir dados no PDF do currículo (CAGR):**
+3. **Conferir dados no PDF do currículo (CAGR):**
    - Geologia: existe um segundo estágio? (DGL7181 "Estágio Supervisionado" aparece na oferta de 2027/1.)
    - Pré-requisitos na mesma fase: fono FON7307 → FON7808; geologia MTM3101 → MTM3100 e DGL7519 → DGL7518; quimica-bac QMC5511 → QMC5239.
    - Total de horas declarado diferente da soma das disciplinas: eletronica, artes-cenicas, cta, direito/direito-noturno, geologia, ri.
-5. **Atualizar a oferta perto da matrícula de 2027/1:** `python3 tools/baixar_oferta.py`, rodar os testes e abrir PR.
-6. **Artes de divulgação:** estão só na pasta temporária da sessão; se forem úteis de novo, refazer ou guardar fora do site.
-7. **Ideias para depois:** optativas na sugestão (precisa dos pré-requisitos delas); testar `--fonte cagr` num computador
+4. **Atualizar a oferta perto da matrícula de 2027/1:** `python3 tools/baixar_oferta.py`, rodar os testes e abrir PR.
+5. **Artes de divulgação:** estão só na pasta temporária da sessão; se forem úteis de novo, refazer ou guardar fora do site.
+6. **Ideias para depois:** optativas na sugestão (precisa dos pré-requisitos delas); testar `--fonte cagr` num computador
    com acesso ao CAGR.

@@ -3,20 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://gradeufsc.goatcounter.com; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-+jaE2BC95l7JI+mL6ZCod4A1lBrFeME5uvuNOx48+zA=' 'sha256-Bp02uSfle28cZZHJ/yc8QsYqp8wCyDZTEjltemNaAik=' 'sha256-JgR+p2I6X8m1V4HDdIbQKdyxx9kXHRVDpmx2NKhmjz4=' 'sha256-C0PMgd6pCwr9bvetG5RM61wboUqrtcBhal1skg/CJCY=' 'sha256-x0Av2Hz1ljfvuaVpB8P6SbGtU8o87S8G5IyILeMBWWU=' 'sha256-dbBbYXD4YCJh8vq4wS/8XUcQBfLqzIiaLvt+w8Ne2eM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://gradeufsc.goatcounter.com; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="manifest" href="manifest.webmanifest?v=2">
 <link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="icon" href="logo-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="logo-apple.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Grade UFSC">
+<style id="acj">html{display:none!important}</style>
+<noscript><style>html{display:block!important}</style></noscript>
 <script>
 (function(){
   /* Só roda no endereço oficial: cópias em outros domínios voltam para o site original */
   var OK=["ufscgradeinterativo.github.io","localhost","127.0.0.1",""];
   if(OK.indexOf(location.hostname)<0){location.replace("https://ufscgradeinterativo.github.io/"+location.hash);return}
   /* Não pode ser aberto dentro de outro site (iframe) */
-  if(window.top!==window.self){document.documentElement.style.visibility="hidden";try{window.top.location.replace(window.self.location.href)}catch(e){}}
+  /* A página começa oculta (estilo #acj) e só aparece quando não está dentro de outro site */
+  if(window.top===window.self){var a=document.getElementById("acj");a&&a.parentNode.removeChild(a)}else{try{window.top.location.replace(window.self.location.href)}catch(e){}}
   /* Sem copiar, selecionar, arrastar ou menu de toque longo (exceto no campo de busca) */
   var livre=function(t){return t&&t.closest&&t.closest("input,textarea")};
   /* Voltar (histórico) não deve trocar o curso: registrado primeiro para rodar antes do restante */
@@ -581,6 +584,7 @@ img{-webkit-user-drag:none}
 </style>
 </head>
 <body>
+<noscript><p style="margin:0;padding:14px 18px;background:#fff3cd;color:#664d03;font:600 15px/1.4 system-ui,sans-serif;text-align:center">Ative o JavaScript do navegador para usar o mapa interativo.</p></noscript>
 <header class="hero"><span class="stripes" aria-hidden="true"></span>
   <div class="hero-in">
     <div class="brand">
