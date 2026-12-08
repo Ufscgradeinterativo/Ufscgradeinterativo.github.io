@@ -1,5 +1,5 @@
 // Service worker da Grade UFSC: permite instalar como app e abrir sem internet.
-const CACHE = "grade-ufsc-v13";
+const CACHE = "grade-ufsc-v14";
 const SHELL = ["./og-image.png", "./", "./index.html", "./unilux.svg", "./campus-ufsc.webp", "./manifest.webmanifest", "./logo-192.png", "./logo-512.png", "./logo.svg", "./logo-apple.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
@@ -10,6 +10,12 @@ self.addEventListener("fetch", e => {
     // Página: sempre tenta a versão mais nova; sem internet, usa a salva.
     e.respondWith(fetch(r).then(res => { const c = res.clone(); caches.open(CACHE).then(x => x.put("./index.html", c)); return res; })
       .catch(() => caches.match("./index.html")));
+    return;
+  }
+  if (new URL(r.url).pathname.includes("/oferta/")) {
+    // Turmas do semestre: sempre tenta a versão mais nova; sem internet, usa a salva.
+    e.respondWith(fetch(r).then(res => { const c = res.clone(); caches.open(CACHE).then(x => x.put(r, c)); return res; })
+      .catch(() => caches.match(r, { ignoreSearch: true })));
     return;
   }
   e.respondWith(caches.match(r).then(hit => hit || fetch(r).then(res => { const c = res.clone(); caches.open(CACHE).then(x => x.put(r, c)); return res; })));
