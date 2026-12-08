@@ -41,6 +41,8 @@ Os scripts de `tools/` que leem o `index.html` precisam do Node.js (executam o t
   `missing(c)` pré-requisitos faltando, `hours()` h/a aprovadas, `getDesc(c)` quantas ela trava,
   `getH(c)` tamanho da cadeia até o fim do curso, `render()` redesenha, `K` curso atual.
 - **Outras chaves do localStorage:** `grade-curso`, `grade-tema`, `grade-fase-<key>`, `grade-sug` (opções da sugestão).
+- **Validação:** `limpaS()` filtra o progresso salvo e o backup colado (só status `ap/va/cu/rp`, códigos simples, textos limitados).
+  Todo texto de dado que vai para `innerHTML` deve passar por `escH()`.
 - **CSP** no `<head>`: `connect-src 'self'` (só lê arquivos do próprio site). Não liberar sites de fora sem pedir.
 - **Proteções:** o site só roda no endereço oficial e em `localhost`/`127.0.0.1` (para testes).
 
@@ -87,8 +89,15 @@ Se aparecer curso novo no site, inclua o código dele no CAGR em `CURSOS` dentro
 
 ## Como testar
 
+**Bateria completa:** com o site servido em `127.0.0.1:8765`, rode `node tools/testar_site.js <pasta>`.
+Gera `relatorio-testes.html` (página com o resultado) e `.json`. Sai com erro se algo falhar.
+Rode antes de abrir PR. Ao mudar regras da sugestão de grade, ajuste `testarSugestao` no mesmo arquivo.
+
+Para testes manuais:
+
 1. Servir o repositório: `python3 -m http.server 8765 --bind 127.0.0.1` (em segundo plano).
-2. Playwright (já instalado): abrir `http://127.0.0.1:8765/#<slug>`. O `#slug` manda no curso aberto
+2. Playwright (já instalado): abrir `http://127.0.0.1:8765/?n=1#<slug>` (mude o `?n=` a cada vez). O `#slug` manda no curso aberto,
+   mas **trocar só o `#` com a página aberta não troca o curso**: o site bloqueia de propósito (proteção "Voltar não deve trocar o curso")
    (ex.: `#computacao`, `#civil`, `#direito-noturno`, `#sistemas-de-informacao`).
 3. Para simular um aluno, gravar `localStorage.setItem("<key do curso>", JSON.stringify({s:{"MTM3110":"ap",...},o:{},p:{},e:{}}))`
    e recarregar. Ex.: a key de Ciências da Computação é `computacao-ufsc-20071`.
@@ -109,6 +118,14 @@ Se aparecer curso novo no site, inclua o código dele no CAGR em `CURSOS` dentro
 - **No ar:** sugestão de grade com a oferta real de 2027/1 (PR #21) e os ajustes de turno, prioridade e sem sábado (PR #22).
 - **Divulgação:** foram feitas duas artes para redes sociais (feed 1080×1350 e story 1080×1920) com prints reais da seção.
   Ficaram só na pasta temporária da sessão, não no repositório.
+- **Testes (08/12/2026):** criada a bateria `tools/testar_site.js`. Resultado: 57 ok, 0 falhas, 4 avisos. Corrigido nessa rodada:
+  disciplina DGL7180 duplicada em Geologia; curso salvo inválido travava o site; progresso salvo adulterado podia injetar HTML
+  (self-XSS); escolhas salvas da sugestão sem validação; app offline guardava páginas de erro e guardava páginas `cursos/`
+  no lugar do mapa.
+- **Avisos que ficaram (decisão do dono):** trocar o `#curso` com o site aberto não troca o curso (efeito da proteção do botão voltar);
+  pré-requisitos na mesma fase em fono (FON7307), geologia (MTM3101, DGL7519) e quimica-bac (QMC5511), conferir com o PDF;
+  total de horas declarado diferente da soma em alguns cursos (eletronica, artes-cenicas, cta, direito, geologia, ri), não verificado.
+  Em Geologia, conferir no PDF se existe um segundo estágio (DGL7181 "Estágio Supervisionado" aparece na oferta).
 - **Pendências e ideias:**
   - Rodar `tools/baixar_oferta.py` de novo perto da matrícula de 2027/1, para atualizar vagas e salas.
   - Optativas na sugestão (precisaria dos pré-requisitos das optativas).
