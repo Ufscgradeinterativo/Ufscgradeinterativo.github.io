@@ -60,6 +60,7 @@ CURSOS = {
     "letras-espanhol-bac": [464, 463], "letras-espanhol-lic": [465, 463],
     "letras-frances-bac": [467, 466], "letras-frances-lic": [468, 466],
     "letras-ingles-bac": [470, 469], "letras-ingles-lic": [471, 469],
+    "letras-italiano-bac": [473, 472], "letras-italiano-lic": [474, 472],
     "libras-bac": [441], "libras-lic": [440], "intercultural": [341],
     "matematica-bac": [222], "matematica-lic": [223], "medicina": [103], "meteorologia": [230],
     "museologia": [338], "nutricao": [9], "oceanografia": [333], "odontologia": [104], "pedagogia": [308],

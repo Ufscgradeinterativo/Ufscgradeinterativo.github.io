@@ -53,7 +53,7 @@ Mapa interativo das disciplinas de cada fase dos cursos de graduação da UFSC, 
 - História – Bacharelado e Licenciatura (matutino e noturno) — currículo 20231
 - Jornalismo — currículo 20201
 - Licenciatura Intercultural Indígena do Sul da Mata Atlântica — currículo 20221
-- Letras Alemão, Espanhol, Francês e Inglês – Bacharelado e Licenciatura — currículo 20191
+- Letras Alemão, Espanhol, Francês, Inglês e Italiano – Bacharelado e Licenciatura — currículo 20191
 - Letras Libras – Bacharelado e Licenciatura — currículo 20121
 - Matemática – Bacharelado e Licenciatura — currículo 20241
 - Medicina — currículo 20241
@@ -107,7 +107,7 @@ As equivalências com códigos de currículos antigos não são consideradas. Os
 
 ## Testes
 
-`node tools/testar_site.js` testa dados dos currículos, oferta de turmas, os 88 cursos no navegador, as regras da sugestão de grade (sem choque de horário, pré-requisitos, turno, turmas do curso), interações, celular, segurança e o app offline. Precisa do Node.js e do Playwright, com o site servido em `http://127.0.0.1:8765/` (`python3 -m http.server 8765 --bind 127.0.0.1`). Gera `relatorio-testes.html` com o resultado.
+`node tools/testar_site.js` testa dados dos currículos, oferta de turmas, os 90 cursos no navegador, as regras da sugestão de grade (sem choque de horário, pré-requisitos, turno, turmas do curso), interações, celular, segurança e o app offline. Precisa do Node.js e do Playwright, com o site servido em `http://127.0.0.1:8765/` (`python3 -m http.server 8765 --bind 127.0.0.1`). Gera `relatorio-testes.html` com o resultado.
 
 Depois de editar qualquer `<script>` embutido numa página, rode `python3 tools/csp.py`: a política de segurança (CSP) só deixa rodar scripts cujo hash está listado.
 
