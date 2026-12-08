@@ -336,6 +336,12 @@ async function testarSeguranca(b) {
     catch (e) { visivel.push([u, false]) }
     await q.context().close();
   }
+  for (const u of ["termos.html", "cursos/geologia.html", ""]) {
+    const cx = await b.newContext({ javaScriptEnabled: false }), q = await cx.newPage();
+    try { await q.goto(BASE + u); visivel.push([u + " (sem JavaScript)", await q.locator("body").isVisible()]) }
+    catch (e) { visivel.push([u + " (sem JavaScript)", false]) }
+    await cx.close();
+  }
   add(G, "Páginas aparecem normalmente quando abertas direto (fora de iframe)", visivel.every(v => v[1]), visivel.filter(v => !v[1]).map(v => v[0]).join(", "));
   const emIframe = async (sandbox, alvo) => {
     const q = await novaPagina(b);
@@ -355,7 +361,8 @@ async function testarSeguranca(b) {
     ifs.push([`${alvo} em iframe comum`, r0.topo.startsWith(BASE + alvo.split("#")[0]) || r0.disp === "none", `janela de cima: ${r0.topo}; página: ${r0.disp}`]);
     for (const sb of ["", "allow-scripts", "allow-scripts allow-forms"]) {
       const r = await emIframe(sb, alvo);
-      ifs.push([`${alvo} em iframe sandbox="${sb}"`, r.disp === "none" && r.topo.endsWith("robots.txt"), `janela de cima: ${r.topo}; página: ${r.disp}`]);
+      // sandbox="" desliga o JavaScript: a página aparece (como para quem usa sem JS), mas fica inerte; com scripts, fica oculta
+      ifs.push([`${alvo} em iframe sandbox="${sb}"`, (sb === "" || r.disp === "none") && r.topo.endsWith("robots.txt"), `janela de cima: ${r.topo}; página: ${r.disp}`]);
     }
   }
   add(G, "Outro site não consegue exibir a página num iframe (comum ou sandbox)", ifs.every(x => x[1]),

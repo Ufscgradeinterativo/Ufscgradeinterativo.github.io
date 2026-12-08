@@ -71,6 +71,7 @@ def head(title, desc, url, extra=""):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://gradeufsc.goatcounter.com; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <style id="acj">html{{display:none!important}}</style>
+<noscript><style>html{{display:block!important}}</style></noscript>
 {GUARD}
 {STATS}
 <title>{e(title)}</title>

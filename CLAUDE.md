@@ -52,7 +52,8 @@ Os scripts de `tools/` que leem o `index.html` precisam do Node.js (executam o t
   `python3 tools/csp.py --checar` confere. Atributos `onclick="..."` e links `javascript:` não funcionam: use `addEventListener`.
 - **Proteções:** o site só roda no endereço oficial e em `localhost`/`127.0.0.1` (para testes).
   Contra iframe: toda página começa oculta (`<style id="acj">html{display:none}`) e o primeiro script remove esse estilo
-  só se `window.top===window.self`. Funciona até com `iframe sandbox`. Sem JavaScript a página fica em branco (aceito).
+  só se `window.top===window.self`. Funciona até com `iframe sandbox`. Um `<noscript>` mostra a página para quem está
+  sem JavaScript (num iframe sandbox sem scripts ela aparece, mas fica inerte: nada de clique pode ser sequestrado).
 
 ## Sugestão de grade (seção "Próximo passo", `#sugestao`)
 
