@@ -1,0 +1,115 @@
+# Notas para o próximo agente
+
+Leia isto antes de abrir o código. Resume o que é o projeto, onde fica cada coisa e onde paramos.
+Atualize a seção "Onde paramos" ao terminar uma tarefa.
+
+O dono do projeto escreve em português e prefere respostas simples e diretas, em português.
+Antes de mudar o site publicado, ele quer ver uma prévia (imagem, página de teste ou PR).
+
+## O que é
+
+**Grade UFSC** (https://ufscgradeinterativo.github.io): mapa interativo dos currículos de 88 cursos de graduação da UFSC,
+com pré-requisitos, progresso do aluno e sugestão de grade de horários para o próximo semestre.
+Site estático no GitHub Pages: o que entra no `main` vai para o ar em 1–2 minutos (workflow "pages build and deployment").
+Este arquivo, o README e tudo no repositório ficam públicos no site.
+
+## Mapa dos arquivos
+
+| Arquivo | O que tem |
+|---|---|
+| `index.html` | O app inteiro (≈650 KB): CSS, HTML e JS num arquivo só. Os dados dos cursos ficam no próprio JS. |
+| `oferta/turmas.json` | Turmas do semestre (horários, vagas, professores) usadas pela sugestão de grade. Gerado por script. |
+| `sw.js` | Service worker (PWA offline). Ao mudar arquivos do "shell", suba a versão em `CACHE`. |
+| `cursos/*.html`, `sitemap.xml`, `robots.txt` | Páginas de SEO, uma por curso. Geradas por `tools/gerar_paginas.py`. Não editar à mão. |
+| `privacidade.html`, `termos.html` | Gerados por `tools/gerar_legal.py`. |
+| `tools/baixar_oferta.py` | Baixa a oferta de turmas e grava `oferta/turmas.json`. |
+| `tools/cagr_turmas.py` | Leitor do Cadastro de Turmas do CAGR (fonte reserva do script acima). |
+| `tools/rodape.py` | Rodapé comum das páginas geradas. |
+
+Os scripts de `tools/` que leem o `index.html` precisam do Node.js (executam o trecho de dados com `node`).
+
+## Como o `index.html` funciona (sem precisar ler tudo)
+
+- **Dados:** do `const P1=` até a linha de `Object.assign(C,{...})`. `C[chave]` = curso, com
+  `nome`, `cur` ("currículo 20071"), `total` (h/a), `key` (chave do localStorage), `slug` (usado no `#` da URL),
+  `D` = lista de disciplinas `[código, nome, h/a, fase, pré-requisitos, h/a mínima]`.
+  Pré-requisito pode ser um código ou uma lista (alternativa "A ou B").
+  Códigos que começam com `OPT`, `PROJ`, `ESC` (vagas de optativa/escolha) e `POOL` (carga de optativas) são especiais.
+- **Estado do aluno:** `S = {s:{}, o:{}, p:{}, e:{}}`, salvo em `localStorage[C[K].key]`.
+  `S.s[código]` = `ap` aprovada, `va` validada, `cu` cursando, `rp` reprovada.
+- **Funções úteis (escopo do bloco principal, não são globais):** `st(c)` status, `avail(c)` disponível,
+  `missing(c)` pré-requisitos faltando, `hours()` h/a aprovadas, `getDesc(c)` quantas ela trava,
+  `getH(c)` tamanho da cadeia até o fim do curso, `render()` redesenha, `K` curso atual.
+- **Outras chaves do localStorage:** `grade-curso`, `grade-tema`, `grade-fase-<key>`, `grade-sug` (opções da sugestão).
+- **CSP** no `<head>`: `connect-src 'self'` (só lê arquivos do próprio site). Não liberar sites de fora sem pedir.
+- **Proteções:** o site só roda no endereço oficial e em `localhost`/`127.0.0.1` (para testes).
+
+## Sugestão de grade (seção "Próximo passo", `#sugestao`)
+
+Feita em dez/2026 (PRs #21 e #22). O código fica no fim do bloco `<script>` principal, comentado com "Sugestão de grade".
+
+- Lê `oferta/turmas.json` com `fetch` e usa as marcações do mapa.
+- **Disciplinas candidatas:** obrigatórias não aprovadas, com pré-requisitos cumpridos e a h/a mínima atingida.
+  Por padrão, as marcadas como "cursando" contam como aprovadas (opção do usuário).
+- **Prioridade (para formar mais rápido):** `getH` (maior cadeia até o fim), depois `getDesc` (trava mais), depois fase menor.
+- **Turmas:** primeiro as do curso do aluno (mapa `cursos` do JSON: chave do site → códigos de curso no CAGR).
+  Turmas "Reservada Curso" de outro curso ficam de fora.
+- **Turno:** Integral (qualquer horário), Só manhã (07:30–11:50), Só tarde (13:30–18:00), Só noite (18:30–22:00).
+  Não há opção de sábado (pedido do dono). Se uma turma tiver sábado, a coluna aparece sozinha.
+- **Busca:** backtracking por até 8 combinações sem choque. Se não couber a quantidade pedida, mostra o máximo que couber e avisa.
+- **Fora da sugestão:** optativas e disciplinas de escolha (não temos os pré-requisitos delas). O site avisa e indica o MatrUFSC.
+
+### Formato de `oferta/turmas.json`
+
+```
+{"sem":"20271","campus":"FLO","extraido":"07/12/26 - 18:54","fonte":"matrufsc",
+ "cursos":{"computacao":[208],...},
+ "d":{"INE5408":[["03208A",vagas,ocupadas,pedidos_sem_vaga,["3.1510-3 / CTC-CTC202",...],["Professor"],208,null],...]}}
+```
+
+Horário `"3.1510-3 / CTC-CTC202"` = dia 3 (terça; 2 = segunda … 7 = sábado), início 15:10, 3 aulas seguidas, sala.
+O id da turma também traz o curso: `03208A` = 3ª fase, curso 208.
+Antes da matrícula, `ocupadas` vem 0 (as vagas mostradas são as ofertadas).
+
+### Atualizar a oferta
+
+```
+python3 tools/baixar_oferta.py                  # semestre mais novo publicado no MatrUFSC
+python3 tools/baixar_oferta.py --semestre 20272
+python3 tools/baixar_oferta.py --fonte cagr --semestre 20272   # direto do CAGR, se o MatrUFSC sair do ar
+```
+
+Depois, commitar `oferta/turmas.json`. O site não depende do MatrUFSC no ar: só da cópia no repositório.
+O dono pediu para **não depender do MatrUFSC**: o JSON dele é só a fonte de download, nunca lido pelo site.
+Fonte original dos dados: https://matrufsc.github.io/data/index.json e `/data/<ano>/<semestre>-<campus>.json`.
+Se aparecer curso novo no site, inclua o código dele no CAGR em `CURSOS` dentro de `tools/baixar_oferta.py`
+(o script avisa quando falta algum).
+
+## Como testar
+
+1. Servir o repositório: `python3 -m http.server 8765 --bind 127.0.0.1` (em segundo plano).
+2. Playwright (já instalado): abrir `http://127.0.0.1:8765/#<slug>`. O `#slug` manda no curso aberto
+   (ex.: `#computacao`, `#civil`, `#direito-noturno`, `#sistemas-de-informacao`).
+3. Para simular um aluno, gravar `localStorage.setItem("<key do curso>", JSON.stringify({s:{"MTM3110":"ap",...},o:{},p:{},e:{}}))`
+   e recarregar. Ex.: a key de Ciências da Computação é `computacao-ufsc-20071`.
+   `C` não é global: não dá para ler pelo console do Playwright; pegue a key no `index.html`.
+4. Conferir celular (`devices['iPhone 13']`) e tema escuro (`colorScheme:'dark'`).
+   Num print de elemento muito alto, o aviso flutuante (`.toast`) pode aparecer por cima: é só do print.
+
+## Ambiente das sessões na nuvem
+
+- Rede: ambiente pessoal "ufscgradeinterativo" libera só `matrufsc.github.io` (mais registros de pacotes).
+  O CAGR (`cagr.sistemas.ufsc.br`) e o próprio site publicado estão bloqueados, então a opção `--fonte cagr` nunca foi
+  testada contra o CAGR de verdade (só com uma página de exemplo).
+- Git: trabalhar no branch da sessão e abrir PR para o `main`. Force push foi bloqueado pelas regras da sessão.
+  Se o PR anterior já foi mergeado, abra um PR novo do mesmo branch: ele mostra só os commits que faltam.
+
+## Onde paramos (08/12/2026)
+
+- **No ar:** sugestão de grade com a oferta real de 2027/1 (PR #21) e os ajustes de turno, prioridade e sem sábado (PR #22).
+- **Divulgação:** foram feitas duas artes para redes sociais (feed 1080×1350 e story 1080×1920) com prints reais da seção.
+  Ficaram só na pasta temporária da sessão, não no repositório.
+- **Pendências e ideias:**
+  - Rodar `tools/baixar_oferta.py` de novo perto da matrícula de 2027/1, para atualizar vagas e salas.
+  - Optativas na sugestão (precisaria dos pré-requisitos das optativas).
+  - Testar `--fonte cagr` num computador com acesso ao CAGR.
