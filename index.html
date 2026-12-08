@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://gradeufsc.goatcounter.com; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://gradeufsc.goatcounter.com; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="manifest" href="manifest.webmanifest?v=2">
 <link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="icon" href="logo-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="logo-apple.png">
@@ -534,6 +534,49 @@ img{-webkit-user-drag:none}
 :root[data-theme=light] .stat{box-shadow:0 1px 2px #0f172a10}
 :root[data-theme=light] .mbar{background:#ffffffeb}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ---------- Sugestão de grade ---------- */
+.sg{display:grid;gap:14px}
+.sgbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.sgbox .lbl{margin:0 0 8px}
+.sgn{display:flex;flex-wrap:wrap;gap:6px}
+.sgn button{font:700 15px Inter,Roboto,sans-serif;min-width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--card);color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums}
+.sgn button:hover{border-color:var(--mute)}
+.sgn button[aria-pressed=true]{background:var(--av);border-color:var(--av);color:#fff}
+.sgo{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.sgo button{font:600 13px Inter,Roboto,sans-serif;display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:6px 13px;border-radius:99px;border:1px solid var(--line2);background:var(--card);color:var(--ink);cursor:pointer;text-align:left}
+.sgo button::before{content:"";flex:none;width:16px;height:16px;border-radius:5px;border:1.5px solid var(--line2);background:var(--card)}
+.sgo button[aria-pressed=true]{border-color:color-mix(in srgb,var(--av) 55%,transparent);background:var(--avbg)}
+.sgo button[aria-pressed=true]::before{border-color:var(--av);background:var(--av) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/12px no-repeat}
+.sgtop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.sgtop h3{font-size:17px}
+.sgtop .sub{margin:2px 0 0;font-size:12.5px}
+.sgnav{display:flex;gap:6px}
+.sgnav button{font:700 13px Inter,Roboto,sans-serif;min-height:38px;padding:0 14px;border-radius:12px;border:1px solid var(--line2);background:var(--card);color:var(--ink);cursor:pointer}
+.sgnav button:disabled{opacity:.4;cursor:default}
+.sgg{display:grid;grid-template-columns:46px repeat(var(--dias),minmax(0,1fr));border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:12px;background:var(--panel)}
+.sgg .h{background:var(--soft);font-weight:700;text-align:center;padding:7px 2px;font-size:12.5px}
+.sgg .t{color:var(--mute);text-align:right;padding:5px 6px 0 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;font-size:11.5px}
+.sgg .c0{border-top:1px solid var(--line);border-left:1px solid var(--line);min-height:30px}
+.sgg .gap{grid-column:1/-1;height:7px;background:var(--soft);border-top:1px solid var(--line)}
+.sgb{margin:2px;border-radius:9px;padding:5px 7px;color:#fff;background:var(--k);line-height:1.25;overflow:hidden;display:flex;flex-direction:column;justify-content:center;min-width:0;box-shadow:0 4px 10px -6px var(--k)}
+.sgb b{font-size:12.5px;font-weight:800;letter-spacing:-.01em}
+.sgb span{font-size:11px;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sgl{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.sgl li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:start;padding:11px 12px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.sgl .k{width:12px;height:12px;border-radius:4px;margin-top:4px;background:var(--k)}
+.sgl b{font-size:14px}
+.sgl .m{display:block;font-size:12.5px;color:var(--mute);line-height:1.45}
+.sgl .hs{font-size:13px;line-height:1.5;font-variant-numeric:tabular-nums}
+.sgl .hs span{color:var(--mute)}
+.sgl .tg{justify-self:end;text-align:right}
+.sgl .tag{display:inline-block;margin:0 0 4px 4px}
+.tag.out{--t:var(--cur)}
+.sgmsg{margin:0;padding:14px;border-radius:14px;border:1px dashed var(--line2);color:var(--mute);font-size:14px;text-align:center}
+.sgw{margin:12px 0 0;padding:0 0 0 18px;font-size:12.5px;color:var(--mute);line-height:1.55}
+.sgfonte{font-size:12px!important;margin-top:12px!important}
+.sgalt{margin-top:22px}
+.sgalt .lead{margin:0 0 10px}
+@media(max-width:640px){.sgbox{padding:14px}.sgn{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}.sgn button{min-width:0;height:42px}.sgg{grid-template-columns:38px repeat(var(--dias),minmax(0,1fr));font-size:11px}.sgb{padding:4px 4px;border-radius:7px;margin:1px}.sgb b{font-size:10px;letter-spacing:-.03em}.sgb span{font-size:10px}.sgb span:last-child{display:none}.sgl li{grid-template-columns:auto minmax(0,1fr)}.sgl .tg{grid-column:2;justify-self:start;text-align:left}.sgl .tag{margin:0 4px 0 0}}
 </style>
 </head>
 <body>
@@ -570,11 +613,23 @@ img{-webkit-user-drag:none}
     <div class="rank" id="rank"></div>
     <button class="rmore" id="rmore" type="button" hidden>Ver todas</button>
   </div></section>
-  <section class="sec next"><div class="in">
-    <div class="sec-hd"><span class="ico sm" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4M8 13h3M8 17h3M14 13h2"/></svg></span><div><p class="eyebrow">Próximo passo</p><h2>Monte sua grade de horários</h2></div></div>
-    <p class="sub lead">Já sabe o que pode cursar? Use o MatrUFSC para escolher turmas, ver os horários e evitar conflitos na matrícula.</p>
-    <div class="ctb"><a class="cta mt" target="_blank" rel="noopener" href="https://matrufsc.github.io/" aria-label="Abrir o MatrUFSC em nova aba"><span class="bi" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="m9 15 2 2 4-4"/></svg></span><span class="ctt"><b>MatrUFSC</b><small>Simulador de grade de horários</small></span><span class="go" aria-hidden="true">Abrir<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
-    <p class="sub" style="margin-top:10px;font-size:12.5px">Ferramenta externa e independente, mantida por outra equipe.</p>
+  <section class="sec next" id="sugestao"><div class="in">
+    <div class="sec-hd"><span class="ico sm" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4M8 13h3M8 17h3M14 13h2"/></svg></span><div><p class="eyebrow">Próximo passo</p><h2 id="sgttl">Sugestão de grade para o próximo semestre</h2></div></div>
+    <p class="sub lead">Com o que você marcou no mapa, escolhemos disciplinas já liberadas e turmas sem choque de horário. Diga quantas quer cursar.</p>
+    <div class="sg">
+      <div class="sgbox">
+        <p class="lbl">Quantas disciplinas?</p>
+        <div class="sgn" id="sgn" role="group" aria-label="Quantidade de disciplinas"></div>
+        <div class="sgo" id="sgo" role="group" aria-label="Opções da sugestão"></div>
+      </div>
+      <div class="sgbox" id="sgr" aria-live="polite"><p class="sgmsg">Carregando as turmas…</p></div>
+    </div>
+    <p class="sub sgfonte" id="sgfonte"></p>
+    <div class="sgalt">
+      <p class="sub lead">Prefere escolher as turmas à mão? O MatrUFSC mostra todas as turmas e horários.</p>
+      <div class="ctb"><a class="cta mt" target="_blank" rel="noopener" href="https://matrufsc.github.io/" aria-label="Abrir o MatrUFSC em nova aba"><span class="bi" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="m9 15 2 2 4-4"/></svg></span><span class="ctt"><b>MatrUFSC</b><small>Simulador de grade de horários</small></span><span class="go" aria-hidden="true">Abrir<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
+      <p class="sub" style="margin-top:10px;font-size:12.5px">Ferramenta externa e independente, mantida por outra equipe.</p>
+    </div>
   </div></section>
   <section class="sec"><div class="in">
     <div class="sec-hd"><span class="ico sm" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><div><p class="eyebrow">Contato</p><h2>Seu curso não está aqui?</h2></div></div>
@@ -951,6 +1006,111 @@ addEventListener("popstate",()=>{window.__gpop=true;setTimeout(()=>{window.__gpo
   if(n==="sheet"){sel=null;sheet.classList.remove("on");render()}
   else if(n==="cdlg")closeC();
   else if(n==="multi")setMulti(false)});
+// Sugestão de grade: disciplinas liberadas + turmas sem choque, com a oferta do próximo semestre (oferta/turmas.json)
+{
+const SLOT=["0730","0820","0910","1010","1100","1330","1420","1510","1620","1710","1830","1920","2020","2110"];
+const DIA={2:"Seg",3:"Ter",4:"Qua",5:"Qui",6:"Sex",7:"Sáb"};
+const COR=["#2563eb","#c2410c","#15803d","#7c3aed","#be185d","#0e7490","#a16207","#4338ca","#4d7c0f","#9f1239"];
+const hm=t=>t.slice(0,2)+":"+t.slice(2);
+const fimDe=(i,n)=>{const t=SLOT[Math.min(i+n-1,SLOT.length-1)];const m=+t.slice(0,2)*60+ +t.slice(2)+50;return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
+const semTxt=s=>s?`${s.slice(0,4)}/${s.slice(4)}`:"";
+const SG={n:5,cu:true,meu:true,noite:false,sab:false,op:0,O:null,err:false,res:null};
+try{Object.assign(SG,JSON.parse(localStorage.getItem("grade-sug"))||{})}catch(e){}
+SG.op=0;
+const saveSG=()=>{try{localStorage.setItem("grade-sug",JSON.stringify({n:SG.n,cu:SG.cu,meu:SG.meu,noite:SG.noite,sab:SG.sab}))}catch(e){}};
+const OPC=[["cu","Contar as que estou cursando como aprovadas"],["meu","Só turmas do meu curso"],["noite","Evitar aulas à noite"],["sab","Evitar sábado"]];
+const elN=$("sgn"),elO=$("sgo"),elR=$("sgr");
+const paintCtl=()=>{
+  elN.innerHTML=[1,2,3,4,5,6,7,8].map(i=>`<button type="button" data-sgn="${i}" aria-pressed="${i===SG.n}">${i}</button>`).join("");
+  elO.innerHTML=OPC.map(([k,t])=>`<button type="button" data-sgo="${k}" aria-pressed="${!!SG[k]}">${t}</button>`).join("")};
+paintCtl();
+const aula=s=>{const m=/^([2-7])\.(\d{4})-(\d+) \/ (.*)$/.exec(s);if(!m)return null;const i=SLOT.indexOf(m[2]);return{d:+m[1],t:m[2],i,n:+m[3],sala:m[4]}};
+const turma=a=>{const[id,v,o,p,au,prof,cur,stt]=a,aulas=au.map(aula).filter(Boolean),sl=[];
+  aulas.forEach(x=>{for(let k=0;k<x.n;k++)sl.push(x.i<0?x.d*1e4+ +x.t+k:x.d*100+x.i+k)});
+  return{id,v,o,p,aulas,prof,cur,stt,sl}};
+function calc(){
+  const O=SG.O,own=O.cursos[K]||[];
+  const dn=x=>st(x)==="ap"||(SG.cu&&S.s[x]==="cu");
+  const hrs=hours()+(SG.cu?D.reduce((a,[c])=>a+(!isPool(c)&&S.s[c]==="cu"?slotH(c):0),0):0);
+  const aptas=[],semOf=[],semTu=[];let optPend=false;
+  for(const[c]of D){
+    if(isSlot(c)||isPool(c)){if(st(c)!=="ap"&&M[c].p.every(g=>[].concat(g).some(dn)))optPend=true;continue}
+    if(dn(c)||S.s[c]==="cu")continue;
+    if(!M[c].p.every(g=>[].concat(g).some(dn))||M[c].ch>hrs)continue;
+    const raw=O.d[c];if(!raw){if(/^[A-Z]{3}\d{4}$/.test(c))semOf.push(c);continue}
+    let ts=raw.map(turma).filter(t=>own.includes(t.cur)||t.stt!=="Reservada Curso");
+    const mine=ts.filter(t=>own.includes(t.cur));
+    if(SG.meu&&mine.length)ts=mine;
+    ts=ts.filter(t=>(!SG.noite||t.aulas.every(x=>x.i>=0&&x.i<10))&&(!SG.sab||t.aulas.every(x=>x.d!==7)));
+    if(!ts.length){semTu.push(c);continue}
+    ts.forEach(t=>t.out=own.length>0&&!own.includes(t.cur));
+    ts.sort((a,b)=>a.out-b.out||(b.v-b.o)-(a.v-a.o));
+    aptas.push({c,ts});
+  }
+  aptas.sort((a,b)=>M[a.c].f-M[b.c].f||getDesc(b.c).size-getDesc(a.c).size||a.c.localeCompare(b.c));
+  const busca=n=>{const res=[],seen=new Set();let steps=0;
+  (function go(i,esc,oc){
+    if(res.length>=8||++steps>150000)return;
+    if(esc.length===n){const k=esc.map(e=>e.c).sort().join();if(!seen.has(k)){seen.add(k);res.push(esc.slice())}return}
+    if(aptas.length-i<n-esc.length)return;
+    const a=aptas[i];
+    for(const t of a.ts){
+      if(t.sl.some(s=>oc.has(s)))continue;
+      t.sl.forEach(s=>oc.add(s));esc.push({c:a.c,t});
+      go(i+1,esc,oc);
+      esc.pop();t.sl.forEach(s=>oc.delete(s));
+    }
+    go(i+1,esc,oc);
+  })(0,[],new Set());return res};
+  // Se não couber a quantidade pedida sem choque, mostra o máximo que couber
+  let n=Math.min(SG.n,aptas.length),res=[];
+  for(;n>0;n--){res=busca(n);if(res.length)break}
+  return{res,aptas,semOf,semTu,optPend,n}
+}
+function draw(){
+  if(SG.err){elR.innerHTML=`<p class="sgmsg">Não foi possível carregar as turmas agora. Confira a internet e recarregue a página.</p>`;return}
+  if(!SG.O){elR.innerHTML=`<p class="sgmsg">Carregando as turmas…</p>`;return}
+  const r=SG.res=calc();if(SG.op>=r.res.length)SG.op=0;
+  const avisos=[];
+  if(r.semOf.length)avisos.push(`Liberadas, mas sem turma em ${semTxt(SG.O.sem)}: ${r.semOf.map(c=>`${escH(M[c].n)} (${c})`).join(", ")}.`);
+  if(r.semTu.length)avisos.push(`Sem turma que passe nas opções escolhidas: ${r.semTu.map(c=>`${escH(M[c].n)} (${c})`).join(", ")}.`);
+  if(r.optPend)avisos.push("Optativas e disciplinas de escolha ainda não entram na sugestão. Veja as turmas delas no MatrUFSC.");
+  const avs=avisos.length?`<ul class="sgw">${avisos.map(a=>`<li>${a}</li>`).join("")}</ul>`:"";
+  if(!r.aptas.length){elR.innerHTML=`<p class="sgmsg">${D.some(([c])=>st(c)==="ap")?"Nenhuma disciplina obrigatória liberada tem turma neste semestre.":"Nenhuma disciplina disponível. Confira as marcações no mapa."}</p>${avs}`;return}
+  if(!r.res.length){elR.innerHTML=`<p class="sgmsg">Não encontrei turmas sem choque de horário. Tente desmarcar alguma opção.</p>${avs}`;return}
+  const op=r.res[SG.op],cor={};op.forEach((e,i)=>cor[e.c]=COR[i%COR.length]);
+  const all=op.flatMap(e=>e.t.aulas.map(a=>({...a,c:e.c,t:e.t})));
+  const dias=all.some(a=>a.d===7)?[2,3,4,5,6,7]:[2,3,4,5,6];
+  const temNoite=all.some(a=>a.i>=10),temTarde=all.some(a=>a.i>=5),ns=temNoite?14:temTarde?10:5;
+  const row=i=>i+2+(i>=5?1:0)+(i>=10?1:0);
+  let g=`<div class="sgg" style="--dias:${dias.length}" role="img" aria-label="Grade semanal da opção ${SG.op+1}"><div class="h"></div>${dias.map(d=>`<div class="h">${DIA[d]}</div>`).join("")}`;
+  for(let i=0;i<ns;i++){
+    if(i===5||i===10)g+=`<div class="gap" style="grid-row:${row(i)-1}"></div>`;
+    g+=`<div class="t" style="grid-row:${row(i)};grid-column:1">${hm(SLOT[i])}</div>`+dias.map((d,j)=>`<div class="c0" style="grid-row:${row(i)};grid-column:${j+2}"></div>`).join("");
+  }
+  for(const a of all){const j=dias.indexOf(a.d);if(a.i<0||j<0)continue;const e=Math.min(a.i+a.n-1,ns-1);
+    const sala=/ALOCAR/.test(a.sala)?"sala a definir":a.sala.split("-").pop();
+    g+=`<div class="sgb" style="--k:${cor[a.c]};grid-row:${row(a.i)}/${row(e)+1};grid-column:${j+2}" title="${escH(M[a.c].n)}"><b>${a.c}</b><span>${a.t.id}</span><span>${escH(sala)}</span></div>`}
+  g+=`</div>`;
+  const li=op.map(e=>{const t=e.t,vg=t.v-t.o;
+    const hs=t.aulas.length?t.aulas.map(a=>`${DIA[a.d]} ${hm(a.t)}–${a.i<0?"":fimDe(a.i,a.n)} <span>${escH(/ALOCAR/.test(a.sala)?"sala a definir":a.sala)}</span>`).join("<br>"):"<span>Sem horário fixo</span>";
+    return`<li style="--k:${cor[e.c]}"><span class="k"></span><div><b>${escH(M[e.c].n)}</b><span class="m">${e.c} · ${M[e.c].f}ª fase · turma ${t.id}${t.prof.length?" · "+escH(t.prof.join(", ")):""}</span><div class="hs">${hs}</div></div>
+      <div class="tg">${t.out?'<span class="tag out">Turma de outro curso</span>':""}${vg>0?`<span class="tag av">${vg} vaga${vg>1?"s":""}</span>`:'<span class="tag rp">Lotada</span>'}</div></li>`}).join("");
+  const pedidas=SG.n>r.aptas.length&&r.n===r.aptas.length?`<p class="sub" style="margin:0 0 10px">Você pediu ${SG.n}, mas só ${r.aptas.length} disciplina${r.aptas.length>1?"s estão liberadas":" está liberada"} e com turma.</p>`:r.n<SG.n?`<p class="sub" style="margin:0 0 10px">Você pediu ${SG.n}, mas com essas opções só cabem ${r.n} disciplina${r.n>1?"s":""} sem choque de horário.</p>`:"";
+  elR.innerHTML=`<div class="sgtop"><div><h3>Opção ${SG.op+1} de ${r.res.length}</h3><p class="sub">Primeiro as disciplinas de fases anteriores e as que liberam mais coisas.</p></div>
+    <div class="sgnav"><button type="button" data-sgv="-1" ${SG.op?"":"disabled"} aria-label="Opção anterior">‹ Anterior</button><button type="button" data-sgv="1" ${SG.op<r.res.length-1?"":"disabled"} aria-label="Próxima opção">Próxima ›</button></div></div>
+    ${pedidas}${g}<ul class="sgl">${li}</ul>${avs}`;
+}
+let tq=0;const redraw=()=>{cancelAnimationFrame(tq);tq=requestAnimationFrame(draw)};
+elN.addEventListener("click",e=>{const b=e.target.closest("[data-sgn]");if(!b)return;SG.n=+b.dataset.sgn;SG.op=0;saveSG();paintCtl();draw()});
+elO.addEventListener("click",e=>{const b=e.target.closest("[data-sgo]");if(!b)return;SG[b.dataset.sgo]=!SG[b.dataset.sgo];SG.op=0;saveSG();paintCtl();draw()});
+elR.addEventListener("click",e=>{const b=e.target.closest("[data-sgv]");if(!b)return;SG.op=Math.max(0,SG.op+ +b.dataset.sgv);draw()});
+let lastK=K;new MutationObserver(()=>{if(K!==lastK){lastK=K;SG.op=0}redraw()}).observe($("stats"),{childList:true});
+fetch("oferta/turmas.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(O=>{SG.O=O;
+  $("sgttl").textContent=`Sugestão de grade para ${semTxt(O.sem)}`;
+  $("sgfonte").textContent=`Turmas de ${semTxt(O.sem)} (campus ${O.campus}) do Cadastro de Turmas do CAGR, atualizadas em ${O.extraido.split(" ")[0]}. Vagas e horários podem mudar até a matrícula: confira sempre no CAGR.`;
+  draw()}).catch(()=>{SG.err=true;draw()});
+}
 }
 </script>
 <script>

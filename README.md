@@ -103,3 +103,4 @@ As equivalências com códigos de currículos antigos não são consideradas. Os
 - `sitemap.xml`, `robots.txt`, URL canônica, Open Graph/Twitter com `og-image.png` e dados estruturados `WebSite`, `WebApplication` e `FAQPage` na página principal
 - Política de Privacidade (`privacidade.html`) e Termos de Uso (`termos.html`), gerados por `python3 tools/gerar_legal.py`
 - Para atualizar depois de mudar cursos no `index.html`: `python3 tools/gerar_paginas.py` (precisa do Node.js)
+- Sugestão de grade (seção "Próximo passo"): usa a oferta de turmas guardada em `oferta/turmas.json`. Para atualizar quando sair um semestre novo ou mudarem as vagas: `python3 tools/baixar_oferta.py` (precisa do Node.js). A fonte padrão é a cópia em JSON do MatrUFSC; se ela sair do ar, use `python3 tools/baixar_oferta.py --fonte cagr --semestre 20271`, que lê direto o Cadastro de Turmas do CAGR
