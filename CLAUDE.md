@@ -124,7 +124,7 @@ Para testes manuais:
 - Git: trabalhar no branch da sessão e abrir PR para o `main`. Force push foi bloqueado pelas regras da sessão.
   Se o PR anterior já foi mergeado, abra um PR novo do mesmo branch: ele mostra só os commits que faltam.
 
-## Onde paramos (08/12/2026, fim do dia)
+## Onde paramos (09/12/2026)
 
 - **No ar:** sugestão de grade com a oferta real de 2027/1 (PRs #21 e #22) e as correções da bateria de testes (PR #23, mergeado):
   Geologia sem a DGL7180 duplicada, curso salvo inválido, progresso salvo adulterado (self-XSS), escolhas da sugestão, app offline.
@@ -133,12 +133,18 @@ Para testes manuais:
   proteção contra iframe que funciona até com sandbox e CSP sem `'unsafe-inline'` (hashes por `tools/csp.py`).
   Testes: 61 ok, 0 falhas, 2 avisos. Cache do app offline subiu para `grade-ufsc-v16`.
 - **PR #25 (mergeado):** bloqueio de cópia/seleção também nas páginas de curso, Termos e Privacidade (o mapa já tinha). Cache v17.
-- **Letras Italiano – Bacharelado e Licenciatura (currículo 20191, PR aberto):** chaves `letras-italiano-bac`/`-lic`, cursos 473/474 (+472) no CAGR.
+- **Letras Italiano – Bacharelado e Licenciatura (currículo 20191, PR #26 mergeado em 09/12/2026, deploy ok):** chaves `letras-italiano-bac`/`-lic`, cursos 473/474 (+472) no CAGR.
   Os PDFs misturam a versão antiga e a nova (Portaria 146/2026/PROGRAD, vale a partir de 2027/1). O site usa só a nova:
   LLE858x no lugar de LLE859x, LLE853x no lugar de LLE852x, LLE8505–8508 no lugar de LLE8595/8596/8517.
   Pré-requisitos do PDF que ainda citam códigos antigos foram trocados pelos equivalentes novos (cada troca tem um aviso em `notes`).
   TCC do Bacharelado (LLE8562) com 144 h/a (o PDF lista 72, mas o resumo conta 144); Licenciatura sem a vaga de optativa de 36 h/a (regra de 2027/1).
   Oferta atualizada (08/12/26 17:58). Cache v18. Testes: 62 ok, 2 avisos.
+- **Convite para instalar o app (PR aberto):** cartão `#inst` no rodapé da tela, 2,5 s depois de abrir o site pelo navegador, a cada visita.
+  Android/Chrome/Edge: usa o evento `beforeinstallprompt` (botão "Instalar" abre o pedido do navegador).
+  iPhone/iPad: não existe esse evento, então mostra a instrução "Compartilhar → Adicionar à Tela de Início".
+  Não aparece no app instalado (`display-mode: standalone`), nem em navegadores sem suporte (Firefox, Safari no Mac).
+  Some enquanto o painel da disciplina, a barra de marcação ou o seletor de curso estão abertos. Nada é salvo: o × vale só para aquela visita.
+  Script separado antes do registro do service worker. Cache v19.
 - **Divulgação:** duas artes (feed e story) feitas numa sessão anterior; ficaram só na pasta temporária, não no repositório.
 - **Avisos que ficaram (decisão do dono):** trocar o `#curso` com o site aberto não troca o curso (efeito da proteção do botão voltar);
   pré-requisitos na mesma fase em fono (FON7307), geologia (MTM3101, DGL7519) e quimica-bac (QMC5511), conferir com o PDF.

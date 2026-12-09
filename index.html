@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-+jaE2BC95l7JI+mL6ZCod4A1lBrFeME5uvuNOx48+zA=' 'sha256-Bp02uSfle28cZZHJ/yc8QsYqp8wCyDZTEjltemNaAik=' 'sha256-TSrXtbjgqcBx7CDZO16Pscdxfu/VBrTIu4mByWh/qw8=' 'sha256-C0PMgd6pCwr9bvetG5RM61wboUqrtcBhal1skg/CJCY=' 'sha256-x0Av2Hz1ljfvuaVpB8P6SbGtU8o87S8G5IyILeMBWWU=' 'sha256-dbBbYXD4YCJh8vq4wS/8XUcQBfLqzIiaLvt+w8Ne2eM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://gradeufsc.goatcounter.com; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-+jaE2BC95l7JI+mL6ZCod4A1lBrFeME5uvuNOx48+zA=' 'sha256-Bp02uSfle28cZZHJ/yc8QsYqp8wCyDZTEjltemNaAik=' 'sha256-TSrXtbjgqcBx7CDZO16Pscdxfu/VBrTIu4mByWh/qw8=' 'sha256-C0PMgd6pCwr9bvetG5RM61wboUqrtcBhal1skg/CJCY=' 'sha256-cUq/ikleq9/yOw3/ZjuHKGKva4I7hcXN+UzuvmugYxA=' 'sha256-x0Av2Hz1ljfvuaVpB8P6SbGtU8o87S8G5IyILeMBWWU=' 'sha256-dbBbYXD4YCJh8vq4wS/8XUcQBfLqzIiaLvt+w8Ne2eM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://gradeufsc.goatcounter.com; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="manifest" href="manifest.webmanifest?v=2">
 <link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="icon" href="logo-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="logo-apple.png">
@@ -284,6 +284,12 @@ body.painting .phnav{margin:0;padding:10px 2px}
 body.painting .hero,body.painting footer{visibility:hidden}
 
 /* ---------- Avisos (toast) ---------- */
+.inst{position:fixed;z-index:11;left:50%;bottom:max(12px,env(safe-area-inset-bottom));width:min(460px,calc(100% - 20px));transform:translate(-50%,170%);visibility:hidden;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 10px 12px 12px;border-radius:20px;background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line2);box-shadow:0 20px 50px -10px #000d;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s .35s}
+.inst.on{transform:translate(-50%,0);visibility:visible;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.inst img{width:44px;height:44px;border-radius:12px}.inst b{display:block;font-size:14.5px}.inst p{margin:2px 0 0;font-size:13px;line-height:1.35;color:var(--mute)}
+.inst .ib{display:flex;align-items:center;gap:2px}.inst #instok{border:0;border-radius:99px;padding:9px 16px;background:var(--av);color:#fff;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.inst #instx{border:0;background:none;color:var(--mute);font-size:22px;line-height:1;cursor:pointer;padding:6px 8px}
+.inst svg{vertical-align:-3px}
 .toast{position:fixed;z-index:30;left:50%;top:16px;width:min(520px,calc(100% - 20px));transform:translate(-50%,-160%);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 12px 12px 14px;border-radius:18px;background:var(--panel);border:1px solid var(--line2);box-shadow:0 20px 50px -10px #000d;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .toast.on{transform:translate(-50%,0)}
 .toast .ico{width:34px;height:34px;border-radius:11px}
@@ -676,6 +682,7 @@ img{-webkit-user-drag:none}
   <div class="mact" role="radiogroup" aria-label="Status para aplicar"><button data-b="ap" type="button" role="radio"><i></i>Aprovada</button><button data-b="va" type="button" role="radio"><i></i>Validada</button><button data-b="cu" type="button" role="radio"><i></i>Cursando</button><button data-b="rp" type="button" role="radio"><i></i>Reprovada</button><button data-b="" type="button" role="radio"><i></i>Limpar</button></div>
 </div>
 <div class="pfocus" id="pfocus" aria-hidden="true"></div>
+<div class="inst" id="inst" role="dialog" aria-label="Instalar o app"><img src="logo-192.png" alt="" width="44" height="44"><div><b>Instale o app Grade UFSC</b><p id="instp">Abra direto da tela inicial, sem precisar entrar pelo site.</p></div><div class="ib"><button type="button" id="instok">Instalar</button><button type="button" id="instx" aria-label="Agora não">×</button></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"><span class="ico" id="tico" aria-hidden="true"></span><div><b id="tt"></b><p id="tp"></p></div><button type="button" id="tx" aria-label="Fechar aviso">×</button></div>
 <script>
 {
@@ -1150,6 +1157,26 @@ btn.onclick=()=>{const t=dark()?"light":"dark";root.dataset.theme=t;try{localSto
 mq.addEventListener("change",()=>{if(!root.dataset.theme)paint()});
 paint();
 }
+</script>
+<script>
+// Convite para instalar o app (PWA): aparece a cada visita pelo navegador; some no app instalado.
+(()=>{const box=document.getElementById("inst");if(!box)return;
+const app=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;if(app)return;
+const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const ok=document.getElementById("instok"),p=document.getElementById("instp");let ev=null,fechado=false;
+const ocupado=()=>["sheet","mbar","cdlg"].some(i=>{const e=document.getElementById(i);return e&&e.classList.contains("on")});
+let pode=false;const mostra=()=>{if(pode&&!fechado&&!ocupado()&&!box.classList.contains("on"))box.classList.add("on")};
+const esconde=()=>{if(box.classList.contains("on"))box.classList.remove("on")};
+const fecha=()=>{fechado=true;esconde()};
+const mo=new MutationObserver(()=>{if(ocupado())esconde();else mostra()});["sheet","mbar","cdlg"].forEach(i=>{const e=document.getElementById(i);if(e)mo.observe(e,{attributes:true,attributeFilter:["class"]})});
+document.getElementById("instx").addEventListener("click",fecha);
+addEventListener("appinstalled",fecha);
+if(ios){
+  p.innerHTML='Toque em <b style="display:inline">Compartilhar</b> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg> e em <b style="display:inline">Adicionar à Tela de Início</b>.';
+  ok.textContent="Entendi";ok.addEventListener("click",fecha);pode=true;setTimeout(mostra,2500);return}
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;pode=true;setTimeout(mostra,2500)});
+ok.addEventListener("click",async()=>{if(!ev)return fecha();ev.prompt();try{await ev.userChoice}catch(e){}ev=null;fecha()});
+})();
 </script>
 <script>if("serviceWorker"in navigator&&isSecureContext)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 <script>(function(){if(location.hostname!=="ufscgradeinterativo.github.io"||navigator.webdriver)return;var f=function(){var l=location,p=l.pathname;if(/\/(index\.html)?$/.test(p)&&l.hash)p+=l.hash;new Image().src="https://gradeufsc.goatcounter.com/count?p="+encodeURIComponent(p)+"&t="+encodeURIComponent(document.title)+"&r="+encodeURIComponent(document.referrer)+"&s="+screen.width+","+screen.height+","+(window.devicePixelRatio||1)+"&rnd="+Math.random().toString(36).slice(2)};document.readyState==="complete"?setTimeout(f,800):addEventListener("load",function(){setTimeout(f,800)})})();</script>
