@@ -139,12 +139,15 @@ Para testes manuais:
   Pré-requisitos do PDF que ainda citam códigos antigos foram trocados pelos equivalentes novos (cada troca tem um aviso em `notes`).
   TCC do Bacharelado (LLE8562) com 144 h/a (o PDF lista 72, mas o resumo conta 144); Licenciatura sem a vaga de optativa de 36 h/a (regra de 2027/1).
   Oferta atualizada (08/12/26 17:58). Cache v18. Testes: 62 ok, 2 avisos.
-- **Convite para instalar o app (PR aberto):** cartão `#inst` no rodapé da tela, 2,5 s depois de abrir o site pelo navegador, a cada visita.
+- **Convite para instalar o app (PR #27, mergeado em 09/12/2026, deploy ok):** cartão `#inst` no rodapé da tela, 2,5 s depois de abrir o site pelo navegador, a cada visita.
   Android/Chrome/Edge: usa o evento `beforeinstallprompt` (botão "Instalar" abre o pedido do navegador).
   iPhone/iPad: não existe esse evento, então mostra a instrução "Compartilhar → Adicionar à Tela de Início".
   Não aparece no app instalado (`display-mode: standalone`), nem em navegadores sem suporte (Firefox, Safari no Mac).
   Some enquanto o painel da disciplina, a barra de marcação ou o seletor de curso estão abertos. Nada é salvo: o × vale só para aquela visita.
-  Script separado antes do registro do service worker. Cache v19.
+  Script separado antes do registro do service worker. Cache v19 (v20 com a seção Compartilhe).
+- **Seção "Compartilhe" (PR #28; ficou fora do #27, que foi mergeado antes do envio):** `#compartilhe`, antes do Contato. Mostra o link `ufscgradeinterativo.github.io`,
+  um cartão "Enviar pelo WhatsApp" (`wa.me/?text=` com mensagem pronta e o link) e um botão `#shbt`:
+  no celular abre o menu de compartilhar do sistema (`navigator.share`); no computador copia o link (`navigator.clipboard`).
 - **Divulgação:** duas artes (feed e story) feitas numa sessão anterior; ficaram só na pasta temporária, não no repositório.
 - **Avisos que ficaram (decisão do dono):** trocar o `#curso` com o site aberto não troca o curso (efeito da proteção do botão voltar);
   pré-requisitos na mesma fase em fono (FON7307), geologia (MTM3101, DGL7519) e quimica-bac (QMC5511), conferir com o PDF.
