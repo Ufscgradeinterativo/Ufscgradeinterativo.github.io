@@ -47,7 +47,7 @@ CURSOS = {
     "sociais-bac": [310], "sociais-bac-not": [320], "sociais-lic": [310], "sociais-lic-not": [320],
     "computacao": [208], "design": [454], "design-produto": [452], "direito": [303], "direito-noturno": [5],
     "ef-bac": [444], "ef-lic": [404], "educacao-campo": [334], "enfermagem": [101],
-    "civil": [201], "eletronica": [235], "ee": [202], "mecanica": [203], "eq": [216], "sanitaria": [211],
+    "civil": [201], "eletronica": [235], "ee": [202], "mecanica": [203], "mecanica-2025": [203], "eq": [216], "sanitaria": [211],
     "alimentos": [215], "aquicultura": [234], "controle": [220], "materiais": [236],
     "producao": [237, 212, 213, 214], "farmacia": [102],
     "filosofia-bac": [323, 329], "filosofia-lic": [307, 328], "fono": [109],

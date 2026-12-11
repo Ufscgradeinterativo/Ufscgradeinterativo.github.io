@@ -8,7 +8,7 @@ Antes de mudar o site publicado, ele quer ver uma prévia (imagem, página de te
 
 ## O que é
 
-**Grade UFSC** (https://ufscgradeinterativo.github.io): mapa interativo dos currículos de 90 cursos de graduação da UFSC,
+**Grade UFSC** (https://ufscgradeinterativo.github.io): mapa interativo dos currículos de 91 cursos de graduação da UFSC,
 com pré-requisitos, progresso do aluno e sugestão de grade de horários para o próximo semestre.
 Site estático no GitHub Pages: o que entra no `main` vai para o ar em 1–2 minutos (workflow "pages build and deployment").
 Este arquivo, o README e tudo no repositório ficam públicos no site.
@@ -152,6 +152,10 @@ Para testes manuais:
   O script tira turmas bloqueadas, então aluno sem nada marcado fica sem sugestão em 8 cursos (antropologia, medicina, odontologia, letras-*-bac).
   Nesse caso o site agora explica que as turmas da 1ª fase são dos calouros, e o aviso separa as disciplinas da 1ª fase sem turma. Cache v21.
   Outras mudanças da oferta: vagas menores em MTM3120/3121/3131, 8 turmas com horário novo (DAS5102, DAS5307, EEL7061, HST8427, HST8457). Testes: 63 ok, 2 avisos.
+- **Engenharia Mecânica currículo 2025.1 (PR #30):** chave `mecanica-2025`, slug `mecanica-20251`, key `mecanica-ufsc-20251`, curso 203 no CAGR.
+  O currículo antigo continua (`mecanica`, agora com nome "Engenharia Mecânica (currículo 2006.1)"); o aluno escolhe o dele na lista.
+  A página de SEO do antigo mantém o endereço `cursos/engenharia-mecanica.html` (mapa `fixa` em `tools/gerar_paginas.py`).
+  Optativas: vaga `POOL1` de 288 h/a; extensão: vaga `EXT` de 432 h/a (EMC7000) + EMC5500 (36 h/a). Total 4608 h/a confere com o PDF. Cache v22.
 - **Divulgação:** artes (2 stories com prints reais do site e 1 quadrada para WhatsApp) refeitas em 10/12/2026; ficaram só na pasta temporária, não no repositório.
 - **Avisos que ficaram (decisão do dono):** trocar o `#curso` com o site aberto não troca o curso (efeito da proteção do botão voltar);
   pré-requisitos na mesma fase em fono (FON7307), geologia (MTM3101, DGL7519) e quimica-bac (QMC5511), conferir com o PDF.

@@ -104,7 +104,9 @@ def head(title, desc, url, extra=""):
 def main():
     C = dados()
     keys = sorted(C, key=lambda k: unicodedata.normalize("NFD", C[k]["nome"]).lower())
-    pag = {k: slugify(C[k]["nome"]) + ".html" for k in keys}
+    # Páginas que mantêm o endereço antigo quando o nome do curso muda (links já publicados e indexados)
+    fixa = {"mecanica": "engenharia-mecanica.html"}
+    pag = {k: fixa.get(k) or slugify(C[k]["nome"]) + ".html" for k in keys}
     assert len(set(pag.values())) == len(pag), "slugs repetidos"
     os.makedirs(os.path.join(RAIZ, "cursos"), exist_ok=True)
     lista = lambda atual=None: "<ul class=\"cursos\">" + "".join(
