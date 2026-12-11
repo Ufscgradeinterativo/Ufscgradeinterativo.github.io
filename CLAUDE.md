@@ -124,7 +124,7 @@ Para testes manuais:
 - Git: trabalhar no branch da sessão e abrir PR para o `main`. Force push foi bloqueado pelas regras da sessão.
   Se o PR anterior já foi mergeado, abra um PR novo do mesmo branch: ele mostra só os commits que faltam.
 
-## Onde paramos (09/12/2026)
+## Onde paramos (11/12/2026)
 
 - **No ar:** sugestão de grade com a oferta real de 2027/1 (PRs #21 e #22) e as correções da bateria de testes (PR #23, mergeado):
   Geologia sem a DGL7180 duplicada, curso salvo inválido, progresso salvo adulterado (self-XSS), escolhas da sugestão, app offline.
@@ -145,10 +145,14 @@ Para testes manuais:
   Não aparece no app instalado (`display-mode: standalone`), nem em navegadores sem suporte (Firefox, Safari no Mac).
   Some enquanto o painel da disciplina, a barra de marcação ou o seletor de curso estão abertos. Nada é salvo: o × vale só para aquela visita.
   Script separado antes do registro do service worker. Cache v19 (v20 com a seção Compartilhe).
-- **Seção "Compartilhe" (PR #28; ficou fora do #27, que foi mergeado antes do envio):** `#compartilhe`, antes do Contato. Mostra o link `ufscgradeinterativo.github.io`,
+- **Seção "Compartilhe" (PR #28, mergeado em 09/12/2026, deploy ok):** `#compartilhe`, antes do Contato. Mostra o link `ufscgradeinterativo.github.io`,
   um cartão "Enviar pelo WhatsApp" (`wa.me/?text=` com mensagem pronta e o link) e um botão `#shbt`:
   no celular abre o menu de compartilhar do sistema (`navigator.share`); no computador copia o link (`navigator.clipboard`).
-- **Divulgação:** duas artes (feed e story) feitas numa sessão anterior; ficaram só na pasta temporária, não no repositório.
+- **Oferta 2027/1 de 10/12/26 22:15 (PR #29):** o CAGR bloqueou as turmas da 1ª fase ("Bloqueada (inativa)", reservadas aos calouros, que entram já matriculados).
+  O script tira turmas bloqueadas, então aluno sem nada marcado fica sem sugestão em 8 cursos (antropologia, medicina, odontologia, letras-*-bac).
+  Nesse caso o site agora explica que as turmas da 1ª fase são dos calouros, e o aviso separa as disciplinas da 1ª fase sem turma. Cache v21.
+  Outras mudanças da oferta: vagas menores em MTM3120/3121/3131, 8 turmas com horário novo (DAS5102, DAS5307, EEL7061, HST8427, HST8457). Testes: 63 ok, 2 avisos.
+- **Divulgação:** artes (2 stories com prints reais do site e 1 quadrada para WhatsApp) refeitas em 10/12/2026; ficaram só na pasta temporária, não no repositório.
 - **Avisos que ficaram (decisão do dono):** trocar o `#curso` com o site aberto não troca o curso (efeito da proteção do botão voltar);
   pré-requisitos na mesma fase em fono (FON7307), geologia (MTM3101, DGL7519) e quimica-bac (QMC5511), conferir com o PDF.
 

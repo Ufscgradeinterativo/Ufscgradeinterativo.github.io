@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-+jaE2BC95l7JI+mL6ZCod4A1lBrFeME5uvuNOx48+zA=' 'sha256-Bp02uSfle28cZZHJ/yc8QsYqp8wCyDZTEjltemNaAik=' 'sha256-TSrXtbjgqcBx7CDZO16Pscdxfu/VBrTIu4mByWh/qw8=' 'sha256-C0PMgd6pCwr9bvetG5RM61wboUqrtcBhal1skg/CJCY=' 'sha256-CVdqQ9mItvH8xjkOk7qXpORbebR1868AJ7yMVqCo/cA=' 'sha256-cUq/ikleq9/yOw3/ZjuHKGKva4I7hcXN+UzuvmugYxA=' 'sha256-x0Av2Hz1ljfvuaVpB8P6SbGtU8o87S8G5IyILeMBWWU=' 'sha256-dbBbYXD4YCJh8vq4wS/8XUcQBfLqzIiaLvt+w8Ne2eM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://gradeufsc.goatcounter.com; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-+jaE2BC95l7JI+mL6ZCod4A1lBrFeME5uvuNOx48+zA=' 'sha256-Bp02uSfle28cZZHJ/yc8QsYqp8wCyDZTEjltemNaAik=' 'sha256-k435c142k18FhpiJtLOuZ/Hr7BoRkxOX+NLRPUZxoWQ=' 'sha256-C0PMgd6pCwr9bvetG5RM61wboUqrtcBhal1skg/CJCY=' 'sha256-CVdqQ9mItvH8xjkOk7qXpORbebR1868AJ7yMVqCo/cA=' 'sha256-cUq/ikleq9/yOw3/ZjuHKGKva4I7hcXN+UzuvmugYxA=' 'sha256-x0Av2Hz1ljfvuaVpB8P6SbGtU8o87S8G5IyILeMBWWU=' 'sha256-dbBbYXD4YCJh8vq4wS/8XUcQBfLqzIiaLvt+w8Ne2eM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://gradeufsc.goatcounter.com; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="manifest" href="manifest.webmanifest?v=2">
 <link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="icon" href="logo-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="logo-apple.png">
@@ -1111,11 +1111,14 @@ function draw(){
   if(!SG.O){elR.innerHTML=`<p class="sgmsg">Carregando as turmas…</p>`;return}
   const r=SG.res=calc();if(SG.op>=r.res.length)SG.op=0;
   const avisos=[];
-  if(r.semOf.length)avisos.push(`Liberadas, mas sem turma em ${semTxt(SG.O.sem)}: ${r.semOf.map(c=>`${escH(M[c].n)} (${c})`).join(", ")}.`);
+  // Turmas da 1ª fase ficam bloqueadas para veteranos (reservadas aos calouros, que entram já matriculados)
+  const f1=r.semOf.filter(c=>M[c].f===1),fN=r.semOf.filter(c=>M[c].f!==1),lst=a=>a.map(c=>`${escH(M[c].n)} (${c})`).join(", ");
+  if(fN.length)avisos.push(`Liberadas, mas sem turma em ${semTxt(SG.O.sem)}: ${lst(fN)}.`);
+  if(f1.length)avisos.push(`Da 1ª fase, sem turma aberta para veteranos (são reservadas aos calouros): ${lst(f1)}.`);
   if(r.semTu.length)avisos.push(`Sem turma que passe nas opções escolhidas: ${r.semTu.map(c=>`${escH(M[c].n)} (${c})`).join(", ")}.`);
   if(r.optPend)avisos.push("Optativas e disciplinas de escolha ainda não entram na sugestão. Veja as turmas delas no MatrUFSC.");
   const avs=avisos.length?`<ul class="sgw">${avisos.map(a=>`<li>${a}</li>`).join("")}</ul>`:"";
-  if(!r.aptas.length){elR.innerHTML=`<p class="sgmsg">${D.some(([c])=>st(c)==="ap")?"Nenhuma disciplina obrigatória liberada tem turma neste semestre.":"Nenhuma disciplina disponível. Confira as marcações no mapa."}</p>${avs}`;return}
+  if(!r.aptas.length){elR.innerHTML=`<p class="sgmsg">${D.some(([c])=>st(c)==="ap")?"Nenhuma disciplina obrigatória liberada tem turma neste semestre.":(f1.length?"As turmas da 1ª fase são reservadas para os calouros, que já entram matriculados. Marque no mapa o que você já cursou para ver a sugestão.":"Nenhuma disciplina disponível. Confira as marcações no mapa.")}</p>${avs}`;return}
   if(!r.res.length){elR.innerHTML=`<p class="sgmsg">Não encontrei turmas nesse turno sem choque de horário. Tente outro turno ou desmarque alguma opção.</p>${avs}`;return}
   const op=r.res[SG.op],cor={};op.forEach((e,i)=>cor[e.c]=COR[i%COR.length]);
   const all=op.flatMap(e=>e.t.aulas.map(a=>({...a,c:e.c,t:e.t})));

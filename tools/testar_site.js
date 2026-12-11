@@ -136,7 +136,7 @@ async function testarCursos(b) {
   const G = "Cada curso abre e sugere grade (aluno novo)";
   const p = await novaPagina(b);
   await p.goto(BASE);
-  const falhas = [], semSug = [], lentos = [];
+  const falhas = [], semSug = [], lentos = [], calouro = [];
   for (const k of Object.keys(C)) {
     const c = C[k];
     p.__erros.length = 0;
@@ -146,12 +146,14 @@ async function testarCursos(b) {
     if (r.t !== c.nome) falhas.push(`${k}: título "${r.t}"`);
     if (r.n !== c.D.length) falhas.push(`${k}: ${r.n} de ${c.D.length} disciplinas no mapa`);
     if (p.__erros.length) falhas.push(`${k}: ${p.__erros.join(" | ")}`);
-    if (!r.g) semSug.push(`${k}: ${r.msg}`);
+    if (!r.g) (/reservadas para os calouros/.test(r.msg || "") ? calouro : semSug).push(k === undefined ? r.msg : `${k}: ${r.msg}`);
     const t0 = Date.now(); await p.click('[data-sgn="8"]'); const dt = Date.now() - t0; if (dt > 1500) lentos.push(`${k}: ${dt} ms`);
     await p.click('[data-sgn="5"]');
   }
   add(G, `${Object.keys(C).length} cursos: título, mapa completo e sem erros no console`, !falhas.length, falhas.join("; "));
   add(G, "Aluno novo recebe uma grade sugerida em todos os cursos", !semSug.length, semSug.join("; "), semSug.length ? "aviso" : "ok");
+  // Sem nada marcado, só a 1ª fase está liberada; as turmas dela são reservadas aos calouros
+  if (calouro.length) add(G, `${calouro.length} curso(s) só com 1ª fase liberada mostram o aviso de turmas de calouros`, true, calouro.map(x => x.split(":")[0]).join(", "), "ok");
   add(G, "Sugestão com 8 disciplinas responde em menos de 1,5 s", !lentos.length, lentos.join("; "), lentos.length ? "aviso" : "ok");
   await p.context().close();
 }
