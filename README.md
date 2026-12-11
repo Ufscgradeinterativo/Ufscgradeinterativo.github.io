@@ -14,7 +14,7 @@ Mapa interativo das disciplinas de cada fase dos cursos de graduação da UFSC, 
 - Engenharia de Produção — currículo 20231
 - Engenharia Elétrica — currículo 20051
 - Engenharia Eletrônica — currículo 20092 (em transição: o PDF lista disciplinas antigas e novas juntas)
-- Engenharia Mecânica — currículo 20061
+- Engenharia Mecânica — currículos 20061 e 20251
 - Engenharia Química — currículo 19911
 - Engenharia Sanitária e Ambiental — currículo 20151
 
@@ -107,7 +107,7 @@ As equivalências com códigos de currículos antigos não são consideradas. Os
 
 ## Testes
 
-`node tools/testar_site.js` testa dados dos currículos, oferta de turmas, os 90 cursos no navegador, as regras da sugestão de grade (sem choque de horário, pré-requisitos, turno, turmas do curso), interações, celular, segurança e o app offline. Precisa do Node.js e do Playwright, com o site servido em `http://127.0.0.1:8765/` (`python3 -m http.server 8765 --bind 127.0.0.1`). Gera `relatorio-testes.html` com o resultado.
+`node tools/testar_site.js` testa dados dos currículos, oferta de turmas, os 91 cursos no navegador, as regras da sugestão de grade (sem choque de horário, pré-requisitos, turno, turmas do curso), interações, celular, segurança e o app offline. Precisa do Node.js e do Playwright, com o site servido em `http://127.0.0.1:8765/` (`python3 -m http.server 8765 --bind 127.0.0.1`). Gera `relatorio-testes.html` com o resultado.
 
 Depois de editar qualquer `<script>` embutido numa página, rode `python3 tools/csp.py`: a política de segurança (CSP) só deixa rodar scripts cujo hash está listado.
 

@@ -103,8 +103,13 @@ def head(title, desc, url, extra=""):
 
 def main():
     C = dados()
+    # Curso com mais de um currículo em vigor: no site é um item só; nas páginas de SEO, uma por currículo
+    for c in C.values():
+        if c.get("rot"): c["nome"] += f" (currículo {c['rot']})"
     keys = sorted(C, key=lambda k: unicodedata.normalize("NFD", C[k]["nome"]).lower())
-    pag = {k: slugify(C[k]["nome"]) + ".html" for k in keys}
+    # Páginas que mantêm o endereço antigo quando o nome do curso muda (links já publicados e indexados)
+    fixa = {"mecanica": "engenharia-mecanica.html", "mecanica-2025": "engenharia-mecanica-curriculo-2025-1.html"}
+    pag = {k: fixa.get(k) or slugify(C[k]["nome"]) + ".html" for k in keys}
     assert len(set(pag.values())) == len(pag), "slugs repetidos"
     os.makedirs(os.path.join(RAIZ, "cursos"), exist_ok=True)
     lista = lambda atual=None: "<ul class=\"cursos\">" + "".join(
