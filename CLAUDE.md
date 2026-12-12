@@ -124,7 +124,7 @@ Para testes manuais:
 - Git: trabalhar no branch da sessão e abrir PR para o `main`. Force push foi bloqueado pelas regras da sessão.
   Se o PR anterior já foi mergeado, abra um PR novo do mesmo branch: ele mostra só os commits que faltam.
 
-## Onde paramos (11/12/2026)
+## Onde paramos (12/12/2026)
 
 - **No ar:** sugestão de grade com a oferta real de 2027/1 (PRs #21 e #22) e as correções da bateria de testes (PR #23, mergeado):
   Geologia sem a DGL7180 duplicada, curso salvo inválido, progresso salvo adulterado (self-XSS), escolhas da sugestão, app offline.
@@ -158,6 +158,10 @@ Para testes manuais:
   A lista abre o último currículo escolhido (`grade-cur-<grupo>` no localStorage) ou o mais novo. Serve para outros cursos: basta usar `grupo`/`rot`.
   Nas páginas de SEO cada currículo tem a sua (nome + "(currículo X)"); o antigo mantém `cursos/engenharia-mecanica.html` (mapa `fixa` em `tools/gerar_paginas.py`).
   Optativas: vaga `POOL1` de 288 h/a; extensão: vaga `EXT` de 432 h/a (EMC7000) + EMC5500 (36 h/a). Total 4608 h/a confere com o PDF. Cache v23.
+- **Aviso "Em breve: avaliação de professores" (PR #31):** cartão `#anu` abaixo do nome do curso, em toda visita (site e app). O × fecha só naquela visita (nada salvo).
+  Botão `#anubt`: no celular abre o compartilhar do sistema (`navigator.share`), no computador copia o link. Cache v24.
+  A avaliação ainda não existe: o dono decidiu esperar (risco legal de notas com nome de professor; ver conversa de 11–12/12/2026).
+  Se for fazer: sem comentários escritos, sem ranking de "melhores/piores", média só com 5+ avaliações, Forms com 1 resposta por conta, canal de remoção.
 - **Divulgação:** artes (2 stories com prints reais do site e 1 quadrada para WhatsApp) refeitas em 10/12/2026; ficaram só na pasta temporária, não no repositório.
 - **Avisos que ficaram (decisão do dono):** trocar o `#curso` com o site aberto não troca o curso (efeito da proteção do botão voltar);
   pré-requisitos na mesma fase em fono (FON7307), geologia (MTM3101, DGL7519) e quimica-bac (QMC5511), conferir com o PDF.
