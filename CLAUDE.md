@@ -162,6 +162,10 @@ Para testes manuais:
   Botão `#anubt`: no celular abre o compartilhar do sistema (`navigator.share`), no computador copia o link. Cache v24.
   A avaliação ainda não existe: o dono decidiu esperar (risco legal de notas com nome de professor; ver conversa de 11–12/12/2026).
   Se for fazer: sem comentários escritos, sem ranking de "melhores/piores", média só com 5+ avaliações, Forms com 1 resposta por conta, canal de remoção.
+- **Contagem "Abriu pelo app" (PR #32):** no script do GoatCounter do `index.html`, quando o site abre como app instalado
+  (`display-mode: standalone` ou `navigator.standalone`), manda também um evento `app-aberto` ("Abriu pelo app").
+  No painel do GoatCounter, os visitantes únicos desse evento mostram quantas pessoas usam o app (inclui iPhone). Só conta a partir de 12/12/2026.
+  Privacidade atualizada (data 12/12/2026). Cache v25.
 - **Divulgação:** artes (2 stories com prints reais do site e 1 quadrada para WhatsApp) refeitas em 10/12/2026; ficaram só na pasta temporária, não no repositório.
 - **Avisos que ficaram (decisão do dono):** trocar o `#curso` com o site aberto não troca o curso (efeito da proteção do botão voltar);
   pré-requisitos na mesma fase em fono (FON7307), geologia (MTM3101, DGL7519) e quimica-bac (QMC5511), conferir com o PDF.

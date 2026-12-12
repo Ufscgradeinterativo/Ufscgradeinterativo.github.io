@@ -5,7 +5,7 @@ import rodape, csp
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://ufscgradeinterativo.github.io/"
 VIG = "27 de novembro de 2026"
-ATU = "8 de dezembro de 2026"
+ATU = "12 de dezembro de 2026"
 
 CSS = """:root{color-scheme:light dark;--bg:light-dark(#f6f7f9,#000);--panel:light-dark(#fff,#0c0d10);--soft:light-dark(#eceef2,#16171c);--ink:light-dark(#0d0e12,#f4f5f7);--txt:light-dark(#2b2f38,#c9ced8);--mute:light-dark(#5f6470,#8b8f99);--line:light-dark(#e1e4e9,#1d1f24);--line2:light-dark(#c4c9d2,#2f3138);--ufsc:light-dark(#0855a1,#3d8fe0);--av:light-dark(#2563eb,#4d8dff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -132,7 +132,7 @@ page("privacidade.html", "Política de Privacidade – Grade UFSC",
   ("terceiros","Serviços de terceiros",
    "<ul><li><b>Hospedagem (GitHub Pages):</b> ao acessar qualquer site, o servidor recebe dados técnicos da conexão (endereço IP, navegador, data e hora) para entregar as páginas e manter a segurança. Esse tratamento é feito pelo GitHub, conforme a política de privacidade dele.</li>"
    "<li><b>Fontes (Google Fonts):</b> a fonte do texto é carregada dos servidores do Google, que recebem seu IP e dados do navegador para entregar o arquivo.</li>"
-   "<li><b>Contagem de visitas (GoatCounter):</b> para saber quantas pessoas usam o site, cada página aberta é contada de forma anônima pelo GoatCounter, serviço sem cookies e sem anúncios. São registrados apenas a página, o site de origem do acesso, o tamanho da tela, o tipo de navegador e a região aproximada. O endereço IP não é armazenado e nenhum perfil individual é criado.</li>"
+   "<li><b>Contagem de visitas (GoatCounter):</b> para saber quantas pessoas usam o site, cada página aberta é contada de forma anônima pelo GoatCounter, serviço sem cookies e sem anúncios. São registrados apenas a página, o site de origem do acesso, o tamanho da tela, o tipo de navegador e a região aproximada. Quando o site é aberto pelo app instalado na tela do celular, é contado também um evento anônimo \"Abriu pelo app\", só para sabermos quantas pessoas usam o app. O endereço IP não é armazenado e nenhum perfil individual é criado.</li>"
    "<li><b>Links externos:</b> WhatsApp, Instagram e outros sites mencionados são serviços independentes, com suas próprias políticas. Não temos controle sobre eles.</li></ul>"),
   ("contato-voluntario","Quando você entra em contato",
    "<p>Se você nos procurar (por exemplo, para pedir um curso ou relatar um erro), receberemos apenas o que você mesmo enviar: nome, telefone ou usuário, mensagem e eventuais arquivos, como o PDF do currículo.</p><p>Usamos essas informações só para responder e melhorar o site, com base no seu consentimento e no legítimo interesse (art. 7º, I e IX, da LGPD). Não vendemos nem compartilhamos, e apagamos quando deixam de ser necessárias ou quando você pedir.</p>"),
