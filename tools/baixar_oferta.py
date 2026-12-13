@@ -6,6 +6,7 @@ Uso:
     python3 tools/baixar_oferta.py --semestre 20271
     python3 tools/baixar_oferta.py --fonte cagr --semestre 20271    # direto do CAGR (reserva)
     python3 tools/baixar_oferta.py --arquivo 20271-FLO.json         # arquivo do MatrUFSC já baixado
+    python3 tools/baixar_oferta.py --campus CBS                     # só um campus (padrão: todos os do site)
 
 Os dados são os do Cadastro de Turmas do CAGR. O MatrUFSC publica uma cópia em JSON
 (https://matrufsc.github.io/data/...), que é a fonte padrão por ser mais simples e estável.
@@ -33,7 +34,9 @@ import sys
 import urllib.request
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SAIDA = os.path.join(RAIZ, "oferta", "turmas.json")
+def saida(campus):
+    """Florianópolis fica em oferta/turmas.json; os outros campi em oferta/turmas-<CAMPUS>.json."""
+    return os.path.join(RAIZ, "oferta", "turmas.json" if campus == "FLO" else f"turmas-{campus}.json")
 MATRUFSC = "https://matrufsc.github.io/data/"
 
 # Curso do site -> códigos do curso no CAGR (o dono de cada turma).
@@ -66,6 +69,9 @@ CURSOS = {
     "museologia": [338], "nutricao": [9], "oceanografia": [333], "odontologia": [104], "pedagogia": [308],
     "quimica-tec": [227], "quimica-bac": [226, 3], "quimica-lic": [205], "ri": [340],
     "servico-social": [309], "servico-social-not": [339], "si-not": [238], "zootecnia": [502],
+    # Campus Curitibanos (oferta em oferta/turmas-CBS.json)
+    "agronomia-cbs": [555], "agronomia-cbs-2014": [555], "florestal": [553], "florestal-2014": [553],
+    "medicina-cbs": [556], "veterinaria": [552], "veterinaria-2012": [552],
 }
 FORA = {"Cancelada", "Bloqueada (inativa)"}
 
@@ -113,47 +119,58 @@ def de_cagr(semestre, campus):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--semestre", help="ex.: 20271; padrão: o mais novo publicado no MatrUFSC")
-    ap.add_argument("--campus", default="FLO")
+    ap.add_argument("--campus", help="FLO, CBS...; padrão: todos os campi que têm curso no site")
     ap.add_argument("--fonte", choices=["matrufsc", "cagr"], default="matrufsc")
     ap.add_argument("--arquivo", help="arquivo do MatrUFSC já baixado (<semestre>-<campus>.json)")
     a = ap.parse_args()
 
-    if a.arquivo:
-        dados = json.load(open(a.arquivo, encoding="utf-8"))
-        sem = a.semestre or re.search(r"(\d{5})", os.path.basename(a.arquivo)).group(1)
-        turmas, extraido = de_matrufsc(dados)
-        fonte = "matrufsc"
-    elif a.fonte == "cagr":
-        if not a.semestre:
-            sys.exit("Com --fonte cagr, informe --semestre (ex.: 20271).")
-        sem = a.semestre
-        turmas, extraido = de_cagr(sem, a.campus)
-        fonte = "cagr"
-    else:
-        sem = a.semestre or baixar_json(MATRUFSC + "index.json")["semesters"][0]
-        dados = baixar_json(f"{MATRUFSC}{sem[:4]}/{sem}-{a.campus}.json")
-        turmas, extraido = de_matrufsc(dados)
-        fonte = "matrufsc"
-
     C = curriculos()
-    usados = {d[0] for c in C.values() for d in c["D"]}
     falta = sorted(set(C) - set(CURSOS))
     if falta:
         print("Aviso: cursos do site sem código do CAGR em CURSOS:", ", ".join(falta), file=sys.stderr)
-
-    d = {}
-    for cod in sorted(usados & set(turmas)):
-        ts = [t for t in turmas[cod] if t[7] not in FORA]
-        if ts:
-            d[cod] = ts
-    res = {"sem": sem, "campus": a.campus.upper(), "extraido": extraido, "fonte": fonte,
-           "cursos": {k: v for k, v in CURSOS.items() if k in C}, "d": d}
-    os.makedirs(os.path.dirname(SAIDA), exist_ok=True)
-    with open(SAIDA, "w", encoding="utf-8") as f:
-        json.dump(res, f, ensure_ascii=False, separators=(",", ":"))
-    n = sum(len(v) for v in d.values())
-    print(f"OK: {sem} ({extraido}), {len(d)} disciplinas, {n} turmas -> {os.path.relpath(SAIDA, RAIZ)} "
-          f"({os.path.getsize(SAIDA) // 1024} KB)", file=sys.stderr)
+    campi = sorted({c.get("campus", "FLO") for c in C.values()})
+    if a.arquivo and not a.campus:
+        m = re.search(r"-([A-Z]{3})\.json$", os.path.basename(a.arquivo))
+        if not m:
+            sys.exit("Informe o campus do arquivo com --campus (ex.: --campus CBS).")
+        a.campus = m.group(1)
+    if a.campus:
+        campi = [a.campus.upper()]
+    sem = a.semestre
+    if not sem and not a.arquivo and a.fonte == "matrufsc":
+        sem = baixar_json(MATRUFSC + "index.json")["semesters"][0]
+    for campus in campi:
+        if a.arquivo:
+            dados = json.load(open(a.arquivo, encoding="utf-8"))
+            sem = a.semestre or re.search(r"(\d{5})", os.path.basename(a.arquivo)).group(1)
+            turmas, extraido = de_matrufsc(dados)
+            fonte = "matrufsc"
+        elif a.fonte == "cagr":
+            if not sem:
+                sys.exit("Com --fonte cagr, informe --semestre (ex.: 20271).")
+            turmas, extraido = de_cagr(sem, campus)
+            fonte = "cagr"
+        else:
+            dados = baixar_json(f"{MATRUFSC}{sem[:4]}/{sem}-{campus}.json")
+            turmas, extraido = de_matrufsc(dados)
+            fonte = "matrufsc"
+        cs = {k: c for k, c in C.items() if c.get("campus", "FLO") == campus}
+        # Disciplinas do mapa e, nos currículos antigos, as equivalentes novas (mapa "eq")
+        usados = {d[0] for c in cs.values() for d in c["D"]} | {v for c in cs.values() for v in c.get("eq", {}).values()}
+        d = {}
+        for cod in sorted(usados & set(turmas)):
+            ts = [t for t in turmas[cod] if t[7] not in FORA]
+            if ts:
+                d[cod] = ts
+        res = {"sem": sem, "campus": campus, "extraido": extraido, "fonte": fonte,
+               "cursos": {k: v for k, v in CURSOS.items() if k in cs}, "d": d}
+        out = saida(campus)
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        with open(out, "w", encoding="utf-8") as f:
+            json.dump(res, f, ensure_ascii=False, separators=(",", ":"))
+        n = sum(len(v) for v in d.values())
+        print(f"OK: {campus} {sem} ({extraido}), {len(d)} disciplinas, {n} turmas -> {os.path.relpath(out, RAIZ)} "
+              f"({os.path.getsize(out) // 1024} KB)", file=sys.stderr)
 
 
 if __name__ == "__main__":

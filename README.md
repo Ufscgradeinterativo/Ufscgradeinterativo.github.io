@@ -18,6 +18,13 @@ Mapa interativo das disciplinas de cada fase dos cursos de graduação da UFSC, 
 - Engenharia Química — currículo 19911
 - Engenharia Sanitária e Ambiental — currículo 20151
 
+### Campus Curitibanos
+
+- Agronomia — currículos 20141 e 20212
+- Engenharia Florestal — currículos 20141 e 20211
+- Medicina — currículo 20251
+- Medicina Veterinária — currículos 20122 e 20231
+
 ### Outros cursos
 - Administração (diurno) — currículo 20081
 - Administração (noturno) — currículo 20231
@@ -103,11 +110,11 @@ As equivalências com códigos de currículos antigos não são consideradas. Os
 - `sitemap.xml`, `robots.txt`, URL canônica, Open Graph/Twitter com `og-image.png` e dados estruturados `WebSite`, `WebApplication` e `FAQPage` na página principal
 - Política de Privacidade (`privacidade.html`) e Termos de Uso (`termos.html`), gerados por `python3 tools/gerar_legal.py`
 - Para atualizar depois de mudar cursos no `index.html`: `python3 tools/gerar_paginas.py` (precisa do Node.js)
-- Sugestão de grade (seção "Próximo passo"): usa a oferta de turmas guardada em `oferta/turmas.json`. Para atualizar quando sair um semestre novo ou mudarem as vagas: `python3 tools/baixar_oferta.py` (precisa do Node.js). A fonte padrão é a cópia em JSON do MatrUFSC; se ela sair do ar, use `python3 tools/baixar_oferta.py --fonte cagr --semestre 20271`, que lê direto o Cadastro de Turmas do CAGR
+- Sugestão de grade (seção "Próximo passo"): usa a oferta de turmas guardada em `oferta/turmas.json` (Florianópolis) e `oferta/turmas-CBS.json` (Curitibanos). Para atualizar quando sair um semestre novo ou mudarem as vagas: `python3 tools/baixar_oferta.py` (precisa do Node.js). A fonte padrão é a cópia em JSON do MatrUFSC; se ela sair do ar, use `python3 tools/baixar_oferta.py --fonte cagr --semestre 20271`, que lê direto o Cadastro de Turmas do CAGR
 
 ## Testes
 
-`node tools/testar_site.js` testa dados dos currículos, oferta de turmas, os 91 cursos no navegador, as regras da sugestão de grade (sem choque de horário, pré-requisitos, turno, turmas do curso), interações, celular, segurança e o app offline. Precisa do Node.js e do Playwright, com o site servido em `http://127.0.0.1:8765/` (`python3 -m http.server 8765 --bind 127.0.0.1`). Gera `relatorio-testes.html` com o resultado.
+`node tools/testar_site.js` testa dados dos currículos, oferta de turmas, os 98 currículos no navegador, as regras da sugestão de grade (sem choque de horário, pré-requisitos, turno, turmas do curso), interações, celular, segurança e o app offline. Precisa do Node.js e do Playwright, com o site servido em `http://127.0.0.1:8765/` (`python3 -m http.server 8765 --bind 127.0.0.1`). Gera `relatorio-testes.html` com o resultado.
 
 Depois de editar qualquer `<script>` embutido numa página, rode `python3 tools/csp.py`: a política de segurança (CSP) só deixa rodar scripts cujo hash está listado.
 
