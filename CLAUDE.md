@@ -179,6 +179,10 @@ Para testes manuais:
 - **Outros campi "em breve" (PR #34):** os botões de campus mostram os 5 campi (`CAMPI`); Joinville, Blumenau e Araranguá têm a etiqueta "em breve"
   (`campTem(c)` = campus tem algum curso). Ao escolher um deles, a lista mostra o cartão `.cbreve` (ilustração SVG + "Os cursos do Campus X estão chegando").
   Quando os cursos chegarem, basta incluir com `"campus":"JOI"` etc. que a etiqueta e o aviso somem sozinhos. Cache v27.
+- **Prioridades e lista da sugestão mais curtas (PR #35):** no celular, "Disciplinas que mais travam o curso" mostra 4 (antes 6; computador continua 6),
+  texto "CNS7112 · 1ª fase · 6 sem. até o fim" numa linha e etiqueta "Falta pré-req.". Na lista da sugestão: vagas ao lado do nome, sem "trava N disciplinas"
+  (já está nas Prioridades), horários na mesma linha separados por "·" e sala sem o prefixo do centro ("CBS-CC1104" → "CC1104"; a grade continua com a sala inteira).
+  O teste da sugestão lê os horários separados por quebra de linha ou " · ". Cache v28.
 - **Divulgação:** artes (2 stories com prints reais do site e 1 quadrada para WhatsApp) refeitas em 10/12/2026; ficaram só na pasta temporária, não no repositório.
 - **Avisos que ficaram (decisão do dono):** trocar o `#curso` com o site aberto não troca o curso (efeito da proteção do botão voltar);
   pré-requisitos na mesma fase em fono (FON7307), geologia (MTM3101, DGL7519) e quimica-bac (QMC5511), conferir com o PDF.

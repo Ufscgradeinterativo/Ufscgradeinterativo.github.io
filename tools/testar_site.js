@@ -212,7 +212,7 @@ async function testarSugestao(b) {
           const temPropria = (OF.d[ofc] || []).some(x => own.includes(x[6]) && turnoOk(x, turno));
           if (it.out && temPropria) erros.outro.push(`${tag}: ${cod} usou turma de outro curso tendo a própria`);
           if (!it.out && !own.includes(t[6])) erros.outro.push(`${tag}: ${cod} ${tid} é de outro curso sem aviso`);
-          const linhas = it.hs.split("\n").filter(l => /^(Seg|Ter|Qua|Qui|Sex|Sáb) /.test(l));
+          const linhas = it.hs.split(/\n| · /).filter(l => /^(Seg|Ter|Qua|Qui|Sex|Sáb) /.test(l));
           if (linhas.length !== t[4].length) erros.hora.push(`${tag}: ${cod} mostra ${linhas.length} de ${t[4].length} aulas`);
           for (const l of linhas) {
             const m = /^(\S+) (\d\d:\d\d)–(\d\d:\d\d)/.exec(l);
