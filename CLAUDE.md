@@ -173,7 +173,9 @@ Para testes manuais:
   usado pela sugestão. Lidos dos PDFs do CAGR com um leitor próprio (não está no repositório): quando o PDF lista a versão antiga e a nova da mesma
   disciplina, ficou a que tem turma em 2027/1. Medicina: trilha atual (Sequencial 288 h/a + Internato 1062 h/a; soma fecha com 8676).
   Ficaram de fora Agronomia 2012.2 e Florestal 2012.2 (prazo máximo de conclusão já passou). Somas diferentes do PDF (banner no curso):
-  agronomia-cbs +126 (3 disciplinas da 10ª fase), agronomia-cbs-2014 +54; veterinárias +18 (sem banner). Cache v26. Testes: 67 ok, 2 avisos.
+  agronomia-cbs +126 (3 disciplinas da 10ª fase), agronomia-cbs-2014 +54, veterinaria-2012 +72; veterinaria +18 (sem banner).
+  Revisão: listas "todas as disciplinas até a fase N" cortadas no PDF foram completadas (CNS7134, BSU7402, BSU7227); Vet 2012.2 lista
+  ABF7508, CBA7223, ABF7501 e BSU7172 em duas fases (ficou a primeira); Florestal 2014.1: ABF7105 na 3ª e CBA7209 na 6ª. Cache v26. Testes: 67 ok, 2 avisos.
 - **Divulgação:** artes (2 stories com prints reais do site e 1 quadrada para WhatsApp) refeitas em 10/12/2026; ficaram só na pasta temporária, não no repositório.
 - **Avisos que ficaram (decisão do dono):** trocar o `#curso` com o site aberto não troca o curso (efeito da proteção do botão voltar);
   pré-requisitos na mesma fase em fono (FON7307), geologia (MTM3101, DGL7519) e quimica-bac (QMC5511), conferir com o PDF.
