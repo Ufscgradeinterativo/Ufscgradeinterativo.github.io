@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-+jaE2BC95l7JI+mL6ZCod4A1lBrFeME5uvuNOx48+zA=' 'sha256-Bp02uSfle28cZZHJ/yc8QsYqp8wCyDZTEjltemNaAik=' 'sha256-jEVmjrRRuQcaZxgBsa/c5U/xa/1DqP9aG2DidE98/6Q=' 'sha256-C0PMgd6pCwr9bvetG5RM61wboUqrtcBhal1skg/CJCY=' 'sha256-F5uFxC3RIhm8KqbrngnvchB/VsU2iC7sSI4KfjaYfGY=' 'sha256-cUq/ikleq9/yOw3/ZjuHKGKva4I7hcXN+UzuvmugYxA=' 'sha256-x0Av2Hz1ljfvuaVpB8P6SbGtU8o87S8G5IyILeMBWWU=' 'sha256-ZBwV1DkNiMyPoBYs91YgiYDu96IbSyLRsvZw1LYHI3g='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://gradeufsc.goatcounter.com; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-+jaE2BC95l7JI+mL6ZCod4A1lBrFeME5uvuNOx48+zA=' 'sha256-Bp02uSfle28cZZHJ/yc8QsYqp8wCyDZTEjltemNaAik=' 'sha256-TRQ/SmrasLIxqswRXcKnLz2cnOLpW9qY353gQA8jnWQ=' 'sha256-C0PMgd6pCwr9bvetG5RM61wboUqrtcBhal1skg/CJCY=' 'sha256-F5uFxC3RIhm8KqbrngnvchB/VsU2iC7sSI4KfjaYfGY=' 'sha256-cUq/ikleq9/yOw3/ZjuHKGKva4I7hcXN+UzuvmugYxA=' 'sha256-x0Av2Hz1ljfvuaVpB8P6SbGtU8o87S8G5IyILeMBWWU=' 'sha256-ZBwV1DkNiMyPoBYs91YgiYDu96IbSyLRsvZw1LYHI3g='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://gradeufsc.goatcounter.com; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="manifest" href="manifest.webmanifest?v=2">
 <link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="icon" href="logo-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="logo-apple.png">
@@ -322,7 +322,6 @@ body.painting .hero,body.painting footer{visibility:hidden}
 .rank .sub{grid-column:1/-1}
 @media(max-width:760px){.rank{grid-template-columns:1fr}}
 .rank:not(.all) .rk:nth-child(n+7){display:none}
-@media(max-width:760px){.rank:not(.all) .rk:nth-child(n+5){display:none}.rk{padding:6px 9px 6px 6px;min-height:0}.rk p{margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 .rk{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 12px;align-items:center;text-align:left;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:7px 10px 7px 7px;cursor:pointer;min-height:50px;transition:border-color .2s,background .2s}
 .rk:hover{border-color:var(--line2);background:var(--soft)}
 .rk:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
@@ -591,17 +590,15 @@ img{-webkit-user-drag:none}
 .sgb{margin:2px;border-radius:9px;padding:5px 7px;color:#fff;background:var(--k);line-height:1.25;overflow:hidden;display:flex;flex-direction:column;justify-content:center;min-width:0;box-shadow:0 4px 10px -6px var(--k)}
 .sgb b{font-size:12.5px;font-weight:800;letter-spacing:-.01em}
 .sgb span{font-size:11px;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sgl{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
-.sgl li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:start;padding:8px 11px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
-.sgl .k{width:10px;height:10px;border-radius:3px;margin-top:5px;background:var(--k)}
+.sgl{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.sgl li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:start;padding:11px 12px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.sgl .k{width:12px;height:12px;border-radius:4px;margin-top:4px;background:var(--k)}
 .sgl b{font-size:14px}
-.sgl .m{display:block;font-size:12px;color:var(--mute);line-height:1.4}
-.sgl .t{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-.sgl .hs{font-size:12.5px;line-height:1.45;font-variant-numeric:tabular-nums}
+.sgl .m{display:block;font-size:12.5px;color:var(--mute);line-height:1.45}
+.sgl .hs{font-size:13px;line-height:1.5;font-variant-numeric:tabular-nums}
 .sgl .hs span{color:var(--mute)}
-.sgl .hs i{font-style:normal;white-space:nowrap}
-.sgl .tg{flex:none;text-align:right}
-.sgl .tag{display:inline-block;margin:0 0 0 4px;padding:2px 7px;font-size:10.5px}
+.sgl .tg{justify-self:end;text-align:right}
+.sgl .tag{display:inline-block;margin:0 0 4px 4px}
 .tag.out{--t:var(--cur)}
 .sgmsg{margin:0;padding:14px;border-radius:14px;border:1px dashed var(--line2);color:var(--mute);font-size:14px;text-align:center}
 .sgw{margin:12px 0 0;padding:0 0 0 18px;font-size:12.5px;color:var(--mute);line-height:1.55}
@@ -851,8 +848,8 @@ function lines(){
 }
 function rank(){
   const L=D.filter(([c])=>st(c)!=="ap"&&getDesc(c).size).sort((a,b)=>getDesc(b[0]).size-getDesc(a[0]).size||getH(b[0])-getH(a[0])).slice(0,10);
-  const tag=c=>{const s=st(c);return s==="rp"?'<span class="tag rp">Reprovada</span>':s==="cu"?'<span class="tag cu">Cursando</span>':avail(c)?'<span class="tag av">Disponível</span>':'<span class="tag" style="color:var(--lil)">Falta pré-req.</span>'};
-  document.getElementById("rank").innerHTML=L.length?L.map(([c,n,,f])=>`<button class="rk" data-c="${c}"><em>${getDesc(c).size}</em><div><strong>${n}</strong><p>${c} · ${f}ª fase · ${getH(c)} sem. até o fim</p></div>${tag(c)}</button>`).join(""):'<p class="sub">Nenhuma disciplina pendente trava outras. Falta pouco!</p>';
+  const tag=c=>{const s=st(c);return s==="rp"?'<span class="tag rp">Reprovada</span>':s==="cu"?'<span class="tag cu">Cursando</span>':avail(c)?'<span class="tag av">Disponível</span>':'<span class="tag" style="color:var(--lil)">Falta pré-requisito</span>'};
+  document.getElementById("rank").innerHTML=L.length?L.map(([c,n,,f])=>`<button class="rk" data-c="${c}"><em>${getDesc(c).size}</em><div><strong>${n}</strong><p>${c} · fase ${f} · cadeia de ${getH(c)} semestres até o fim</p></div>${tag(c)}</button>`).join(""):'<p class="sub">Nenhuma disciplina pendente trava outras. Falta pouco!</p>';
 }
 function preChips(p){return p.length?`<div class="chips">${p.map(g=>Array.isArray(g)?`<span class="or">${g.map(x=>chips1(x)).join('<i>ou</i>')}</span>`:chips1(g)).join("")}</div>`:'<div class="sub">Nenhum</div>'}
 function chips1(x){return`<button class="chip ${st(x)==="ap"?"ap":""}" data-c="${x}">${st(x)==="ap"?"✓ ":""}${escH(optName(x))}</button>`}
@@ -1021,7 +1018,7 @@ document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(cdlg.class
 csel.addEventListener("change",()=>{if(multi)setMulti(false)});
 
 const rk=$("rank"),rmore=$("rmore");
-const syncRank=()=>{const n=rk.querySelectorAll(".rk").length;rmore.hidden=n<=(matchMedia("(max-width:760px)").matches?4:6);rmore.textContent=rk.classList.contains("all")?"Mostrar menos":`Ver todas (${n})`};
+const syncRank=()=>{const n=rk.querySelectorAll(".rk").length;rmore.hidden=n<=6;rmore.textContent=rk.classList.contains("all")?"Mostrar menos":`Ver todas (${n})`};
 new MutationObserver(syncRank).observe(rk,{childList:true});syncRank();
 rmore.onclick=()=>{rk.classList.toggle("all");syncRank()};
 
@@ -1184,8 +1181,9 @@ function draw(){
     g+=`<div class="sgb" style="--k:${cor[a.c]};grid-row:${row(a.i)}/${row(e)+1};grid-column:${j+2}" title="${escH(M[a.c].n)}"><b>${a.c}</b><span>${a.t.id}</span><span>${escH(sala)}</span></div>`}
   g+=`</div>`;
   const li=op.map(e=>{const t=e.t,vg=t.v-t.o;
-    const hs=t.aulas.length?t.aulas.map(a=>`<i>${DIA[a.d]} ${hm(a.t)}–${a.i<0?"":fimDe(a.i,a.n)} <span>${escH(/ALOCAR/.test(a.sala)?"sala a definir":a.sala.replace(/^[A-Z]{2,4}-(?=\S)/,""))}</span></i>`).join(" <span>·</span> "):"<span>Sem horário fixo</span>";
-    return`<li style="--k:${cor[e.c]}"><span class="k"></span><div><div class="t"><b>${escH(M[e.c].n)}</b><span class="tg">${t.out?'<span class="tag out">Outro curso</span>':""}${vg>0?`<span class="tag av">${vg} vaga${vg>1?"s":""}</span>`:'<span class="tag rp">Lotada</span>'}</span></div><span class="m">${e.c}${e.eq?` (turma de ${e.eq}, equivalente)`:""} · ${M[e.c].f}ª fase · turma ${t.id}${t.prof.length?" · "+escH(t.prof.join(", ")):""}</span><div class="hs">${hs}</div></div></li>`}).join("");
+    const hs=t.aulas.length?t.aulas.map(a=>`${DIA[a.d]} ${hm(a.t)}–${a.i<0?"":fimDe(a.i,a.n)} <span>${escH(/ALOCAR/.test(a.sala)?"sala a definir":a.sala)}</span>`).join("<br>"):"<span>Sem horário fixo</span>";
+    return`<li style="--k:${cor[e.c]}"><span class="k"></span><div><b>${escH(M[e.c].n)}</b><span class="m">${e.c}${e.eq?` (turma de ${e.eq}, equivalente)`:""} · ${M[e.c].f}ª fase${getDesc(e.c).size?` · trava ${getDesc(e.c).size} disciplina${getDesc(e.c).size>1?"s":""}`:""} · turma ${t.id}${t.prof.length?" · "+escH(t.prof.join(", ")):""}</span><div class="hs">${hs}</div></div>
+      <div class="tg">${t.out?'<span class="tag out">Turma de outro curso</span>':""}${vg>0?`<span class="tag av">${vg} vaga${vg>1?"s":""}</span>`:'<span class="tag rp">Lotada</span>'}</div></li>`}).join("");
   const pedidas=SG.n>r.aptas.length&&r.n===r.aptas.length?`<p class="sub" style="margin:0 0 10px">Você pediu ${SG.n}, mas só ${r.aptas.length} disciplina${r.aptas.length>1?"s estão liberadas":" está liberada"} e com turma.</p>`:r.n<SG.n?`<p class="sub" style="margin:0 0 10px">Você pediu ${SG.n}, mas com essas opções só cabem ${r.n} disciplina${r.n>1?"s":""} sem choque de horário.</p>`:"";
   elR.innerHTML=`<div class="sgtop"><div><h3>Opção ${SG.op+1} de ${r.res.length}</h3><p class="sub">Primeiro as disciplinas que mais travam o curso e as de fases anteriores, para você formar mais rápido.</p></div>
     <div class="sgnav"><button type="button" data-sgv="-1" ${SG.op?"":"disabled"} aria-label="Opção anterior">‹ Anterior</button><button type="button" data-sgv="1" ${SG.op<r.res.length-1?"":"disabled"} aria-label="Próxima opção">Próxima ›</button></div></div>
