@@ -176,6 +176,9 @@ Para testes manuais:
   agronomia-cbs +126 (3 disciplinas da 10ª fase), agronomia-cbs-2014 +54, veterinaria-2012 +72; veterinaria +18 (sem banner).
   Revisão: listas "todas as disciplinas até a fase N" cortadas no PDF foram completadas (CNS7134, BSU7402, BSU7227); Vet 2012.2 lista
   ABF7508, CBA7223, ABF7501 e BSU7172 em duas fases (ficou a primeira); Florestal 2014.1: ABF7105 na 3ª e CBA7209 na 6ª. Cache v26. Testes: 67 ok, 2 avisos.
+- **Outros campi "em breve" (PR #34):** os botões de campus mostram os 5 campi (`CAMPI`); Joinville, Blumenau e Araranguá têm a etiqueta "em breve"
+  (`campTem(c)` = campus tem algum curso). Ao escolher um deles, a lista mostra o cartão `.cbreve` (ilustração SVG + "Os cursos do Campus X estão chegando").
+  Quando os cursos chegarem, basta incluir com `"campus":"JOI"` etc. que a etiqueta e o aviso somem sozinhos. Cache v27.
 - **Divulgação:** artes (2 stories com prints reais do site e 1 quadrada para WhatsApp) refeitas em 10/12/2026; ficaram só na pasta temporária, não no repositório.
 - **Avisos que ficaram (decisão do dono):** trocar o `#curso` com o site aberto não troca o curso (efeito da proteção do botão voltar);
   pré-requisitos na mesma fase em fono (FON7307), geologia (MTM3101, DGL7519) e quimica-bac (QMC5511), conferir com o PDF.
