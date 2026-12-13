@@ -28,7 +28,11 @@ function cursos() {
   return ctx.__C;
 }
 const C = cursos();
-const OF = JSON.parse(fs.readFileSync(path.join(RAIZ, "oferta/turmas.json"), "utf8"));
+// Uma oferta por campus: oferta/turmas.json (Florianópolis) e oferta/turmas-<CAMPUS>.json
+const OFS = {};
+for (const f of fs.readdirSync(path.join(RAIZ, "oferta")).filter(f => /^turmas(-[A-Z]{3})?\.json$/.test(f)))
+  OFS[(f.match(/-([A-Z]{3})/) || [, "FLO"])[1]] = JSON.parse(fs.readFileSync(path.join(RAIZ, "oferta", f), "utf8"));
+const OF = OFS.FLO, campo = k => C[k].campus || "FLO", OFc = k => OFS[campo(k)];
 const especial = c => /^(OPT|PROJ|ESC|POOL)/.test(c);
 const SLOT = ["0730", "0820", "0910", "1010", "1100", "1330", "1420", "1510", "1620", "1710", "1830", "1920", "2020", "2110"];
 
@@ -81,15 +85,19 @@ function testarDados() {
 }
 
 function testarOferta() {
-  const G = "Oferta de turmas (oferta/turmas.json)";
-  add(G, `Semestre ${OF.sem}, extraído em ${OF.extraido}`, /^\d{5}$/.test(OF.sem));
-  const cods = new Set(Object.values(C).flatMap(c => c.D.map(d => d[0])));
-  const fora = Object.keys(OF.d).filter(c => !cods.has(c));
-  add(G, `${Object.keys(OF.d).length} disciplinas, todas de algum currículo do site`, !fora.length, fora.slice(0, 20).join(", "));
-  const semMapa = Object.keys(C).filter(k => !(OF.cursos[k] || []).length);
-  add(G, "Todo curso tem código do CAGR para priorizar as próprias turmas", !semMapa.length, semMapa.join(", "));
+  const G = "Oferta de turmas (oferta/turmas*.json)";
+  const semOf = [...new Set(Object.keys(C).map(campo))].filter(cp => !OFS[cp]);
+  add(G, "Todo campus com curso no site tem arquivo de oferta", !semOf.length, semOf.join(", "));
   const re = /^([2-7])\.(\d{4})-([1-9]\d*) \/ (.+)$/, ruins = [], foraSlot = [], estoura = [];
   let n = 0;
+  for (const [cp, OF] of Object.entries(OFS)) {
+  add(G, `${cp}: semestre ${OF.sem}, extraído em ${OF.extraido}`, /^\d{5}$/.test(OF.sem) && OF.campus === cp);
+  const ks = Object.keys(C).filter(k => campo(k) === cp);
+  const cods = new Set(ks.flatMap(k => [...C[k].D.map(d => d[0]), ...Object.values(C[k].eq || {})]));
+  const fora = Object.keys(OF.d).filter(c => !cods.has(c));
+  add(G, `${cp}: ${Object.keys(OF.d).length} disciplinas, todas de algum currículo do campus`, !fora.length, fora.slice(0, 20).join(", "));
+  const semMapa = ks.filter(k => !(OF.cursos[k] || []).length);
+  add(G, `${cp}: todo curso tem código do CAGR para priorizar as próprias turmas`, !semMapa.length, semMapa.join(", "));
   for (const [c, ts] of Object.entries(OF.d)) for (const t of ts) {
     n++;
     if (t.length !== 8) ruins.push(`${c} ${t[0]}: ${t.length} campos`);
@@ -101,6 +109,7 @@ function testarOferta() {
       else if (i + +m[3] > SLOT.length) estoura.push(`${c} ${t[0]}: ${a}`);
     }
     if (["Cancelada", "Bloqueada (inativa)"].includes(t[7])) ruins.push(`${c} ${t[0]}: turma ${t[7]} no arquivo`);
+  }
   }
   add(G, `${n} turmas com formato válido`, !ruins.length, ruins.slice(0, 20).join("; "));
   if (foraSlot.length) aviso(G, `${foraSlot.length} aula(s) começam fora dos horários padrão da UFSC (não entram na grade desenhada)`, foraSlot.slice(0, 15).join("; "));
@@ -169,12 +178,12 @@ async function testarSugestao(b) {
   const G = "Sugestão de grade: regras";
   const p = await novaPagina(b);
   await p.goto(BASE);
-  const amostra = ["computacao", "civil", "direito-noturno", "si-not", "medicina", "eq", "administracao-noturno", "letras-ingles-lic", "historia-bac", "arquitetura", "fisica-bac", "pedagogia"].filter(k => C[k]);
+  const amostra = ["computacao", "civil", "direito-noturno", "si-not", "medicina", "eq", "administracao-noturno", "letras-ingles-lic", "historia-bac", "arquitetura", "fisica-bac", "pedagogia", "agronomia-cbs", "veterinaria-2012", "medicina-cbs"].filter(k => C[k]);
   const erros = { choque: [], pre: [], aprov: [], turma: [], hora: [], turno: [], outro: [], reserv: [], qtd: [] };
   let opcoes = 0, rnd = 7;
   const rand = () => (rnd = (rnd * 1103515245 + 12345) % 2147483648) / 2147483648;
   for (const k of amostra) {
-    const c = C[k], NF = Math.max(...c.D.map(d => d[3])), own = OF.cursos[k] || [];
+    const OF = OFc(k), c = C[k], NF = Math.max(...c.D.map(d => d[3])), own = OF.cursos[k] || [];
     for (const [fase, turno, n] of [[2, "int", 5], [Math.ceil(NF / 2), "int", 6], [Math.max(1, NF - 2), "man", 4], [3, "noi", 3], [3, "tar", 5]]) {
       const s = {};
       for (const d of c.D) if (!especial(d[0]) && d[3] < fase && rand() > 0.15) s[d[0]] = "ap";
@@ -190,17 +199,17 @@ async function testarSugestao(b) {
         if (itens.length !== n && !aviso_) erros.qtd.push(`${tag}: ${itens.length} de ${n} sem explicação`);
         const blocos = [];
         for (const it of itens) {
-          const cod = it.m.split(" · ")[0], tid = (it.m.match(/turma (\S+)/) || [])[1];
+          const cod = (it.m.match(/^[A-Z]{3}\d{4}/) || [it.m.split(" · ")[0]])[0], ofc = OF.d[cod] ? cod : (c.eq || {})[cod], tid = (it.m.match(/turma (\S+)/) || [])[1];
           const d = c.D.find(x => x[0] === cod);
           if (!d) { erros.pre.push(`${tag}: ${cod} não é do curso`); continue }
           if (ap.has(cod)) erros.aprov.push(`${tag}: ${cod} já aprovada`);
           if (!(d[4] || []).every(g => [].concat(g).some(x => ap.has(x)))) erros.pre.push(`${tag}: ${cod} sem pré-requisito`);
           if ((d[5] || 0) > hrs) erros.pre.push(`${tag}: ${cod} exige ${d[5]} h/a (aluno tem ${hrs})`);
-          const t = (OF.d[cod] || []).find(x => x[0] === tid);
+          const t = (OF.d[ofc] || []).find(x => x[0] === tid);
           if (!t) { erros.turma.push(`${tag}: ${cod} turma ${tid} não existe na oferta`); continue }
           if (!turnoOk(t, turno)) erros.turno.push(`${tag}: ${cod} ${tid} fora do turno`);
           if (!own.includes(t[6]) && t[7] === "Reservada Curso") erros.reserv.push(`${tag}: ${cod} ${tid} reservada para outro curso`);
-          const temPropria = (OF.d[cod] || []).some(x => own.includes(x[6]) && turnoOk(x, turno));
+          const temPropria = (OF.d[ofc] || []).some(x => own.includes(x[6]) && turnoOk(x, turno));
           if (it.out && temPropria) erros.outro.push(`${tag}: ${cod} usou turma de outro curso tendo a própria`);
           if (!it.out && !own.includes(t[6])) erros.outro.push(`${tag}: ${cod} ${tid} é de outro curso sem aviso`);
           const linhas = it.hs.split("\n").filter(l => /^(Seg|Ter|Qua|Qui|Sex|Sáb) /.test(l));

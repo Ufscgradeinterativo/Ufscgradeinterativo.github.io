@@ -104,7 +104,10 @@ def head(title, desc, url, extra=""):
 def main():
     C = dados()
     # Curso com mais de um currículo em vigor: no site é um item só; nas páginas de SEO, uma por currículo
+    # Cursos de fora de Florianópolis: o campus entra no nome (ex.: "Agronomia – Campus Curitibanos")
+    CAMPI = {"JOI": "Joinville", "BLN": "Blumenau", "ARA": "Araranguá", "CBS": "Curitibanos"}
     for c in C.values():
+        if c.get("campus"): c["nome"] += f" – Campus {CAMPI.get(c['campus'], c['campus'])}"
         if c.get("rot"): c["nome"] += f" (currículo {c['rot']})"
     keys = sorted(C, key=lambda k: unicodedata.normalize("NFD", C[k]["nome"]).lower())
     # Páginas que mantêm o endereço antigo quando o nome do curso muda (links já publicados e indexados)

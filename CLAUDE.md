@@ -8,7 +8,7 @@ Antes de mudar o site publicado, ele quer ver uma prévia (imagem, página de te
 
 ## O que é
 
-**Grade UFSC** (https://ufscgradeinterativo.github.io): mapa interativo dos currículos de 91 cursos de graduação da UFSC,
+**Grade UFSC** (https://ufscgradeinterativo.github.io): mapa interativo dos currículos de 94 cursos de graduação da UFSC (90 em Florianópolis e 4 em Curitibanos; 98 currículos),
 com pré-requisitos, progresso do aluno e sugestão de grade de horários para o próximo semestre.
 Site estático no GitHub Pages: o que entra no `main` vai para o ar em 1–2 minutos (workflow "pages build and deployment").
 Este arquivo, o README e tudo no repositório ficam públicos no site.
@@ -18,11 +18,11 @@ Este arquivo, o README e tudo no repositório ficam públicos no site.
 | Arquivo | O que tem |
 |---|---|
 | `index.html` | O app inteiro (≈650 KB): CSS, HTML e JS num arquivo só. Os dados dos cursos ficam no próprio JS. |
-| `oferta/turmas.json` | Turmas do semestre (horários, vagas, professores) usadas pela sugestão de grade. Gerado por script. |
+| `oferta/turmas.json`, `oferta/turmas-CBS.json` | Turmas do semestre (Florianópolis; Curitibanos) usadas pela sugestão de grade. Gerados por script. |
 | `sw.js` | Service worker (PWA offline). Ao mudar arquivos do "shell", suba a versão em `CACHE`. |
 | `cursos/*.html`, `sitemap.xml`, `robots.txt` | Páginas de SEO, uma por curso. Geradas por `tools/gerar_paginas.py`. Não editar à mão. |
 | `privacidade.html`, `termos.html` | Gerados por `tools/gerar_legal.py`. |
-| `tools/baixar_oferta.py` | Baixa a oferta de turmas e grava `oferta/turmas.json`. |
+| `tools/baixar_oferta.py` | Baixa a oferta de turmas de cada campus do site e grava `oferta/turmas*.json`. |
 | `tools/cagr_turmas.py` | Leitor do Cadastro de Turmas do CAGR (fonte reserva do script acima). |
 | `tools/rodape.py` | Rodapé comum das páginas geradas. |
 | `tools/csp.py` | Recalcula os hashes dos scripts na CSP de todas as páginas. |
@@ -124,7 +124,7 @@ Para testes manuais:
 - Git: trabalhar no branch da sessão e abrir PR para o `main`. Force push foi bloqueado pelas regras da sessão.
   Se o PR anterior já foi mergeado, abra um PR novo do mesmo branch: ele mostra só os commits que faltam.
 
-## Onde paramos (12/12/2026)
+## Onde paramos (13/12/2026)
 
 - **No ar:** sugestão de grade com a oferta real de 2027/1 (PRs #21 e #22) e as correções da bateria de testes (PR #23, mergeado):
   Geologia sem a DGL7180 duplicada, curso salvo inválido, progresso salvo adulterado (self-XSS), escolhas da sugestão, app offline.
@@ -166,6 +166,16 @@ Para testes manuais:
   (`display-mode: standalone` ou `navigator.standalone`), manda também um evento `app-aberto` ("Abriu pelo app").
   No painel do GoatCounter, os visitantes únicos desse evento mostram quantas pessoas usam o app (inclui iPhone). Só conta a partir de 12/12/2026.
   Privacidade atualizada (data 12/12/2026). Cache v25.
+- **Campus Curitibanos (PR #33):** botões de campus na lista de cursos (`#camps`; só aparecem campi que têm curso; com busca, procura em todos).
+  Cursos com `"campus":"CBS"`: `agronomia-cbs` (2021.2) e `agronomia-cbs-2014`, `florestal` (2021.1) e `florestal-2014`, `medicina-cbs` (2025.1),
+  `veterinaria` (2023.1) e `veterinaria-2012`. Cabeçalho "UFSC · Campus Curitibanos", botão do curso "Agronomia · Curitibanos".
+  Oferta em `oferta/turmas-CBS.json` (o site carrega a do campus do curso). Currículos antigos têm `eq` (código antigo → equivalente novo com turma),
+  usado pela sugestão. Lidos dos PDFs do CAGR com um leitor próprio (não está no repositório): quando o PDF lista a versão antiga e a nova da mesma
+  disciplina, ficou a que tem turma em 2027/1. Medicina: trilha atual (Sequencial 288 h/a + Internato 1062 h/a; soma fecha com 8676).
+  Ficaram de fora Agronomia 2012.2 e Florestal 2012.2 (prazo máximo de conclusão já passou). Somas diferentes do PDF (banner no curso):
+  agronomia-cbs +126 (3 disciplinas da 10ª fase), agronomia-cbs-2014 +54, veterinaria-2012 +72; veterinaria +18 (sem banner).
+  Revisão: listas "todas as disciplinas até a fase N" cortadas no PDF foram completadas (CNS7134, BSU7402, BSU7227); Vet 2012.2 lista
+  ABF7508, CBA7223, ABF7501 e BSU7172 em duas fases (ficou a primeira); Florestal 2014.1: ABF7105 na 3ª e CBA7209 na 6ª. Cache v26. Testes: 67 ok, 2 avisos.
 - **Divulgação:** artes (2 stories com prints reais do site e 1 quadrada para WhatsApp) refeitas em 10/12/2026; ficaram só na pasta temporária, não no repositório.
 - **Avisos que ficaram (decisão do dono):** trocar o `#curso` com o site aberto não troca o curso (efeito da proteção do botão voltar);
   pré-requisitos na mesma fase em fono (FON7307), geologia (MTM3101, DGL7519) e quimica-bac (QMC5511), conferir com o PDF.
@@ -181,5 +191,6 @@ Para testes manuais:
    - Total de horas declarado diferente da soma das disciplinas: eletronica, artes-cenicas, cta, direito/direito-noturno, geologia, ri.
 4. **Atualizar a oferta perto da matrícula de 2027/1:** `python3 tools/baixar_oferta.py`, rodar os testes e abrir PR.
 5. **Artes de divulgação:** estão só na pasta temporária da sessão; se forem úteis de novo, refazer ou guardar fora do site.
-6. **Ideias para depois:** optativas na sugestão (precisa dos pré-requisitos delas); testar `--fonte cagr` num computador
+6. **Outros campi:** Joinville, Blumenau e Araranguá (o dono vai mandar os PDFs). Basta `"campus":"JOI"` etc., códigos em `CURSOS` e `python3 tools/baixar_oferta.py`.
+7. **Ideias para depois:** optativas na sugestão (precisa dos pré-requisitos delas); testar `--fonte cagr` num computador
    com acesso ao CAGR.
